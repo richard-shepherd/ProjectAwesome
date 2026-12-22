@@ -244,3 +244,8 @@ Claude's suggestions (not agreed):
 - What the person has painted becomes the fuel for the big moment: more flowers, more fireworks, bursting from where each one was planted.
 - An effect in mid-flight at the transition changes as it goes, for example a thrown flower that bursts into a firework.
 - Technically, effects need to hand over their positions, movement and colours to the next effect, just as avatars do (decision 34).
+
+Claude's further suggestions (the user likes these, but as suggestions, not firm decisions):
+
+- **Spreading:** at the big moment the avatar ignites first, then the explosion races outwards from the person along the walls and over the ceiling, setting off the painted flowers as it reaches them.
+- **Settling:** as the music softens, the falling sparks settle and take root as new flowers. A whole track could then flow as a cycle: grow, erupt, settle, grow again.
