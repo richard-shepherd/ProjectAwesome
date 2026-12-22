@@ -188,3 +188,25 @@ Claude's suggestions (not agreed):
 - The main ideas, order of work and biggest risk (fine control) have been discussed. No code has been written, and the user has not yet said to start.
 - Asked but not yet answered: which track to use first (Claude suggested a strong beat and clear changes; metal would suit the fire).
 - The notes are on GitHub, on the `main` branch. Claude commits and the user pushes, using TortoiseGit.
+
+## Session 2: 2026-12-22
+
+### Reference: the petal dryad
+
+The user would love an effect like the dryad forming out of petals, in the first ten seconds of `D:\code\Narnia.mp4` (outside the project).
+
+What the video shows, from still frames (times approximate):
+
+- 2.8 s: loose petals drift in the air beside a blossom tree. Nothing suggests a figure yet.
+- 3.7 to 4.5 s: petals swirl near the ground while a face gathers above them, so the head comes first.
+- 4.9 to 6.7 s: shoulders, body and arms fill in downwards. She raises a hand.
+- 7 to 8.5 s: a complete figure, waving, still visibly made of separate petals. The lower skirt stays loose and stray petals keep drifting around her.
+
+Why it works, in Claude's view: the petals exist before the figure does; the face is dense and the edges are loose; she never becomes solid; and her colour matches the tree beside her.
+
+Claude's suggestions (not agreed):
+
+- Use it as an abstract avatar: petals are drawn to points on the body. How strongly they are drawn gives everything from drifting petals to a clear figure.
+- Let movement control it: stillness loosens the figure and moving gathers it, or the reverse; fast movements shed petals, which trail and then return. Painted flowers could supply the petals.
+- The same system with other particles could give embers, leaves, snow or sparks, so it may share its foundations with the fire effect.
+- Difficulty: the particles are the easier part. A convincing body needs a body surface, from a depth camera or from a 3D figure driven by the skeleton. The film's face detail would need a modelled face; a plain head shape is more realistic to begin with.
