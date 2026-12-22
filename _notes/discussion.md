@@ -1,0 +1,189 @@
+# Discussion notes
+
+Running notes, newest session last. This is a history, so early entries may have been overtaken: [decisions.md](decisions.md) is the current position. Tracking research is in [tracking.md](tracking.md).
+
+"Not agreed" means the user has not specifically accepted a suggestion. It does not mean they rejected it.
+
+## Session 1: 2026-12-22
+
+Agreed how we will work: discuss first, with no coding until the discussion is finished, and keep notes in `_notes/`.
+
+### The idea, as the user described it
+
+- A room installation with projections on all walls and the ceiling.
+- One or more people in the room are tracked by some device. Possibly not a camera, as the room may be dark.
+- The user chooses music. Body movements trigger visual effects all around them. Some effects may also be automatic.
+- Similar to a music visualizer, but the key difference is that the person triggers the effects.
+- There are also ways to choose and control the music.
+- The user says this may be multiple ideas rather than one.
+
+### The earlier version
+
+- Written years ago, using a Kinect. The code is lost; a video survives.
+- Effects were meant to be the only visuals, but the Kinect made it easy to add an avatar of the person, stylized with particles. This turned out to be great: you see an awesome version of yourself as well as awesome effects.
+- The new version is from scratch and should not copy the old one, which was rough. The video is for general background only.
+- The user suggested building a tool to examine the video and its music. Done: see [earlier-version.md](earlier-version.md).
+
+### Claude's suggestion (agreed, decision 3)
+
+- Keep tracking, music analysis, effects and room projection separate, so it could be developed on one screen and the tracking device swapped later.
+
+### Facts
+
+- Development machine: Windows 11 laptop, RTX 2060 Max-Q. May not be enough to drive a full room.
+
+### User's answers to the first questions
+
+- **Setting:** see decisions 1 and 2 in [decisions.md](decisions.md).
+- **Avatar position:** undecided. Could be everywhere. Likes the idea of it appearing where the person is facing, if tracking can detect that.
+- **Movement:** likes specific gestures. In the old version, specific arm movements triggered effects and transitions. Hopes newer devices allow more precise gestures, e.g. hands and fingers.
+
+### Later phase: the whole body as a musical instrument
+
+This was the original idea for the project.
+
+- The person generates the music and the effects at the same time.
+- It must be a "genuine" instrument: precise movements create the music, rather than triggering pre-recorded sections. Some triggering is acceptable, as on a synthesizer, if the person is genuinely creating the music.
+- It should also be a looper: create a bass part, say, loop it, then add other parts, all interactively.
+- Known problem: with movement, every change can become a glissando. Needs a more deliberate way to control notes.
+
+### Claude's suggestions (not agreed)
+
+- Separate "which gesture was made" from "what it does", so the same gestures could later play notes.
+- For the glissando problem: one hand chooses the pitch, snapped to a scale, while a separate movement starts the note.
+- Start with body and arm gestures plus simple hand shapes; treat fingers as an optional extra.
+- Avatar follows facing direction smoothly and with some delay, so it does not jump at every glance.
+
+### Monitor-first development, cost and tracking devices
+
+- See decisions 3 to 5 in [decisions.md](decisions.md).
+- User's idea: even on a monitor, show 5 images (4 walls and the ceiling) as separate sections.
+
+Claude's suggestions (not agreed):
+
+- Treat the room as one 3D space from the start, with the five images as views of it, so effects can cross corners and move onto the ceiling.
+- Two monitor views: the five surfaces laid flat, and a simulated room seen from the performer's position.
+- Record tracking data and replay it, so effects can be developed and tested without someone performing each time.
+- Buy one tracking device early, since gestures need real movement. Leave projectors until the visuals are proven. Add further tracking devices only if testing shows gaps.
+- This replaces the earlier suggestion to start with one projected wall.
+
+### What the experience is like
+
+User's examples, depending on the style of music and what the person wants to see:
+
+- Cascades of flowers climbing the walls and going across the ceiling
+- Fireworks and explosions
+- Disney-like animals dancing around the person
+
+For many of these, the person makes the initial trigger and the animation then takes over, possibly synchronized to the beat.
+
+Gestures in the old version, as the user remembers them (crude, and not to be copied):
+
+- Touching the head: music selection appeared, with an animated cube per track. Reaching out chose one.
+- Touching the leg (or similar): firework-like trails flew from the hands.
+- Crossing the arms in front of the head: set the avatar on fire with particles. Particularly cool with metal.
+
+Claude's suggestions (generally agreed, but not firm; see decisions 8 to 14):
+
+- Three kinds of effect: launched (flowers, fireworks, animals), attached to the body (hand trails), and transformations of the avatar (fire).
+- "Worlds": themed sets of effects and avatar style, matched to the music. The same small set of gestures works in every world but produces different results.
+- Launching on the beat: an immediate small response to the gesture, then the main effect on the next beat. (Replaced by the user's version, decision 14.)
+- Avoiding accidental triggers while dancing: distinctive poses, perhaps held briefly, with visible feedback as they are recognized.
+- When still: the avatar breathes or shimmers with the music, and the world settles into a calm ambient state.
+- With local music files, a track can be analysed before playing, giving more dependable beats and advance notice of drops and choruses. Live audio only allows analysis as it plays.
+- Dancing animals need character models and animation, so are likely harder than particle effects. Original characters rather than Disney's own, especially for public use.
+
+### Agreement on the experience
+
+The user agreed to the experience suggestions above ("All sounds good"); see decisions 8 to 13. The user later said these are not completely firm.
+
+### User's direction, interaction and timing
+
+- The user cannot remember what the first version used: possibly Python or C#, with a Kinect library and particle libraries.
+- The user generally agrees with the suggestions but does not want them as completely firm. Immediate response matters most. See decisions 14 to 17, and the working directions in [decisions.md](decisions.md).
+- Platform findings are in [platform.md](platform.md).
+
+Claude's suggestions (the menu is tentatively agreed, decision 19; the rest not specifically agreed):
+
+- Late gesture: fire at once, then ease the animation into time over the next beat or so. Continuous effects such as hand trails always follow the body directly.
+- Menu: a deliberate gesture brings up tracks and worlds around the person, who reaches out to choose. Music keeps playing while choosing. Keyboard control during development, and perhaps a phone as backup later.
+
+### Tentative agreement
+
+The user said yes for now to Unity, the menu and grouping, while keeping the freedom to change their mind; see decisions 18 to 20. Claude proposed an order of work in [plan.md](plan.md), which the user then agreed (decision 21).
+
+### Avatars
+
+- See decision 22. The user described the old one as a particle outline; the video shows particles along a stick skeleton.
+- This replaces Claude's suggestion to start with the person's real outline. Abstract comes first, as the user prefers it.
+
+Claude's observations and suggestions (not agreed):
+
+- Each avatar needs different tracking data. Particle: body shape from depth. Geometric: body shape or skeleton. Character: skeleton, plus a 3D model. Seeing yourself: a camera image.
+- An ordinary colour camera needs light, so "seeing yourself" conflicts with a dark room. Possible answers: soft lighting, or the depth camera's infrared image (no colour) with stylized colouring.
+- Keep the avatar's look separate from the tracking data, and make effects such as fire work on any avatar.
+- The avatar is the person's choice; the world adds colours and details without replacing it. (Agreed, decision 23.)
+- Fire could suit each avatar: particles become embers, geometric shapes glow and crack, a character gets a flaming aura.
+- Ideas for abstract avatars: a dense human shape, flowing ribbons of light, or a figure that dissolves when still and re-forms on moving. The user liked these as things to experiment with.
+
+### Solo and multi-person
+
+- See decision 25. Microsoft's body tracking can follow several people and gives each an ID that persists across frames: https://learn.microsoft.com/en-us/azure/kinect-dk/get-body-tracking-results
+- Claude's assessment: allowing for it is cheap if each performer is a self-contained unit (tracking, avatar, gestures, effects) and the code handles a list that currently holds one. Build and test solo only.
+- The hard parts are left for later: people hiding each other, swapped identities, who controls the menu, effects between people, and extra graphics load.
+- Even solo needs a rule for choosing the performer if someone else walks in.
+
+### Starter gestures (generally good, details deferred; see decision 27)
+
+| Movement | Result |
+|---|---|
+| Moving the hands | Trails follow them (continuous) |
+| Crossing the arms in front of the head | Transforms the avatar, e.g. fire |
+| Sweeping both arms upwards | Something rises up the walls and over the ceiling, e.g. flowers |
+| Punching or throwing an arm out | A burst in that direction, e.g. fireworks |
+| Both hands on the head, held briefly | Opens the menu |
+
+Speed and size of a movement would set the strength of its effect. The user particularly liked this; it led to decision 26.
+
+Options for ending a transformation such as fire: repeat the gesture, fade after a while, or last only while the person keeps moving energetically (Claude's preference).
+
+### Painting and creative control
+
+See decision 26. Claude's suggestions (not agreed):
+
+- Three layers of control: continuous (where the person points, how fast and how large the movement), poses (such as crossed arms, for big changes), and the music (rhythm and energy).
+- Painted things stay in the room and are alive: later movements can make them grow, sway, scatter or burst. In the user's example, the upward sweep acts on flowers already planted.
+- Pointing means following the line of the arm to where it meets a wall or the ceiling. This needs the single 3D room, and the real room's measurements and sensor position later.
+- Pointing magnifies small errors: 2 degrees off at 3 m is about 10 cm on the wall. Fine for flowers, less so for fine drawing. Smoothing steadies it but adds delay.
+- Painting versus just moving: an outstretched arm could paint, and a relaxed or bent arm not.
+- Try painting early, in stage 1, using the mouse as a stand-in for the pointing hand. (Overtaken by the user's webcam idea, below.)
+
+### Webcam tracking in stage 1
+
+The user asked whether crude webcam tracking, painting onto the monitor, could be part of stage 1, to feel more like the real thing. It is feasible; see [tracking.md](tracking.md). This is better than Claude's mouse suggestion, which stays only as a testing aid. The user agreed to the revised stage 1 (decision 28).
+
+### The old video and fine control
+
+- The video was examined; findings and the user's comments are in [earlier-version.md](earlier-version.md). Main lessons: fine control and no hard-coding (decisions 29 and 30).
+- The user is happy for the webcam version to be only a proof of concept, and would prefer to wear nothing (decisions 31 and 32).
+- The user suggested using momentum, for actions like "throwing" an effect. Smoothing and momentum are covered in [tracking.md](tracking.md).
+
+### Making anyone look good
+
+See decision 33. The user shared a picture of an "iPod dancer" type silhouette as an example of someone who would look great: `iPod-dancer.jpg`, in the user's Downloads folder, not in the project.
+
+What Claude notices in it: a solid black shape on one flat, bright colour; arms and legs clear of the body, so the pose reads instantly; no visible face or detail; and loose things (hair, flared skirt, white cable) that show and exaggerate the movement.
+
+Claude's suggestions (not agreed):
+
+- Give avatars loose parts that react to movement, such as ribbons, cloth, hair or sparks, so a small movement looks generous.
+- Add a bold silhouette on bright colour to the avatar options, in an original design.
+- Amplify, do not correct: exaggerate and finish off movements, but do not replace the person's pose or timing, as that would take away control (decisions 14 and 26). Effects can lock to the beat even if the person does not.
+- Make small and simple movements rewarding: swaying, nodding, pointing.
+- No scores, and nothing that suggests a wrong way to move. Keep technical displays and menus out of sight.
+- The user is a good first tester for this. Try a skilled dancer later.
+
+### Where things stand at the end of this session
+
+- The main ideas, order of work and biggest risk (fine control) have been discussed. No code has been written, and the user has not yet said to start.
+- Asked but not yet answered: which track to use first (Claude suggested a strong beat and clear changes; metal would suit the fire).

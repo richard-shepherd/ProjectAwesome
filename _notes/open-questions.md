@@ -1,0 +1,57 @@
+# Open questions
+
+Remove a question once it is settled, and record the outcome in [decisions.md](decisions.md).
+
+## Setting
+
+- What are the room's size and ceiling height, and can it be cleared or made dark?
+- When moving to projection, which surfaces come first?
+- What would be a firm upper limit on cost? (Thousands of GBP is a tentative guess.)
+
+## Plan
+
+- Is there anything else to discuss before coding starts?
+
+## Experience
+
+- Can the avatar be changed during a session, or only at the start?
+- For the "seeing yourself" avatar, how to get a good image in a dark room?
+- Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
+- What is automatic from the music, and what comes from the person?
+- How much should the avatar exaggerate or polish a person's movement before it stops feeling like them?
+
+### To settle by trying them out
+
+- Which gestures, and what does each do? (Starter set in [discussion.md](discussion.md).)
+- How does the system know when the person is painting, and when they are only moving?
+- How long do painted things last?
+- Are hand trails always on? How does a transformation end?
+
+## Music playback
+
+- How should tracks be grouped once there are more than about ten: album, mood, world?
+- Is a phone wanted as a backup control?
+- How does the person open the menu without doing so by accident?
+- Streaming or live audio later?
+- Which track, or style of music, to use first?
+
+## Technical (later)
+
+- Which tracking devices, how many, where to place them, and is the latency good enough?
+- Which depth camera to buy for stage 2, and at what price?
+- Which webcam tracking route: the MediaPipe plugin or Unity's own version? (Settle by trial, see [tracking.md](tracking.md).)
+- If someone else walks in, how does the system decide who the performer is?
+- Are simple hand shapes enough, or are precise fingers essential?
+- How reliably can facing direction be detected, especially facing away from the sensor?
+- How many projectors, and how to handle people's shadows?
+- What computer?
+
+## Later phase: musical instrument
+
+- How to play deliberate, separate notes rather than constant glissandi?
+- How does the looper work by movement alone?
+
+## Fine control
+
+- How will we judge whether control is good enough? (Suggested tests in [tracking.md](tracking.md).)
+- What marks the moment of release when throwing an effect?

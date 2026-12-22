@@ -1,0 +1,173 @@
+# Decisions
+
+Only decisions the user has agreed to, each with its date and reason. If a decision is later reversed, mark it as superseded rather than deleting it.
+
+Entries marked **working direction** are generally agreed, but the user does not want them treated as firm. Expect them to change once they can be tried.
+
+Entries marked **tentative** are a yes for now. The user explicitly keeps the option to change their mind.
+
+## 1. Visuals first, music creation much later (2026-12-22)
+
+Concentrate first on the effects, visualizer, avatar and room projection. Leave generating music from movement for a (much) later phase.
+
+**Reason:** the music part is much more ambitious, and the visual part is already fairly ambitious.
+
+## 2. Home first (2026-12-22)
+
+Initially a home project in a standard home room. A larger, more public location is a possibility for later, not a current requirement.
+
+## 3. Develop on a single monitor first (2026-12-22)
+
+Start development on one computer monitor. Move to projection and multiple walls later. Tracking, music analysis, effects and room projection are kept as separate parts to make this possible.
+
+**Reason:** progress does not have to wait for projectors or a prepared room.
+
+## 4. Not a consumer product; higher cost is acceptable (2026-12-22)
+
+Initially just for the user. Anyone else using it, e.g. for public performance, would have a fairly expensive setup. The user's tentative guess is thousands of GBP, "as long as it's not too insane". No firm budget has been set.
+
+## 5. Multiple tracking devices are allowed (2026-12-22)
+
+They must not get too much in the way of the performer.
+
+## 6. Effects can be synchronized to the beat (2026-12-22)
+
+Beat detection is needed.
+
+**Reason:** many effects start with a trigger from the person, then the animation takes over, possibly in time with the music.
+
+## 7. Standing still does not stop the experience (2026-12-22)
+
+The music keeps playing and the avatar stays visible. For what else is shown, see decision 11.
+
+## 8. Three kinds of effect, grouped into "worlds" (2026-12-22)
+
+**Working direction.**
+
+Effects are launched (then run by themselves), attached to the body, or transform the avatar. They are grouped into worlds, each with its own effects and avatar style to suit the music. One small set of gestures works in every world, with different results. For how a world is chosen, see decision 17. Avatar style is refined by decision 23, and launching by decision 26.
+
+**Reason:** plenty of variety without many gestures to remember.
+
+## 9. Launched effects land on the beat (2026-12-22)
+
+**Superseded by decision 14.**
+
+A gesture gets a small immediate response, then the main effect arrives on the next beat.
+
+**Reason:** feels musical, and may hide some of the tracking delay.
+
+## 10. Distinctive poses with visible build-up (2026-12-22)
+
+**Working direction.**
+
+Gestures should be distinctive poses, with visible feedback as they are recognized.
+
+**Reason:** avoids accidental triggers while dancing.
+
+## 11. Calm state when still (2026-12-22)
+
+**Working direction.**
+
+The avatar breathes and shimmers with the music while the world settles into something calm. Completes decision 7.
+
+## 12. Avatar on fire is the first effect (2026-12-22)
+
+Code-generated effects (fire, flowers, fireworks) come before dancing animals, which need character models and animation.
+
+**Reason:** the fire effect tests tracking, a gesture and particles together, and the user already knows it is cool.
+
+## 13. Original characters only (2026-12-22)
+
+"Disney-like" describes a style. The user never intended to use actual Disney characters.
+
+## 14. Immediate response comes first, then beat sync (2026-12-22)
+
+**Working direction.** Gestures and movements have a fairly immediate effect. If a gesture is slightly late for a beat, the effect might still trigger immediately, then sync itself to the beat from then on. Replaces decision 9. Visible build-up (decision 10) must not make the system feel slow.
+
+**Reason:** the person must feel in control.
+
+## 15. Claude writes the code, the user directs (2026-12-22)
+
+The user is happy with either fully custom code or a framework, whichever gives the best mix of flexibility, ease and power.
+
+## 16. Music files first (2026-12-22)
+
+The system plays the user's own music files, so tracks can be analysed before playing.
+
+## 17. Both the music and the person can choose the world (2026-12-22)
+
+The music suggests a world, and the person can change it at any time. The system needs a way to choose music and worlds, as well as the interaction while music is playing.
+
+## 18. Unity, for now (2026-12-22)
+
+**Tentative.** Develop with Unity. The user has no strong view on it. If problems appear, a complete refactor, or a second version from scratch using what was learnt, is acceptable.
+
+## 19. Reach-out-and-choose menu (2026-12-22)
+
+**Tentative.** A gesture brings up tracks and worlds around the person, who reaches out to choose. There should be some way to group the music.
+
+## 20. About ten tracks to begin with (2026-12-22)
+
+Refine how selection works later.
+
+## 21. Order of work (2026-12-22)
+
+The order in [plan.md](plan.md) is agreed, with stage 1 later revised by decision 28. Coding still waits for an explicit instruction.
+
+## 22. A choice of avatars (2026-12-22)
+
+The person chooses an avatar at the start of the session. Example options: seeing yourself, a particle version, a geometric rendering, a character in a style *like* KPop Demon Hunters (original, see decision 13).
+
+**Reason:** some people would love to see themselves, while others would prefer something more abstract. The user prefers abstract.
+
+## 23. The avatar is the person's choice, and the world only dresses it (2026-12-22)
+
+For example, embers in a metal world or petals in a flower world. This refines decision 8, where each world had its own avatar style.
+
+## 24. Abstract avatars are found by experiment (2026-12-22)
+
+Claude suggests and creates possible avatars as the project progresses; the user judges and picks.
+
+## 25. Solo first, with multi-person kept open if cheap (2026-12-22)
+
+Allow for several people in the code only if it does not add much complication. Otherwise stay solo, with multi-person possible in a second iteration, maybe with large refactoring.
+
+## 26. Core principle: creative control, not pure triggering (2026-12-22)
+
+Effects respond to the intensity, speed, subtlety and direction of movement, so the person feels they have creative control over what happens. Triggers still exist, but are not the whole experience. This shares its spirit with the later musical instrument.
+
+**User's example:** point and "paint" flowers around the bottom of a wall. Sweep slowly around, still low, and flowers grow along there too. Then sweep upwards faster, and they spring to life and climb the walls.
+
+## 27. Gesture details wait until they can be seen in action (2026-12-22)
+
+The starter set in [discussion.md](discussion.md) is generally good, but the user does not want to settle exact details yet.
+
+## 28. Webcam tracking in stage 1 (2026-12-22)
+
+Stage 1 includes simple, crude body tracking from the laptop's webcam, with painting onto the monitor. This was the user's idea. A depth camera replaces the webcam in stage 2.
+
+**Reason:** it makes even the first version feel more like the real thing, and tests the experience before any hardware is bought.
+
+## 29. Fine control is a priority (2026-12-22)
+
+Both how it looks and how it is controlled should be much better than the old version. Poor fine control was the worst part of that version.
+
+## 30. Not hard-coded (2026-12-22)
+
+Effects, gestures and transitions must not be hard-wired together, as they were in the old version.
+
+**Reason:** that is what made the old version need a complete rewrite before it could grow.
+
+## 31. The webcam version is a proof of concept (2026-12-22)
+
+Its precision is not to be given much weight.
+
+## 32. Preferably nothing worn or held (2026-12-22)
+
+A wristband or similar stays available as an option, especially if it would significantly improve precision.
+
+## 33. Flattering, fun and completely immersive for everyone (2026-12-22)
+
+It must work for "dad-dancer types", not only skilled dancers. A good dancer would make it look even better, but must not be needed.
+
+**Reason:** people shown the old version found it cool, but said it needed someone who could dance. The best moments were when the user could forget the system and just "do" it, or "be" it, rather than "use" it.

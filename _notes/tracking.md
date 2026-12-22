@@ -1,0 +1,67 @@
+# Tracking options
+
+Researched by web search on 2026-12-22. Nothing has been installed, tried or priced. Stage 1 uses the webcam (decision 28); a depth camera follows in stage 2.
+
+## Webcam tracking is feasible
+
+- Google MediaPipe Pose estimates 33 body points in 3D from an ordinary camera, tracks one person by default, and can optionally output a body outline (mask). https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
+- The development laptop has an integrated webcam.
+
+Two ways to use it in Unity:
+
+| Route | For | Against |
+|---|---|---|
+| Community MediaPipe plugin, v0.16.3 was the newest seen. https://github.com/homuler/MediaPipeUnityPlugin | Offers more MediaPipe features, including Holistic (body, hands and face) | Windows support described as experimental; ready-made version uses the CPU only, though that leaves the graphics card free for effects |
+| Unity's own BlazePose sample, for Unity 6. https://huggingface.co/unity/inference-engine-blaze-pose | Published by Unity, runs inside Unity | Body points only as far as confirmed; no hands, outline or webcam sample confirmed |
+
+Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial once coding is allowed.
+
+## Limits of the webcam stage
+
+- Needs a lit room.
+- Depth is estimated from a flat image, so left/right and up/down should be better than towards/away.
+- The person must face the camera and stand far enough back for their arms to stay in view.
+- Painting uses the hand's position in the picture, not true pointing at a wall.
+- Delay is unknown until measured.
+
+## Principle
+
+All tracking sources (webcam, depth camera, recordings, mouse) feed the same internal body data, so effects do not care which is in use.
+
+## Depth cameras: overview
+
+- Depth cameras supply their own infrared light, so a dark room is not a problem in principle.
+- Orbbec Femto Bolt: developed with Microsoft as the alternative to the Azure Kinect, with the same depth modes. Listed depth range 0.25-5.46 m depending on mode. Several can be hardware-synced.
+- Microsoft's Body Tracking SDK runs on it through Orbbec's K4A wrapper, but Orbbec does not support that SDK. Long-term risk to check.
+- Not yet found: maximum number of people, body-tracking range, end-to-end latency.
+- Sources: https://www.orbbec.com/products/femto-bolt/ and https://doc.orbbec.com/
+- Several people can be followed at once, each with an ID. No stated maximum was found. https://learn.microsoft.com/en-us/azure/kinect-dk/get-body-tracking-results
+
+## Depth cameras: fingers and facing
+
+- Femto Bolt / Azure Kinect narrow, full-resolution depth mode: 640x576 over 75x65 degrees, 0.5-3.86 m. A lower-resolution mode reaches 5.46 m. Source: https://learn.microsoft.com/azure/Kinect-dk/hardware-specification
+- Claude's estimate from those figures: at 2.5 m one pixel covers about 6 mm, so a finger is only about 3 pixels wide. Hand position and large hand shapes look plausible; precise fingers do not.
+- Leap Motion Controller 2 tracks fingers in detail, but only from 10 to 110 cm. Source: https://www.ultraleap.com/datasheets/leap-motion-controller-2-datasheet_issue13.pdf
+- No single device found that does both whole-room body tracking and precise fingers. The search was not exhaustive.
+- Facing: Azure Kinect skeleton reportedly includes nose, eyes and ears (secondary source), so head direction should be derivable. Reliability when facing away from the sensor is unknown.
+
+## Fine control: the main risk (Claude's assessment)
+
+- A webcam may give no finer control than the old Kinect, especially in depth. Stage 1 can show whether the experience is fun, but should not be used to judge how good control can get.
+- Poor control can come from the sensor (noise, delay, hidden limbs) or from how its data is used (too much smoothing, all-or-nothing gestures). The second is ours to fix.
+- Suggested tests: hold a hand still and see how much the point wanders; trace a slow line along a wall; measure the delay from movement to picture; count missed and accidental gestures.
+- Run the same tests on webcam and depth camera. Buy a depth camera from somewhere with returns, and test it before buying more hardware.
+- If one depth camera is not enough, options include a second one, or a small wearable device (the user would prefer not, see decision 32).
+
+## Smoothing, direction and momentum
+
+The user has a memory, possibly unreliable, that the Kinect data was jittery, and that smoothing it lost the finer control. The user agrees smoothing is a likely culprit.
+
+Claude's suggestions (not agreed):
+
+- Use smoothing that adapts to speed: strong when a hand is nearly still, where jitter shows, and light when it moves fast, where delay shows. The "One Euro filter" is a well-known example.
+- Different uses need different treatment: steady for pointing, quick for throwing, and slow for facing direction. Avoid one smoothing setting for everything.
+- Keep the raw data and record it, so different methods can be compared on the same movement.
+- Use the tracker's confidence in each point, where available, so a hidden hand does not cause wild jumps.
+- Throwing: work out speed and direction over a short stretch of movement around the release, not from two frames, because jitter is exaggerated when calculating speed. The effect inherits that momentum.
+- What counts as the moment of release (a sudden slowing, a straightened arm, an opening hand) is to be found by experiment.
