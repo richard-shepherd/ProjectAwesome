@@ -187,3 +187,4 @@ Claude's suggestions (not agreed):
 
 - The main ideas, order of work and biggest risk (fine control) have been discussed. No code has been written, and the user has not yet said to start.
 - Asked but not yet answered: which track to use first (Claude suggested a strong beat and clear changes; metal would suit the fire).
+- The notes are on GitHub, on the `main` branch. Claude commits and the user pushes, using TortoiseGit.
