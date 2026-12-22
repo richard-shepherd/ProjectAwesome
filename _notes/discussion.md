@@ -221,7 +221,7 @@ Claude suggested using the petal effect to change from one avatar to another. Th
 
 The user pointed out that the change to full fire in the old version was already a transformation of the avatar, but without this extra level: the process of transformation itself. They think that will add something magical. So the process matters as much as the result, and this applies to the fire effect (decision 12) as well as to changes of avatar.
 
-### Music-led transformations (user's idea, not decided)
+### Music-led transformations (user's idea; later agreed as a working direction, decision 35)
 
 Because known tracks can be analysed in advance (decision 16), the system could build up to a change in the music and transform the avatar automatically as it arrives. The user's example: petals in the softer parts, fire in the metal parts. The user is not sure whether it is good: it goes a bit against full control, but could be awesome, especially the first time, when unexpected.
 

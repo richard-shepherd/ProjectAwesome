@@ -175,3 +175,9 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 ## 34. Avatars can transform from one to another (2026-12-22)
 
 **Working direction.** The avatar can change during a session, with beautiful or impressive transitions, for example dissolving into petals as one avatar and gathering as the next. This extends decision 22, where the avatar was chosen at the start. The idea was Claude's, and the user loves it.
+
+## 35. The music can lead avatar transformations (2026-12-22)
+
+**Working direction.** With tracks analysed in advance, the system can build up to a big change in the music and transform the avatar as it arrives, for example from petals to fire. The music decides when; the person shapes how. The idea was the user's, and they like it more the more they think about it. How it fits with decision 23 is still open.
+
+**Reason:** a dancer does not choose the shape of the music, only how they react to it, so this can sit alongside creative control (decision 26). It could also be a brilliant experience, especially the first time.
