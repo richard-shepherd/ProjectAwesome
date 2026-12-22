@@ -2,7 +2,7 @@
 
 Running notes, newest session last. This is a history, so early entries may have been overtaken: [decisions.md](decisions.md) is the current position. Tracking research is in [tracking.md](tracking.md).
 
-"Not agreed" means the user has not specifically accepted a suggestion. It does not mean they rejected it.
+"Not agreed" means the user has not specifically accepted a suggestion. It does not mean he rejected it.
 
 ## Session 1: 2026-12-22
 
@@ -12,7 +12,7 @@ Agreed how we will work: discuss first, with no coding until the discussion is f
 
 - A room installation with projections on all walls and the ceiling.
 - One or more people in the room are tracked by some device. Possibly not a camera, as the room may be dark.
-- The user chooses music. Body movements trigger visual effects all around them. Some effects may also be automatic.
+- The user chooses music. Body movements trigger visual effects all around him. Some effects may also be automatic.
 - Similar to a music visualizer, but the key difference is that the person triggers the effects.
 - There are also ways to choose and control the music.
 - The user says this may be multiple ideas rather than one.
@@ -110,7 +110,7 @@ Claude's suggestions (the menu is tentatively agreed, decision 19; the rest not 
 
 ### Tentative agreement
 
-The user said yes for now to Unity, the menu and grouping, while keeping the freedom to change their mind; see decisions 18 to 20. Claude proposed an order of work in [plan.md](plan.md), which the user then agreed (decision 21).
+The user said yes for now to Unity, the menu and grouping, while keeping the freedom to change his mind; see decisions 18 to 20. Claude proposed an order of work in [plan.md](plan.md), which the user then agreed (decision 21).
 
 ### Avatars
 
@@ -219,7 +219,7 @@ User's response:
 
 Claude suggested using the petal effect to change from one avatar to another. The user loves the idea of avatars transforming with beautiful or impressive transitions; see decision 34. Claude's suggestion (not agreed): each transition could have its own character, such as petals, embers or shattering geometry.
 
-The user pointed out that the change to full fire in the old version was already a transformation of the avatar, but without this extra level: the process of transformation itself. They think that will add something magical. So the process matters as much as the result, and this applies to the fire effect (decision 12) as well as to changes of avatar.
+The user pointed out that the change to full fire in the old version was already a transformation of the avatar, but without this extra level: the process of transformation itself. He thinks that will add something magical. So the process matters as much as the result, and this applies to the fire effect (decision 12) as well as to changes of avatar.
 
 ### Music-led transformations (user's idea; later agreed as a working direction, decision 35)
 

@@ -4,7 +4,7 @@ Only decisions the user has agreed to, each with its date and reason. If a decis
 
 Entries marked **working direction** are generally agreed, but the user does not want them treated as firm. Expect them to change once they can be tried.
 
-Entries marked **tentative** are a yes for now. The user explicitly keeps the option to change their mind.
+Entries marked **tentative** are a yes for now. The user explicitly keeps the option to change his mind.
 
 ## 1. Visuals first, music creation much later (2026-12-22)
 
@@ -178,7 +178,7 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 
 ## 35. The music can lead avatar transformations (2026-12-22)
 
-**Working direction.** With tracks analysed in advance, the system can build up to a big change in the music and transform the avatar as it arrives, for example from petals to fire. The music decides when; the person shapes how. The idea was the user's, and they like it more the more they think about it. How it fits with decision 23 is still open.
+**Working direction.** With tracks analysed in advance, the system can build up to a big change in the music and transform the avatar as it arrives, for example from petals to fire. The music decides when; the person shapes how. The idea was the user's, and he likes it more the more he thinks about it. How it fits with decision 23 is still open.
 
 **Reason:** a dancer does not choose the shape of the music, only how they react to it, so this can sit alongside creative control (decision 26). It could also be a brilliant experience, especially the first time.
 
