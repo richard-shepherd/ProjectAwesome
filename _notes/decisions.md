@@ -181,3 +181,9 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 **Working direction.** With tracks analysed in advance, the system can build up to a big change in the music and transform the avatar as it arrives, for example from petals to fire. The music decides when; the person shapes how. The idea was the user's, and they like it more the more they think about it. How it fits with decision 23 is still open.
 
 **Reason:** a dancer does not choose the shape of the music, only how they react to it, so this can sit alongside creative control (decision 26). It could also be a brilliant experience, especially the first time.
+
+## 36. The music can set the shape of the experience (2026-12-22)
+
+**Working direction.** The music sets the overall shape and which effects are available, and the person decides how they are expressed. For example, delicate painting in quiet passages, gathering energy in build-ups, and eruptions at big moments. The same gesture can therefore do different things at different points in a track. The user likes this a lot, but as one way the system can be set to work, not necessarily the only one.
+
+**Reason:** it extends decision 35 to the whole experience, and gives variety without more gestures to learn (decision 8).

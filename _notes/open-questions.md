@@ -18,7 +18,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How do music-led transformations (decision 35) fit with the avatar being the person's choice (decision 23)?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
-- What is automatic from the music, and what comes from the person?
+- Decision 36 is one way to divide control between the music and the person. What other ways should be offered, and how does the person choose between them?
 - How much should the avatar exaggerate or polish a person's movement before it stops feeling like them?
 
 ### To settle by trying them out
