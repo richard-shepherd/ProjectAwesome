@@ -26,6 +26,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How does the system know when the person is painting, and when they are only moving?
 - How long do painted things last?
 - Are hand trails always on? How does a transformation end?
+- For the petal figure, what makes it gather and what makes it scatter: moving, stillness or something else?
 
 ## Music playback
 

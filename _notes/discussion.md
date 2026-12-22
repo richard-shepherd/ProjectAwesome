@@ -210,3 +210,9 @@ Claude's suggestions (not agreed):
 - Let movement control it: stillness loosens the figure and moving gathers it, or the reverse; fast movements shed petals, which trail and then return. Painted flowers could supply the petals.
 - The same system with other particles could give embers, leaves, snow or sparks, so it may share its foundations with the fire effect.
 - Difficulty: the particles are the easier part. A convincing body needs a body surface, from a depth camera or from a 3D figure driven by the skeleton. The film's face detail would need a modelled face; a plain head shape is more realistic to begin with.
+
+User's response:
+
+- What matters is the beautiful movement between petals and a figure, in either direction. Facial features are not most important.
+- It would work well as an example avatar, or as something that can happen to an avatar.
+- Whether moving or stillness gathers the figure is to be decided later.
