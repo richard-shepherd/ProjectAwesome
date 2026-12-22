@@ -1,6 +1,6 @@
 # ProjectAwesome
 
-A room where music and a person's movements create visual effects all around them, eventually projected on the walls and ceiling, with an avatar of the person among them. The core principle is creative control: movement shapes the effects and does not merely trigger them. It should be immersive, fun and flattering for anyone, not only good dancers. Development starts on one monitor with a webcam. Turning the body into a musical instrument is a much later phase.
+A room where music and a person's movements create visual effects all around them, eventually projected on the walls and ceiling, with an avatar of the person among them. The core principle is creative control: movement shapes the effects and does not merely trigger them. By default the music sets the shape of the experience and which effects are available, and the person decides how they are expressed. It should be immersive, fun and flattering for anyone, not only good dancers. Development starts on one monitor with a webcam. Turning the body into a musical instrument is a much later phase.
 
 Claude writes the code and the user directs.
 

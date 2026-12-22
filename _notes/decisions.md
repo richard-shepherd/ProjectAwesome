@@ -187,3 +187,19 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 **Working direction.** The music sets the overall shape and which effects are available, and the person decides how they are expressed. For example, delicate painting in quiet passages, gathering energy in build-ups, and eruptions at big moments. The same gesture can therefore do different things at different points in a track. The user likes this a lot, but as one way the system can be set to work, not necessarily the only one.
 
 **Reason:** it extends decision 35 to the whole experience, and gives variety without more gestures to learn (decision 8).
+
+## 37. Three modes, with music-led as the default (2026-12-22)
+
+**Working direction.**
+
+- **Music-led (default, especially for new users):** the music sets the shape and which effects are available, and the person expresses them (decision 36).
+- **Free:** everything is available all the time, and nothing changes unless the person changes it.
+- **Choreographed:** what happens at each point in a track is decided in advance, for example for a performance.
+
+**Reason:** the user sees automatic, music-led mode as a really significant addition, which adds a huge element of "awesome".
+
+## 38. Similar gestures, different effects as the music changes (2026-12-22)
+
+**Working direction.** Gestures stay similar throughout, but what they produce changes with the music: for example, throwing fireworks in one part and throwing flowers or plants that climb the walls in another. Effects already in the room can be transformed too.
+
+**User's example:** flowers are growing up the wall when the music transition arrives, and they explode into fireworks.

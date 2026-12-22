@@ -232,3 +232,15 @@ Claude's view (not agreed):
 - Use it for a few big moments per track, or it stops being special.
 - It conflicts with decision 23 (the avatar is the person's choice). One answer: the person chooses a pair or set of avatars, or a "surprise me" option, and the music moves between them.
 - Automatic analysis should find many big changes but will miss or misplace some. With about ten tracks, the timings can be checked and corrected by hand, and stored in a plain file per track.
+
+### Modes, and effects that transform
+
+The user agreed to three modes, with music-led as the default, and suggested that effects already in the room could transform when the music does; see decisions 37 and 38.
+
+Claude's suggestions (not agreed):
+
+- One timeline per track, saying what is available when, could serve all three modes: analysis writes it for music-led, the user edits it for choreographed, and free mode ignores it.
+- In music-led mode, the room should show a change before gestures start behaving differently, so it does not feel like a fault.
+- What the person has painted becomes the fuel for the big moment: more flowers, more fireworks, bursting from where each one was planted.
+- An effect in mid-flight at the transition changes as it goes, for example a thrown flower that bursts into a firework.
+- Technically, effects need to hand over their positions, movement and colours to the next effect, just as avatars do (decision 34).
