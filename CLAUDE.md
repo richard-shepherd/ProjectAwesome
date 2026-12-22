@@ -8,6 +8,10 @@ Claude writes the code and the user directs.
 
 **Do not write any code until the user gives an explicit instruction to start coding.** Agreement with a plan or suggestion is not that instruction. The discussion may span several sessions. Until then, the only files to create or change are this one and the notes in `_notes/`.
 
+## Git
+
+Claude may commit. **Claude must not push: the user does all pushing.** The main branch is `main`.
+
 ## Notes
 
 At the start of a session, read these to pick up where the discussion left off. Update them as the discussion progresses.
