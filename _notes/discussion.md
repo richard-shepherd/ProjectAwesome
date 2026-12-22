@@ -220,3 +220,15 @@ User's response:
 Claude suggested using the petal effect to change from one avatar to another. The user loves the idea of avatars transforming with beautiful or impressive transitions; see decision 34. Claude's suggestion (not agreed): each transition could have its own character, such as petals, embers or shattering geometry.
 
 The user pointed out that the change to full fire in the old version was already a transformation of the avatar, but without this extra level: the process of transformation itself. They think that will add something magical. So the process matters as much as the result, and this applies to the fire effect (decision 12) as well as to changes of avatar.
+
+### Music-led transformations (user's idea, not decided)
+
+Because known tracks can be analysed in advance (decision 16), the system could build up to a change in the music and transform the avatar automatically as it arrives. The user's example: petals in the softer parts, fire in the metal parts. The user is not sure whether it is good: it goes a bit against full control, but could be awesome, especially the first time, when unexpected.
+
+Claude's view (not agreed):
+
+- Worth trying. The music decides when; the person shapes how: their movement affects the build-up, and the size and direction of the change.
+- The person never loses control of their body or effects, and can still start, hold back or undo a change themselves.
+- Use it for a few big moments per track, or it stops being special.
+- It conflicts with decision 23 (the avatar is the person's choice). One answer: the person chooses a pair or set of avatars, or a "surprise me" option, and the music moves between them.
+- Automatic analysis should find many big changes but will miss or misplace some. With about ten tracks, the timings can be checked and corrected by hand, and stored in a plain file per track.
