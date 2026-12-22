@@ -35,7 +35,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - Is a phone wanted as a backup control?
 - How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
-- Which track, or style of music, to use first?
+- Which track to use first, for the fire? (Claude suggested a strong beat and clear changes.)
+- Which track to use for the petals and the transition? (The user will look for one.)
 
 ## Technical (later)
 
