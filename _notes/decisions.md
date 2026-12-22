@@ -171,3 +171,7 @@ A wristband or similar stays available as an option, especially if it would sign
 It must work for "dad-dancer types", not only skilled dancers. A good dancer would make it look even better, but must not be needed.
 
 **Reason:** people shown the old version found it cool, but said it needed someone who could dance. The best moments were when the user could forget the system and just "do" it, or "be" it, rather than "use" it.
+
+## 34. Avatars can transform from one to another (2026-12-22)
+
+**Working direction.** The avatar can change during a session, with beautiful or impressive transitions, for example dissolving into petals as one avatar and gathering as the next. This extends decision 22, where the avatar was chosen at the start. The idea was Claude's, and the user loves it.

@@ -216,3 +216,5 @@ User's response:
 - What matters is the beautiful movement between petals and a figure, in either direction. Facial features are not most important.
 - It would work well as an example avatar, or as something that can happen to an avatar.
 - Whether moving or stillness gathers the figure is to be decided later.
+
+Claude suggested using the petal effect to change from one avatar to another. The user loves the idea of avatars transforming with beautiful or impressive transitions; see decision 34. Claude's suggestion (not agreed): each transition could have its own character, such as petals, embers or shattering geometry.

@@ -14,7 +14,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Experience
 
-- Can the avatar be changed during a session, or only at the start?
+- What makes one avatar change into another: a gesture, the menu, the music, or a change of world?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
 - What is automatic from the music, and what comes from the person?
