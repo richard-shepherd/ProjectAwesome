@@ -218,3 +218,5 @@ User's response:
 - Whether moving or stillness gathers the figure is to be decided later.
 
 Claude suggested using the petal effect to change from one avatar to another. The user loves the idea of avatars transforming with beautiful or impressive transitions; see decision 34. Claude's suggestion (not agreed): each transition could have its own character, such as petals, embers or shattering geometry.
+
+The user pointed out that the change to full fire in the old version was already a transformation of the avatar, but without this extra level: the process of transformation itself. They think that will add something magical. So the process matters as much as the result, and this applies to the fire effect (decision 12) as well as to changes of avatar.
