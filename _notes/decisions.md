@@ -112,17 +112,17 @@ Refine how selection works later.
 
 ## 21. Order of work (2026-12-22)
 
-The order in [plan.md](plan.md) is agreed, with stage 1 later revised by decision 28. Coding still waits for an explicit instruction.
+The order in [plan.md](plan.md) is agreed, with stage 1 later revised by decisions 28 and 39. Coding still waits for an explicit instruction.
 
 ## 22. A choice of avatars (2026-12-22)
 
-The person chooses an avatar at the start of the session. Example options: seeing yourself, a particle version, a geometric rendering, a character in a style *like* KPop Demon Hunters (original, see decision 13).
+The person chooses an avatar at the start of the session (it can also change later, see decision 34). Example options: seeing yourself, a particle version, a geometric rendering, a character in a style *like* KPop Demon Hunters (original, see decision 13).
 
 **Reason:** some people would love to see themselves, while others would prefer something more abstract. The user prefers abstract.
 
 ## 23. The avatar is the person's choice, and the world only dresses it (2026-12-22)
 
-For example, embers in a metal world or petals in a flower world. This refines decision 8, where each world had its own avatar style.
+For example, embers in a metal world or petals in a flower world. This refines decision 8, where each world had its own avatar style. Music-led transformations (decision 35) may change this; how they fit together is still open.
 
 ## 24. Abstract avatars are found by experiment (2026-12-22)
 

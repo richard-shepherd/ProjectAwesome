@@ -11,10 +11,11 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 ## Plan
 
 - Is there anything else to discuss before coding starts?
+- Where do music-led mode, the track timelines and effects that transform (such as flowers into fireworks) go in the order of work? They are not in [plan.md](plan.md) yet, apart from the petals and fire transition.
 
 ## Experience
 
-- What makes one avatar change into another: a gesture, the menu, the music, or a change of world?
+- Besides the music (decision 35), what can make one avatar change into another: a gesture, the menu, a change of world?
 - How do music-led transformations (decision 35) fit with the avatar being the person's choice (decision 23)?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?

@@ -249,3 +249,20 @@ Claude's further suggestions (the user likes these, but as suggestions, not firm
 
 - **Spreading:** at the big moment the avatar ignites first, then the explosion races outwards from the person along the walls and over the ceiling, setting off the painted flowers as it reaches them.
 - **Settling:** as the music softens, the falling sparks settle and take root as new flowers. A whole track could then flow as a cycle: grow, erupt, settle, grow again.
+
+### Further suggestions from Claude about transformations (not agreed)
+
+- The person shapes a transition as well as starting it: slow, flowing movement gives a gentle dissolve, and a sudden one a burst. Loose petals or embers still follow the person between figures.
+- If every avatar can be broken into particles and rebuilt from them, any avatar can change into any other without a separate transition for each pair.
+- Petals swirl in on curved paths, arrive at different times and flutter as they go. To be tuned by eye.
+- Fire as a process: sparks where the crossed arms meet, then flames spreading along the arms and down the body, then fully alight with the shape still readable, then embers that gather into the next figure. The person's energy could hold it partway, push it on or let it die back.
+
+### Choosing a track for the petals
+
+The user will look for one. Claude's suggested qualities: a clear contrast between a soft part and a heavy part that arrives at a definite moment; a build-up of about 10 to 30 seconds; a quiet section of at least 30 seconds or so; ideally a return to the soft part; a fairly steady beat; and a music file the user owns. One track might serve for both the fire and the petals. Claude can look at where the big changes fall in any candidates.
+
+### Where things stand at the end of session 2
+
+- Decisions 34 to 39 were added. The main advances are transformations, music-led mode as the default, and petals as the step after fire.
+- No code has been written, and the user has not yet said to start.
+- Next: the user looks for a track. Other clips or images that inspire him are welcome.
