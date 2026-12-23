@@ -314,3 +314,5 @@ Claude's suggestions (not agreed):
 - Limits: a projector cannot match a laser's brightness or purity of colour, so it depends on a dark room, glow and good contrast. Beams will appear on the walls, not in mid-air. Thin, crisp lines will show tracking jitter more than petals or fire do.
 - Avoid rapid full-room flashing, for comfort and because of photosensitive epilepsy.
 - Would be a useful contrast to fire and flowers when working out the shared effect traits.
+
+What the user remembers most about the show: the shapes themselves, the way they moved with the music, and the feeling of being surrounded, all three. He agreed that the lasers should not be real (decision 40).

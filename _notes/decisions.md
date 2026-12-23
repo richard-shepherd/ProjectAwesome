@@ -207,3 +207,9 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 ## 39. Petals come second, after the fire proof of concept (2026-12-22)
 
 **Working direction.** Once the first proof of concept with fire works, add the petal avatar and the transition to petals. The user will look for an appropriate track. Claude has placed this in stage 1 of [plan.md](plan.md), after webcam tracking and before painting; the exact position can change.
+
+## 40. Laser effects are simulated, not real lasers (2026-12-23)
+
+Any laser light show effect is projected like the other effects.
+
+**Reason:** real lasers would raise eye-safety problems with a person moving among them.
