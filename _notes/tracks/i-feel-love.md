@@ -1,6 +1,6 @@
 # Track analysis: I Feel Love
 
-Donna Summer, 1977. File: `D:\music\ProjectAwesome\I Feel Love.mp3` (outside the repo, 6:12, 128 kbps). Measured 2026-12-23 with a throwaway script, including automatic separation of the voice. Claude cannot hear the track, so the section names are guesses from the measurements and need the user's confirmation. Times are approximate, to about a second.
+Donna Summer, 1977. File: `D:\music\ProjectAwesome\I Feel Love.mp3` (outside the repo, 6:12, 128 kbps). Measured 2026-12-23 with a throwaway script, including automatic separation of the voice. Claude cannot hear the track, but the user has confirmed that the timeline is correct. Times are approximate, to about a second.
 
 ## Beat
 
@@ -8,7 +8,7 @@ Steady at about 125.1 beats per minute from start to finish, with no drift found
 
 ## Sections
 
-| Time | What was measured | Probable section |
+| Time | What was measured | Section |
 |---|---|---|
 | 0:00-0:15 | Near silence, then a fade-in | Lead-in |
 | 0:15-0:50 | Full rhythm, almost no voice (a faint trace at 0:28) | Introduction |

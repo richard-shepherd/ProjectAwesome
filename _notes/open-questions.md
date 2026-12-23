@@ -40,8 +40,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
 - Which track to use for the fire? (Claude suggested a strong beat and clear changes.)
-- Do the measured sections of "I Feel Love" match what the user hears, and should petals follow the voice? (See [i-feel-love.md](tracks/i-feel-love.md).)
-- Where is track analysis kept? (Claude suggests in the repo, with the music files outside it.)
+- Should petals follow the voice in "I Feel Love", and lasers the instrumental parts? (See [i-feel-love.md](tracks/i-feel-love.md).)
 
 ## Technical (later)
 

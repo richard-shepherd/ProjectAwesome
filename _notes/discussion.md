@@ -402,4 +402,4 @@ Claude's view (not agreed):
 - Lost by postponing fire: an early test of a build-up and eruption (decision 35). Thin lines will also show tracking jitter more.
 - If agreed, this changes decisions 12 and 39 and stage 1 of [plan.md](plan.md).
 - The user agreed to the change of plan, and to a throwaway script to analyse the track. Results: [i-feel-love.md](tracks/i-feel-love.md). This was not permission to start coding the project.
-- The user asked where track analysis should live, and suggested a folder per song if outside the repo. Claude suggests keeping it in the repo, with the music files outside (not agreed).
+- The user asked where track analysis should live, and suggested a folder per song if outside the repo. He agreed to keep it in the repo, with the songs outside (decision 45), and confirmed that the timeline is correct.

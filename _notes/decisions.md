@@ -246,3 +246,9 @@ Decide then whether one is worth having as a development tool, before spending o
 The initial version uses "I Feel Love", with laser shapes first, then petals and the transitions between the two. Fire moves to later, with a track of its own. Changes decisions 12 and 39, and stage 1 of [plan.md](plan.md).
 
 **Reason:** the user suggested the track, which suits both petals and lasers. Lasers are simpler to build, test creative control (decision 26) straight away, and need only a tracked skeleton.
+
+## 45. Track analysis in the repo, songs outside it (2026-12-23)
+
+Songs stay in `D:\music\ProjectAwesome`, and the analysis refers to them by file name. The analysis is kept as notes in `_notes/tracks/` for now, and becomes a data file the app can read once coding starts.
+
+**Reason:** the analysis is small text that may be corrected by hand, so its history is worth keeping. The songs are large and copyrighted.
