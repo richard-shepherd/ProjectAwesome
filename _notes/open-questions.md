@@ -12,6 +12,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Is there anything else to discuss before coding starts?
 - Where do music-led mode, the track timelines, effects that transform (such as flowers into fireworks), the avatar coming and going (decision 41) and the laser effect go in the order of work? They are not in [plan.md](plan.md) yet, apart from the petals and fire transition.
+- Is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Claude suggests deciding after stage 1; see session 4 in [discussion.md](discussion.md).)
 
 ## Experience
 
@@ -51,6 +52,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How reliably can facing direction be detected, especially facing away from the sensor?
 - How many projectors, and how to handle people's shadows?
 - What computer?
+- Are the graphics created as one 3D space, with the walls and ceiling as views of it? (Suggested by Claude in session 1, raised again by the user in session 4, not yet formally agreed.) If so, is the perspective fixed for the centre of the room, or does it follow the person's head?
 
 ## Later phase: musical instrument
 

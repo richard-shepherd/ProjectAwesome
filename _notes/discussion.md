@@ -361,3 +361,23 @@ Claude's view (not agreed):
 - Limits of 3D on walls: perspective is exactly right from one position only, and both eyes see the same picture. Things on or beyond the walls should work well; things floating in mid-air inside the room will not. Following the person's head would add a strong sense of depth, but could swim if tracking lags, and looks wrong to anyone else.
 - VR as a development tool: stand in a simulated room with the effects on its walls, to judge scale, surround and the balance of avatar and room (decision 41) before buying projectors. Its hand tracking could also be a comparison for fine control. It would flatter the result, so it cannot replace a projection trial.
 - Not needed for the first steps of stage 1.
+
+### Buying a headset for development
+
+The user does not own a headset and asked what one costs. UK prices found by web search on 2026-12-23 (sources disagreed on some, so recheck before buying):
+
+- Meta Quest 3S: £319.99 (128GB) or £409.99 (256GB). On offer at £287.99 and £368.99, reportedly until 24 December. https://www.meta.com/gb/quest/quest-3s/
+- Meta Quest 3 (512GB): £549.99 at Meta. A September review quoted £469.99 on Amazon.
+- Other makes were not researched.
+- Laptop: Meta recommends RTX 20-series graphics or better for use with a PC, but support for the RTX 2060 Max-Q was not confirmed. Heavy particle effects may need simplifying in VR. https://www.meta.com/en-gb/help/quest/140991407990979/
+
+Claude's suggestions (not agreed):
+
+- Do not buy yet: there is nothing to view until the simulated room and some effects exist. Decide after stage 1, before spending on projectors.
+- The cheapest 3S should be enough. Borrowing a headset for an afternoon might answer most of the questions.
+
+### Where things stand at the end of session 4
+
+- A short session. No new decisions. The user raised VR as a thought only, and has not yet responded to Claude's view on VR, 3D graphics or when to buy a headset.
+- No code has been written, and the user has not yet said to start.
+- Next: more ideas if the user has them, whether to agree the single 3D space, and the user is still to find a track for the petals and fire.
