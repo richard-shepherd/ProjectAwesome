@@ -224,3 +224,15 @@ Any laser light show effect is projected like the other effects.
 - Effects come from the real person, even when the avatar is visible. A firework appears where the person's arm points, not from the avatar's hand.
 
 **Reason:** an avatar that is always on the wall could make the experience feel 2D, as if effects came from it and not from the person in the centre of the room. The concern was the user's, and he feels this solves it. He expects people to really enjoy summoning the avatar.
+
+## 42. One 3D space, with the walls and ceiling as windows into it (2026-12-23)
+
+The graphics are created as a single 3D world, and each wall and the ceiling is a view of it. The perspective is fixed for the centre of the room to begin with. Following the person's head could be tried later as an experiment.
+
+**Reason:** everything else is built on it, and it allows depth beyond the walls. For the limits of 3D on walls, see session 4 in [discussion.md](discussion.md).
+
+## 43. No VR headset until after stage 1 (2026-12-23)
+
+Decide then whether one is worth having as a development tool, before spending on projectors.
+
+**Reason:** there is nothing to look at in one until the simulated room and some effects exist.

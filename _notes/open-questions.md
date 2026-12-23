@@ -12,7 +12,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Is there anything else to discuss before coding starts?
 - Where do music-led mode, the track timelines, effects that transform (such as flowers into fireworks), the avatar coming and going (decision 41) and the laser effect go in the order of work? They are not in [plan.md](plan.md) yet, apart from the petals and fire transition.
-- Is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Claude suggests deciding after stage 1; see session 4 in [discussion.md](discussion.md).)
+- After stage 1: is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Waiting until then is decision 43.)
 
 ## Experience
 
@@ -39,8 +39,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - Is a phone wanted as a backup control?
 - How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
-- Which track to use first, for the fire? (Claude suggested a strong beat and clear changes.)
-- Which track to use for the petals and the transition? (The user will look for one.)
+- Which track to use for the fire? (Claude suggested a strong beat and clear changes.)
+- Should "I Feel Love", with petals and lasers, replace fire as the initial version? (Raised by the user in session 5, see [discussion.md](discussion.md).)
 
 ## Technical (later)
 
@@ -52,7 +52,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How reliably can facing direction be detected, especially facing away from the sensor?
 - How many projectors, and how to handle people's shadows?
 - What computer?
-- Are the graphics created as one 3D space, with the walls and ceiling as views of it? (Suggested by Claude in session 1, raised again by the user in session 4, not yet formally agreed.) If so, is the perspective fixed for the centre of the room, or does it follow the person's head?
+- Should the perspective follow the person's head? (Fixed for the centre of the room to begin with, decision 42.)
 
 ## Later phase: musical instrument
 
