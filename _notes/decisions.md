@@ -38,7 +38,7 @@ Beat detection is needed.
 
 ## 7. Standing still does not stop the experience (2026-12-22)
 
-The music keeps playing and the avatar stays visible. For what else is shown, see decision 11.
+The music keeps playing and the avatar stays visible. (Decision 41 now lets the avatar come and go, so whether it is visible when still is open again.) For what else is shown, see decision 11.
 
 ## 8. Three kinds of effect, grouped into "worlds" (2026-12-22)
 
@@ -213,3 +213,14 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 Any laser light show effect is projected like the other effects.
 
 **Reason:** real lasers would raise eye-safety problems with a person moving among them.
+
+## 41. The avatar comes and goes, through transitions (2026-12-23)
+
+**Working direction.**
+
+- The avatar is not always visible. It never simply appears or disappears: it forms from the room and dissolves back into it, in a way that suits the world. For example, it bursts into petals that become the flowers the person paints with, and later the petals gather into the figure again.
+- The person can summon it.
+- In music-led and choreographed modes, the music analysis or the choreography can decide when it comes and goes.
+- Effects come from the real person, even when the avatar is visible. A firework appears where the person's arm points, not from the avatar's hand.
+
+**Reason:** an avatar that is always on the wall could make the experience feel 2D, as if effects came from it and not from the person in the centre of the room. The concern was the user's, and he feels this solves it. He expects people to really enjoy summoning the avatar.

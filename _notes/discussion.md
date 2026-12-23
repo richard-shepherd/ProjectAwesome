@@ -334,3 +334,5 @@ Claude's suggestions (not agreed):
 - Rule: effects always come from the real person, even when the avatar is visible. A thrown firework appears where the person's arm points, never from the avatar's hand.
 - An avatar at the very start shows a newcomer that the system can see them.
 - A monitor will mislead here: the person is outside the picture, so the avatar will seem more necessary than it would in a room. Do not settle this from stage 1 alone.
+
+The user likes these ideas and feels they solve the problem, which had been worrying him; see decision 41. He particularly likes the avatar coming and going through a transition, and being able to summon it.

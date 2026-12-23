@@ -18,7 +18,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - Besides the music (decision 35), what can make one avatar change into another: a gesture, the menu, a change of world?
 - How do music-led transformations (decision 35) fit with the avatar being the person's choice (decision 23)?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
-- When should the avatar be visible, and when not, so that effects feel as if they come from the person and not from the avatar on the wall? Decisions 7 and 11 currently assume it stays visible when the person is still. (See session 3 in [discussion.md](discussion.md).)
+- How is the avatar summoned and dismissed (decision 41), and does it gather when the person is still? The balance between avatar and room effects needs judging in a real room, not only on a monitor.
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
 - How does the person choose between the three modes (decision 37)?
 - Is pointing precise enough to pick out one effect and manipulate it? If not, gestures conduct everything in the room (the user leans this way for many gestures). To be tested with real tracking.
