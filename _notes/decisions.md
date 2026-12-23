@@ -72,6 +72,8 @@ The avatar breathes and shimmers with the music while the world settles into som
 
 ## 12. Avatar on fire is the first effect (2026-12-22)
 
+**Partly superseded by decision 44:** lasers and petals now come before fire. Code-generated effects still come before dancing animals.
+
 Code-generated effects (fire, flowers, fireworks) come before dancing animals, which need character models and animation.
 
 **Reason:** the fire effect tests tracking, a gesture and particles together, and the user already knows it is cool.
@@ -206,6 +208,8 @@ It must work for "dad-dancer types", not only skilled dancers. A good dancer wou
 
 ## 39. Petals come second, after the fire proof of concept (2026-12-22)
 
+**Superseded by decision 44.** Petals still come second, but after lasers.
+
 **Working direction.** Once the first proof of concept with fire works, add the petal avatar and the transition to petals. The user will look for an appropriate track. Claude has placed this in stage 1 of [plan.md](plan.md), after webcam tracking and before painting; the exact position can change.
 
 ## 40. Laser effects are simulated, not real lasers (2026-12-23)
@@ -236,3 +240,9 @@ The graphics are created as a single 3D world, and each wall and the ceiling is 
 Decide then whether one is worth having as a development tool, before spending on projectors.
 
 **Reason:** there is nothing to look at in one until the simulated room and some effects exist.
+
+## 44. Lasers first, then petals, on "I Feel Love" (2026-12-23)
+
+The initial version uses "I Feel Love", with laser shapes first, then petals and the transitions between the two. Fire moves to later, with a track of its own. Changes decisions 12 and 39, and stage 1 of [plan.md](plan.md).
+
+**Reason:** the user suggested the track, which suits both petals and lasers. Lasers are simpler to build, test creative control (decision 26) straight away, and need only a tracked skeleton.

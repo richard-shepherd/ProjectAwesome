@@ -386,7 +386,7 @@ Claude's suggestions (not agreed):
 
 - The user agreed to the single 3D space and to waiting on a VR headset (decisions 42 and 43).
 
-### Track idea: "I Feel Love" (user's suggestion, not yet decided)
+### Track idea: "I Feel Love" (user's suggestion, later agreed, decision 44)
 
 `D:\music\ProjectAwesome\I Feel Love.mp3` (outside the project). The user's thoughts:
 
@@ -401,4 +401,5 @@ Claude's view (not agreed):
 - Without sharp transition points, changes can be gradual dissolves. Lasers could follow the synthesizer and petals the voice, so the balance shifts with the music.
 - Lost by postponing fire: an early test of a build-up and eruption (decision 35). Thin lines will also show tracking jitter more.
 - If agreed, this changes decisions 12 and 39 and stage 1 of [plan.md](plan.md).
-- The track has not been analysed. No audio tools are installed, so it needs a small script, which waits for the user's permission.
+- The user agreed to the change of plan, and to a throwaway script to analyse the track. Results: [i-feel-love.md](tracks/i-feel-love.md). This was not permission to start coding the project.
+- The user asked where track analysis should live, and suggested a folder per song if outside the repo. Claude suggests keeping it in the repo, with the music files outside (not agreed).

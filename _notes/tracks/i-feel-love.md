@@ -1,0 +1,30 @@
+# Track analysis: I Feel Love
+
+Donna Summer, 1977. File: `D:\music\ProjectAwesome\I Feel Love.mp3` (outside the repo, 6:12, 128 kbps). Measured 2026-12-23 with a throwaway script, including automatic separation of the voice. Claude cannot hear the track, so the section names are guesses from the measurements and need the user's confirmation. Times are approximate, to about a second.
+
+## Beat
+
+Steady at about 125.1 beats per minute from start to finish, with no drift found. Beats fitted an even grid to within 26 ms. A beat is about 0.48 s, and 32 beats about 15.3 s.
+
+## Sections
+
+| Time | What was measured | Probable section |
+|---|---|---|
+| 0:00-0:15 | Near silence, then a fade-in | Lead-in |
+| 0:15-0:50 | Full rhythm, almost no voice (a faint trace at 0:28) | Introduction |
+| 0:50-1:30 | Voice in three phrases of about 10 s: 0:50, 1:05, 1:20 | Verse 1 |
+| 1:35-1:54 | Longer voice passage, brighter sound | Chorus 1 |
+| 1:54-2:06 | No voice | Break |
+| 2:06-2:47 | Three phrases: 2:06, 2:22, 2:37 | Verse 2 |
+| 2:51-3:17 | Longer voice passage, brighter sound | Chorus 2 |
+| 3:17-4:13 | No voice. High sounds fall away in steps from 3:14 to 3:21 and return at about 3:42 | Long instrumental, stripped back at first |
+| 4:13-4:56 | Three phrases: 4:13, 4:31, 4:46 | Verse 3 |
+| 5:01-5:28 | Longer voice passage, brighter sound | Chorus 3 |
+| 5:27-5:50 | Voice goes, high sounds fall away again | Stripped-back ending |
+| 5:50-6:00 | Fade, then silence to 6:12 | Fade-out |
+
+## What it suggests (Claude's view, not agreed)
+
+- Verse phrases start about every 15 to 16 s, with gaps of about 5 s. Petals could gather with each phrase and loosen into laser lines in each gap.
+- The choruses suit the fullest petals. The 3:17-4:13 instrumental suits lasers alone: sparse at first, then filling the room at 3:42, the clearest single change within the track.
+- Skip the near silence at each end when playing.

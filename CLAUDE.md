@@ -22,6 +22,7 @@ At the start of a session, read these to pick up where the discussion left off. 
 - [_notes/platform.md](_notes/platform.md): software platform research and approach (Unity, tentative)
 - [_notes/plan.md](_notes/plan.md): order of work
 - [_notes/tracking.md](_notes/tracking.md): tracking research, webcam and depth cameras
+- [_notes/tracks/i-feel-love.md](_notes/tracks/i-feel-love.md): analysis of the first track, with sections and timings
 - [_notes/earlier-version.md](_notes/earlier-version.md): what the old video shows (background, not to be copied)
 
 Many decisions are deliberately not firm: check for "working direction" and "tentative" before relying on one. Record something as a decision only once the user has agreed to it. Suggestions and ideas under consideration belong in the discussion notes or open questions. Link any new notes file here.
