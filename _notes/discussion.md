@@ -300,3 +300,17 @@ Claude's suggestions (not agreed):
 - The effect notices the person: flowers turn and open towards the hand, a firework hangs and brightens, flames lean in. Each effect does this in its own way.
 - Make it gradual: everything near where the person points responds a little, and the nearest most. Holding the point gathers the response into one effect. Imprecise pointing then still looks good, and the same system covers both conducting and handling one thing.
 - Attention lingers briefly, so it does not flicker between neighbours when the hand wobbles.
+
+### Effect idea: laser light show (user's idea)
+
+When younger, the user saw a laser light show set to the music of the Beatles at a planetarium. It was "completely great", and the nearest thing he has seen to Project Awesome, except that he was not controlling it.
+
+Claude's suggestions (not agreed):
+
+- Simulated with projection, not real lasers, which would raise eye-safety problems with a person moving among them.
+- Suits creative control well: looping, spirograph-like figures come from a few numbers (size, spin, number of loops, complexity), so continuous movement can reshape them directly while the music makes them pulse.
+- Possible forms: glowing figures that hang in the room, fans of beams from the hands, a tunnel around the person, and the avatar drawn as a few bright laser lines.
+- Could be a world of its own, and could transform: a line drawing of a flower becoming a real one, or beams shattering into fireworks.
+- Limits: a projector cannot match a laser's brightness or purity of colour, so it depends on a dark room, glow and good contrast. Beams will appear on the walls, not in mid-air. Thin, crisp lines will show tracking jitter more than petals or fire do.
+- Avoid rapid full-room flashing, for comfort and because of photosensitive epilepsy.
+- Would be a useful contrast to fire and flowers when working out the shared effect traits.
