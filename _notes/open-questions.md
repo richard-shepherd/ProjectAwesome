@@ -20,6 +20,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
 - How does the person choose between the three modes (decision 37)?
+- Is pointing precise enough to pick out one effect and manipulate it? If not, gestures conduct everything in the room (the user leans this way for many gestures). To be tested with real tracking.
 - How much should the avatar exaggerate or polish a person's movement before it stops feeling like them?
 
 ### To settle by trying them out

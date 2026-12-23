@@ -266,3 +266,37 @@ The user will look for one. Claude's suggested qualities: a clear contrast betwe
 - Decisions 34 to 39 were added. The main advances are transformations, music-led mode as the default, and petals as the step after fire.
 - No code has been written, and the user has not yet said to start.
 - Next: the user looks for a track. Other clips or images that inspire him are welcome.
+
+## Session 3: 2026-12-23
+
+### Libraries of gestures and effects (user's idea, a sketch only)
+
+The user does not want this to constrain how the code is written.
+
+- An extendable library of gestures and an extendable library of effects, with code that connects them through shared traits, interfaces or similar. This builds on decision 30.
+- Some effects are only started by a gesture, such as growing a flower or launching a firework.
+- Others have several stages, and gestures can control or alter them after launch, for example changing their size or moving them around.
+
+Claude's suggestions (not agreed):
+
+- Gestures give two kinds of output: moments (a throw, crossed arms) with strength and direction, and continuous values (hand position, speed, distance between the hands).
+- Effects declare what they respond to, such as start, move, resize, release or transform. Any gesture output of the right kind can be connected to any of these.
+- The connections are a separate list, which can differ by world and by section of the music (decision 38). The music can drive the same inputs, for example the beat pulsing an effect's size.
+- Every effect must look good if the person starts it and then ignores it. Later control is a bonus, not a duty (decision 33).
+- Build two or three quite different effects before settling the shared traits, rather than guessing them in advance.
+- Example with stages: hands together gather a ball of light, drawing them apart grows it, a throw releases it, a hand steers it in flight, and a sudden movement bursts it.
+- Choosing which effect a gesture controls once several are in the room: held effects follow the hands until released; after that, broad gestures affect everything in the direction the person points. See [open-questions.md](open-questions.md).
+
+### Conducting the room, or handling one effect
+
+User's current thinking (leaning, not a decision):
+
+- What can be targeted in practice will affect this, so many gestures might conduct everything in the room.
+- If pointing turns out to be precise enough, picking out one effect and manipulating it could be added.
+- A selected effect should show that it is selected by changing in a way that still looks good, and not like a "UI".
+
+Claude's suggestions (not agreed):
+
+- The effect notices the person: flowers turn and open towards the hand, a firework hangs and brightens, flames lean in. Each effect does this in its own way.
+- Make it gradual: everything near where the person points responds a little, and the nearest most. Holding the point gathers the response into one effect. Imprecise pointing then still looks good, and the same system covers both conducting and handling one thing.
+- Attention lingers briefly, so it does not flicker between neighbours when the hand wobbles.
