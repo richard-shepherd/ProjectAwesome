@@ -343,3 +343,21 @@ The user likes these ideas and feels they solve the problem, which had been worr
 - New ideas noted but not decided: libraries of gestures and effects connected through shared traits, effects that can be controlled after launch, conducting the room, and a laser light show effect.
 - No code has been written, and the user has not yet said to start.
 - Next: more ideas if the user has them, and the user is still to find a track for the petals and fire.
+
+## Session 4: 2026-12-23
+
+### VR or projection? (raised by the user, a thought to discuss, not necessarily to pursue)
+
+The user's thoughts:
+
+- VR would suit being in the centre of the experience, and gives genuine 3D, with objects at a distance.
+- It also seems almost the opposite idea: part of the point is having the experience without gadgets strapped to you. He thinks of it as AR, "Awesome Reality".
+- He wonders whether the graphics should be created in 3D and projected onto the walls, rather than in 2D, and whether VR could be useful during development.
+
+Claude's view (not agreed):
+
+- Projection stays the goal. A headset works against forgetting the system (decision 33) and wearing nothing (decision 32), and shuts out other people in the room.
+- Yes to 3D. This is the single 3D space suggested in session 1. The walls can act as windows, with things seen beyond them.
+- Limits of 3D on walls: perspective is exactly right from one position only, and both eyes see the same picture. Things on or beyond the walls should work well; things floating in mid-air inside the room will not. Following the person's head would add a strong sense of depth, but could swim if tracking lags, and looks wrong to anyone else.
+- VR as a development tool: stand in a simulated room with the effects on its walls, to judge scale, surround and the balance of avatar and room (decision 41) before buying projectors. Its hand tracking could also be a comparison for fine control. It would flatter the result, so it cannot replace a projection trial.
+- Not needed for the first steps of stage 1.
