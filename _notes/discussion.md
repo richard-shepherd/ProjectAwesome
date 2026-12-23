@@ -316,3 +316,21 @@ Claude's suggestions (not agreed):
 - Would be a useful contrast to fire and flowers when working out the shared effect traits.
 
 What the user remembers most about the show: the shapes themselves, the way they moved with the music, and the feeling of being surrounded, all three. He agreed that the lasers should not be real (decision 40).
+
+### When should the avatar be visible? (raised by the user, important for the design)
+
+User's concern:
+
+- The avatar was a surprisingly good part of the old version, and is still a great idea, especially with transformations.
+- But it makes less sense for much of what has been discussed since: growing flowers around the walls, throwing fireworks, conducting lasers.
+- An avatar on the wall could make it feel 2D, as if the effects come from the avatar on the wall and not from the person in the centre of the room. He is not sure how to reconcile the two.
+
+Claude's suggestions (not agreed):
+
+- There are two different experiences: watching an awesome version of yourself (avatar), and being the source of everything around you (room). Alternate between them rather than running both at full strength.
+- Let transformation be the link. The avatar bursts or dissolves into the room, its petals scattering over the walls and becoming the flowers the person then paints with. Later the room's petals, sparks or laser lines gather back into the avatar.
+- Body effects such as fire need the avatar. Room effects such as painting, throwing and lasers do not.
+- In music-led mode the music decides when the avatar gathers; in free mode a gesture could, such as the crossed arms. Stillness could also draw it together.
+- Rule: effects always come from the real person, even when the avatar is visible. A thrown firework appears where the person's arm points, never from the avatar's hand.
+- An avatar at the very start shows a newcomer that the system can see them.
+- A monitor will mislead here: the person is outside the picture, so the avatar will seem more necessary than it would in a room. Do not settle this from stage 1 alone.
