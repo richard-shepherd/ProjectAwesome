@@ -336,3 +336,10 @@ Claude's suggestions (not agreed):
 - A monitor will mislead here: the person is outside the picture, so the avatar will seem more necessary than it would in a room. Do not settle this from stage 1 alone.
 
 The user likes these ideas and feels they solve the problem, which had been worrying him; see decision 41. He particularly likes the avatar coming and going through a transition, and being able to summon it.
+
+### Where things stand at the end of session 3
+
+- Decisions 40 and 41 were added. The main advance is the avatar coming and going through transitions, which settles a design problem that had been worrying the user. He is very excited about the project.
+- New ideas noted but not decided: libraries of gestures and effects connected through shared traits, effects that can be controlled after launch, conducting the room, and a laser light show effect.
+- No code has been written, and the user has not yet said to start.
+- Next: more ideas if the user has them, and the user is still to find a track for the petals and fire.

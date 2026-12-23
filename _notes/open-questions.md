@@ -11,14 +11,14 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 ## Plan
 
 - Is there anything else to discuss before coding starts?
-- Where do music-led mode, the track timelines and effects that transform (such as flowers into fireworks) go in the order of work? They are not in [plan.md](plan.md) yet, apart from the petals and fire transition.
+- Where do music-led mode, the track timelines, effects that transform (such as flowers into fireworks), the avatar coming and going (decision 41) and the laser effect go in the order of work? They are not in [plan.md](plan.md) yet, apart from the petals and fire transition.
 
 ## Experience
 
 - Besides the music (decision 35), what can make one avatar change into another: a gesture, the menu, a change of world?
 - How do music-led transformations (decision 35) fit with the avatar being the person's choice (decision 23)?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
-- How is the avatar summoned and dismissed (decision 41), and does it gather when the person is still? The balance between avatar and room effects needs judging in a real room, not only on a monitor.
+- How is the avatar summoned and dismissed (decision 41; crossing the arms is one suggestion, but it also lights the fire), and does it gather when the person is still? The balance between avatar and room effects needs judging in a real room, not only on a monitor.
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
 - How does the person choose between the three modes (decision 37)?
 - Is pointing precise enough to pick out one effect and manipulate it? If not, gestures conduct everything in the room (the user leans this way for many gestures). To be tested with real tracking.

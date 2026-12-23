@@ -68,7 +68,7 @@ Gestures should be distinctive poses, with visible feedback as they are recogniz
 
 **Working direction.**
 
-The avatar breathes and shimmers with the music while the world settles into something calm. Completes decision 7.
+The avatar breathes and shimmers with the music while the world settles into something calm. Completes decision 7. Whether the avatar is there at all when still is open again (decision 41).
 
 ## 12. Avatar on fire is the first effect (2026-12-22)
 
