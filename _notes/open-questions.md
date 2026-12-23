@@ -10,7 +10,6 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Plan
 
-- Is there anything else to discuss before coding starts?
 - Where do full music-led mode, effects that transform (such as flowers into fireworks), and the avatar coming and going (decision 41) go in the order of work? They are not in [plan.md](plan.md) yet, apart from the transitions between petals and lasers.
 - After stage 1: is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Waiting until then is decision 43.)
 

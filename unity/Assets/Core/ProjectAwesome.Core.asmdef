@@ -1,0 +1,7 @@
+{
+  "name": "ProjectAwesome.Core",
+  "rootNamespace": "ProjectAwesome.Core",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

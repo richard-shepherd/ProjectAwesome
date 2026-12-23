@@ -1,9 +1,9 @@
 # Order of work
 
-Status: **agreed by the user** (decisions 21, 28 and 44). This is not permission to start: no coding until the user gives an explicit instruction.
+Status: **agreed by the user** (decisions 21, 28 and 44). Coding started on 2026-12-23, with step 1.1.
 
 1. **You and your effects on a monitor.** Built in small steps:
-   1. Five-surface view and simulated room, "I Feel Love" with beat detection, and laser shapes moved with the mouse.
+   1. Five-surface view and simulated room, "I Feel Love" with beat detection, and laser shapes moved with the mouse. Spirograph figures first, with fans of beams to follow (decision 46). *Written, but not yet run in Unity.*
    2. Webcam tracking: the hands shape the lasers, and a crude avatar of laser lines moves with the user.
    3. Petals: a petal avatar, and the transitions between petals and lasers, following the music. Track analysis: [i-feel-love.md](tracks/i-feel-love.md).
    4. Painting: the hand plants flowers on the screen, slow or fast. The mouse can do the same, for testing.

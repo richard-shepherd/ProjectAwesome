@@ -1,0 +1,176 @@
+using System;
+using System.Numerics;
+
+namespace ProjectAwesome.Core
+{
+    /// <summary>The few numbers that describe one figure.</summary>
+    public struct SpirographState
+    {
+        /// <summary>Unit direction from the eye.</summary>
+        public Vector3 Direction;
+        /// <summary>The figure's own "right", carried along as it moves so that it never whips round overhead.</summary>
+        public Vector3 Right;
+        /// <summary>Radius in metres, as it would appear at the wall.</summary>
+        public float Size;
+        /// <summary>Rotation in radians, and its speed per second.</summary>
+        public float Angle, Spin;
+        /// <summary>Number of loops. Values between whole numbers blend the neighbouring shapes.</summary>
+        public float Loops;
+        /// <summary>0 is a plain ring, 1 is deep loops that pass through the centre.</summary>
+        public float Openness;
+        /// <summary>Recent movement, 0 to 1.</summary>
+        public float Energy;
+        public float Hue, Brightness;
+        /// <summary>Slow internal time, so the figure keeps changing when left alone.</summary>
+        public float Drift;
+    }
+
+    public static class Spirograph
+    {
+        public const float MinLoops = 2, MaxLoops = 14;
+
+        /// <summary>The nearest direction to the previous "right" that is square to the direction faced.</summary>
+        public static Vector3 RightFor(Vector3 direction, Vector3 previous)
+        {
+            foreach (var candidate in new[] { previous, Vector3.Cross(Vector3.UnitY, direction), Vector3.UnitX })
+            {
+                var right = candidate - direction * Vector3.Dot(candidate, direction);
+                if (right.LengthSquared() > 1e-4f) return Vector3.Normalize(right);
+            }
+            return Vector3.UnitZ;
+        }
+
+        /// <summary>A point on the closed curve, at t from 0 to 1. X and Y are in the figure's plane, Z is depth.</summary>
+        public static Vector3 Point(in SpirographState s, float t)
+        {
+            double a = 2 * Math.PI * t;
+            float whole = (float)Math.Floor(s.Loops), blend = Maths.Smooth(s.Loops - whole);
+            // Both neighbours are closed curves, so any blend of them is closed as well.
+            double b0 = -(whole - 1) * a, b1 = -whole * a;
+            float inner = s.Openness * 0.5f, outer = 1 - inner;
+            float x = outer * (float)Math.Cos(a) + inner * Maths.Lerp((float)Math.Cos(b0), (float)Math.Cos(b1), blend);
+            float y = outer * (float)Math.Sin(a) + inner * Maths.Lerp((float)Math.Sin(b0), (float)Math.Sin(b1), blend);
+            float z = 0.35f * (float)Math.Sin(2 * a + s.Drift);
+            float c = (float)Math.Cos(s.Angle), n = (float)Math.Sin(s.Angle);
+            return new Vector3(c * x - n * y, n * x + c * y, z);
+        }
+    }
+
+    /// <summary>
+    /// Turns movement into changes in the live figure. Movement always acts at once; the music only
+    /// adds to it and sets limits.
+    /// </summary>
+    public sealed class SpirographController
+    {
+        // To be tuned by eye and hand.
+        private const float FollowSeconds = 0.06f, SizeSeconds = 0.12f, LoopsSeconds = 0.1f;
+        private const float EnergyRise = 0.08f, EnergyFall = 1.2f, FullEnergySpeed = 3f;
+        private const float RestSpin = 0.25f, SpinSettleSeconds = 5f, SpinPerTurn = 5f, MaxSpin = 9f, SwirlPerTurn = 0.35f;
+        private const float LoopsPerTurn = 9f, MinSize = 0.25f, MaxSize = 1.5f;
+
+        private SpirographState _s;
+        private Vector3 _pointing;
+        private float _loopsTarget = 5;
+        private bool _started;
+
+        public SpirographState State => _s;
+
+        public SpirographState Update(in BodyInput body, in MusicState music, float dt)
+        {
+            if (!_started)
+            {
+                _started = true;
+                _pointing = body.Pointing;
+                _s = new SpirographState { Direction = body.Pointing, Right = Spirograph.RightFor(body.Pointing, Vector3.Zero), Loops = _loopsTarget, Spin = RestSpin, Size = SizeFor(body.Spread) };
+            }
+            if (dt <= 0) return _s;
+
+            var (turn, lift) = Movement(_pointing, body.Pointing);
+            _pointing = body.Pointing;
+            float speed = (float)Math.Sqrt(turn * turn + lift * lift) / dt;
+
+            float energy = Math.Min(1, speed / FullEnergySpeed);
+            _s.Energy += (energy - _s.Energy) * Maths.Follow(dt, energy > _s.Energy ? EnergyRise : EnergyFall);
+
+            if (body.Holding)
+            {
+                _s.Spin -= turn * SpinPerTurn;
+                _loopsTarget = Math.Clamp(_loopsTarget + lift * LoopsPerTurn, Spirograph.MinLoops, Spirograph.MaxLoops);
+            }
+            else
+            {
+                _s.Direction = Vector3.Normalize(Vector3.Lerp(_s.Direction, body.Pointing, Maths.Follow(dt, FollowSeconds)) + body.Pointing * 1e-4f);
+                _s.Right = Spirograph.RightFor(_s.Direction, _s.Right);
+                _s.Spin -= turn * SwirlPerTurn;
+                float rest = _s.Spin < 0 ? -RestSpin : RestSpin;
+                _s.Spin += (rest - _s.Spin) * Maths.Follow(dt, SpinSettleSeconds);
+            }
+            _s.Spin = Math.Clamp(_s.Spin, -MaxSpin, MaxSpin);
+            _s.Loops += (_loopsTarget - _s.Loops) * Maths.Follow(dt, LoopsSeconds);
+            _s.Size += (SizeFor(body.Spread) - _s.Size) * Maths.Follow(dt, SizeSeconds);
+            Animate(ref _s, music, dt);
+            return _s;
+        }
+
+        /// <summary>Keeps a figure alive that nobody is controlling.</summary>
+        public static void Animate(ref SpirographState s, in MusicState music, float dt)
+        {
+            s.Angle = (float)Math.IEEERemainder(s.Angle + s.Spin * dt, 2 * Math.PI);
+            s.Drift = (float)Math.IEEERemainder(s.Drift + 0.4f * dt, 2 * Math.PI);
+            s.Openness = Math.Clamp(0.55f + 0.15f * (float)Math.Sin(s.Drift) + 0.3f * s.Energy, 0, 1);
+            s.Brightness = 0.35f + 0.45f * music.Intensity + 0.4f * s.Energy;
+            s.Hue = Maths.LerpHue(0, music.Hue + 0.08f * (float)Math.Sin(s.Drift), 1);
+        }
+
+        private static float SizeFor(float spread) => Maths.Lerp(MinSize, MaxSize, Math.Clamp(spread, 0, 1));
+
+        /// <summary>Angular movement between two directions, in radians: to the right, and upwards.</summary>
+        private static (float turn, float lift) Movement(Vector3 from, Vector3 to)
+        {
+            // Measured along the view, not as compass bearings, which would run wild when pointing straight up.
+            var right = Vector3.Cross(Vector3.UnitY, from);
+            right = right.LengthSquared() > 1e-4f ? Vector3.Normalize(right) : Vector3.UnitX;
+            var up = Vector3.Cross(from, right);
+            var d = to - from;
+            return (Vector3.Dot(d, right), Vector3.Dot(d, up));
+        }
+    }
+
+    /// <summary>Builds the glowing line as a ribbon that faces the eye.</summary>
+    public sealed class RibbonBuilder
+    {
+        public const int Segments = 900;
+        public const int VertexCount = (Segments + 1) * 2;
+        public readonly Vector3[] Positions = new Vector3[VertexCount];
+        private readonly Vector3[] _line = new Vector3[Segments + 1];
+
+        /// <param name="beyond">1 puts the figure at the wall. Larger values put it further away, behind the wall.</param>
+        public void Build(in SpirographState s, Room room, float beyond, float scale, float halfWidth)
+        {
+            var forward = s.Direction;
+            var right = Spirograph.RightFor(forward, s.Right);
+            var up = Vector3.Cross(forward, right);
+
+            // A sphere rather than the walls themselves, so the figure does not lurch in distance at corners.
+            float wall = 0.5f * Math.Max(room.Width, room.Depth);
+            var centre = room.Eye + forward * (wall * beyond);
+            float radius = s.Size * scale;
+            for (int i = 0; i < Segments; i++)
+            {
+                var p = Spirograph.Point(s, i / (float)Segments);
+                _line[i] = centre + (right * p.X + up * p.Y + forward * (p.Z * 0.6f)) * radius;
+            }
+            _line[Segments] = _line[0];
+
+            for (int i = 0; i <= Segments; i++)
+            {
+                var before = _line[i == 0 ? Segments - 1 : i - 1];
+                var after = _line[i == Segments ? 1 : i + 1];
+                var side = Vector3.Cross(after - before, _line[i] - room.Eye);
+                side = side.LengthSquared() > 1e-14f ? Vector3.Normalize(side) * halfWidth : Vector3.Zero;
+                Positions[2 * i] = _line[i] - side;
+                Positions[2 * i + 1] = _line[i] + side;
+            }
+        }
+    }
+}

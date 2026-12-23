@@ -403,3 +403,11 @@ Claude's view (not agreed):
 - If agreed, this changes decisions 12 and 39 and stage 1 of [plan.md](plan.md).
 - The user agreed to the change of plan, and to a throwaway script to analyse the track. Results: [i-feel-love.md](tracks/i-feel-love.md). This was not permission to start coding the project.
 - The user asked where track analysis should live, and suggested a folder per song if outside the repo. He agreed to keep it in the repo, with the songs outside (decision 45), and confirmed that the timeline is correct.
+
+### Coding starts
+
+- The user agreed to spirograph figures first and gave the instruction to start coding (decision 46).
+- How the mouse stands in for a person (Claude's first attempt, to be tuned by trying it): the figure follows where you point, quick movement opens up its loops, holding the button reshapes it (sideways for spin, up and down for the number of loops), and the wheel stands for how far apart the hands are.
+- Copies of each figure recede behind the wall, to use the depth of the 3D space.
+- The music sets colour, brightness and depth by section, and pulses the figures on the beat. The colours and intensities in the track file are Claude's guesses.
+- Next: the user installs Unity, then the first run.

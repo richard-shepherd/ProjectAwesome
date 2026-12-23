@@ -26,3 +26,10 @@ Claude writes all the code and the user directs, so work that lives in text file
 - Fully custom code offers slightly more control, but means building character animation, 3D scenes, audio playback and multi-display output ourselves
 
 Unreal, TouchDesigner and Godot were not researched in depth.
+
+## Set up for stage 1 (Claude's choices, 2026-12-23)
+
+- **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
+- **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
+- Figures are drawn as ribbons built on the processor. Compute shaders are not needed until the petals.
+- Unity was not installed when the first code was written. It was compiled against reference libraries, and the core was tested outside Unity. The shaders had not been compiled.

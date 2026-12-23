@@ -1,0 +1,22 @@
+{
+  "title": "I Feel Love",
+  "file": "I Feel Love.mp3",
+  "bpm": 125.129,
+  "beatAt": 0.337,
+  "startAt": 12.0,
+  "endAt": 360.0,
+  "sections": [
+    { "name": "Lead-in",       "start": 0.0,   "voice": false, "intensity": 0.10, "hue": 0.60 },
+    { "name": "Introduction",  "start": 15.0,  "voice": false, "intensity": 0.45, "hue": 0.58 },
+    { "name": "Verse 1",       "start": 49.6,  "voice": true,  "intensity": 0.60, "hue": 0.72 },
+    { "name": "Chorus 1",      "start": 94.6,  "voice": true,  "intensity": 0.90, "hue": 0.90 },
+    { "name": "Break",         "start": 114.4, "voice": false, "intensity": 0.60, "hue": 0.52 },
+    { "name": "Verse 2",       "start": 126.4, "voice": true,  "intensity": 0.60, "hue": 0.75 },
+    { "name": "Chorus 2",      "start": 171.3, "voice": true,  "intensity": 0.95, "hue": 0.93 },
+    { "name": "Stripped back", "start": 197.2, "voice": false, "intensity": 0.25, "hue": 0.45 },
+    { "name": "Instrumental",  "start": 222.0, "voice": false, "intensity": 0.80, "hue": 0.36 },
+    { "name": "Verse 3",       "start": 253.5, "voice": true,  "intensity": 0.65, "hue": 0.78 },
+    { "name": "Chorus 3",      "start": 300.8, "voice": true,  "intensity": 1.00, "hue": 0.97 },
+    { "name": "Ending",        "start": 328.0, "voice": false, "intensity": 0.30, "hue": 0.62 }
+  ]
+}

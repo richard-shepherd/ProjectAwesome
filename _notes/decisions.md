@@ -252,3 +252,9 @@ The initial version uses "I Feel Love", with laser shapes first, then petals and
 Songs stay in `D:\music\ProjectAwesome`, and the analysis refers to them by file name. The analysis is kept as notes in `_notes/tracks/` for now, and becomes a data file the app can read once coding starts.
 
 **Reason:** the analysis is small text that may be corrected by hand, so its history is worth keeping. The songs are large and copyrighted.
+
+## 46. Coding starts, with spirograph figures first (2026-12-23)
+
+The user gave the explicit instruction to start. The first laser effect is glowing, looping figures whose size, spin and complexity follow the person's movement. Beams fanning out across the walls can follow.
+
+**Reason:** they are the best test of whether the person feels in control.

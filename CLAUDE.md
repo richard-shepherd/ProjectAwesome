@@ -4,9 +4,19 @@ A room where music and a person's movements create visual effects all around the
 
 Claude writes the code and the user directs.
 
-## Current phase: discussion only
+## Current phase: stage 1, coding
 
-**Do not write any code until the user gives an explicit instruction to start coding.** Agreement with a plan or suggestion is not that instruction. The discussion may span several sessions. Until then, the only files to create or change are this one and the notes in `_notes/`.
+The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
+
+## Code
+
+- `unity/`: the Unity project (6000.3.31f1, built-in render pipeline). Everything is created from code when Play is pressed, so no scene setup is needed.
+  - `Assets/Core/`: room geometry, music timeline, body input and effect logic. Plain C#, and must not reference Unity.
+  - `Assets/App/`: the Unity layer (cameras, drawing, sound, mouse and keyboard).
+  - `Assets/StreamingAssets/`: `settings.json` (music folder, room size) and `tracks/` (one analysis file per song).
+- `tests/Core.Tests/`: run with `dotnet test tests/Core.Tests`.
+- Every tracking source implements `IBodySource`, so effects never know which device is in use.
+- Songs stay outside the repo.
 
 ## Git
 
