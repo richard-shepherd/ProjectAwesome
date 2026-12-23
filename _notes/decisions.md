@@ -114,7 +114,7 @@ Refine how selection works later.
 
 ## 21. Order of work (2026-12-22)
 
-The order in [plan.md](plan.md) is agreed, with stage 1 later revised by decisions 28 and 39. Coding still waits for an explicit instruction.
+The order in [plan.md](plan.md) is agreed, with stage 1 later revised by decisions 28 and 44. Coding started with decision 46.
 
 ## 22. A choice of avatars (2026-12-22)
 
@@ -249,7 +249,7 @@ The initial version uses "I Feel Love", with laser shapes first, then petals and
 
 ## 45. Track analysis in the repo, songs outside it (2026-12-23)
 
-Songs stay in `D:\music\ProjectAwesome`, and the analysis refers to them by file name. The analysis is kept as notes in `_notes/tracks/` for now, and becomes a data file the app can read once coding starts.
+Songs stay in `D:\music\ProjectAwesome`, and the analysis refers to them by file name. The analysis is kept as notes in `_notes/tracks/`, and as a data file the app reads in `unity/Assets/StreamingAssets/tracks/`.
 
 **Reason:** the analysis is small text that may be corrected by hand, so its history is worth keeping. The songs are large and copyrighted.
 

@@ -26,6 +26,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ### To settle by trying them out
 
+- Do the mouse controls for the spirograph figures feel right, and how should they map to two real hands? (See [first-run.md](first-run.md).)
+- How long do figures left hanging stay? (For now, until there are more than six.)
 - Which gestures, and what does each do? (Starter set in [discussion.md](discussion.md).)
 - How does the system know when the person is painting, and when they are only moving?
 - How long do painted things last?

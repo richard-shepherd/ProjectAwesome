@@ -14,7 +14,7 @@ Two ways to use it in Unity:
 | Community MediaPipe plugin, v0.16.3 was the newest seen. https://github.com/homuler/MediaPipeUnityPlugin | Offers more MediaPipe features, including Holistic (body, hands and face) | Windows support described as experimental; ready-made version uses the CPU only, though that leaves the graphics card free for effects |
 | Unity's own BlazePose sample, for Unity 6. https://huggingface.co/unity/inference-engine-blaze-pose | Published by Unity, runs inside Unity | Body points only as far as confirmed; no hands, outline or webcam sample confirmed |
 
-Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial once coding is allowed.
+Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial in step 1.2.
 
 ## Limits of the webcam stage
 

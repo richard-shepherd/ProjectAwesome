@@ -28,3 +28,15 @@ Steady at about 125.1 beats per minute from start to finish, with no drift found
 - Verse phrases start about every 15 to 16 s, with gaps of about 5 s. Petals could gather with each phrase and loosen into laser lines in each gap.
 - The choruses suit the fullest petals. The 3:17-4:13 instrumental suits lasers alone: sparse at first, then filling the room at 3:42, the clearest single change within the track.
 - Skip the near silence at each end when playing.
+
+## Used by the app
+
+`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. If this file and that one disagree, the JSON is what plays.
+
+## Method, for later tracks
+
+The script was not kept. It ran in a temporary Python 3.10 environment with `librosa`, `demucs` and CPU `torch`:
+
+- Beats: `librosa` beat tracking, then a straight line fitted through the beat times for an exact tempo and offset.
+- Voice: `demucs` (model `htdemucs`, about two and a half minutes for this track), then the loudness of the voice part every 0.1 s, counted as present above about -26 dB, joining gaps under 2 s.
+- Sections: loudness in four frequency bands every 5 s, and the biggest changes above 4 kHz.

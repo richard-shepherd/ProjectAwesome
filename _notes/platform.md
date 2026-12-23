@@ -32,4 +32,6 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
 - Figures are drawn as ribbons built on the processor. Compute shaders are not needed until the petals.
-- Unity was not installed when the first code was written. It was compiled against reference libraries, and the core was tested outside Unity. The shaders had not been compiled.
+- Unity was not installed when the first code was written. It was compiled against reference libraries, and the core was tested outside Unity. The shaders had not been compiled. See [first-run.md](first-run.md).
+- To compile without opening Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders.
+- The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. Check that Unity uses the NVIDIA card.
