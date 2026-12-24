@@ -25,6 +25,7 @@ Shader "ProjectAwesome/Petal"
                 float3 normal; float loose;
                 float3 along; float show;
                 float tint, spin, seed, lit;
+                float width, ruffle;
             };
             StructuredBuffer<Petal> _Petals;
             float3 _Centre;
@@ -63,10 +64,11 @@ Shader "ProjectAwesome/Petal"
                 float3 n = p.normal, a = p.along;
                 // Lying at an angle, with the tip lifted off the body, and stirring a little.
                 float stir = sin(3 * _Flow + 40 * p.seed) * (0.07 + 0.45 * p.loose);
-                float yaw = (other - 0.5) * 2.2 + 0.4 * stir;
+                stir *= 0.4 + 0.6 * p.ruffle;
+                float yaw = (other - 0.5) * 2.2 * p.ruffle + 0.4 * stir;
                 a = turned(a, n, yaw);
                 float3 b = cross(n, a);
-                float lift = 0.2 + 0.45 * third + stir + 0.5 * p.loose;
+                float lift = 0.12 + (0.08 + 0.45 * third) * p.ruffle + stir + 0.5 * p.loose;
                 a = turned(a, b, -lift);
                 n = turned(n, b, -lift);
                 float3 axis = normalize(b + a * (1.6 * other - 0.8) + n * 0.4);
@@ -75,8 +77,8 @@ Shader "ProjectAwesome/Petal"
                 b = cross(n, a);
 
                 // Curled up towards the tip.
-                float bend = 0.16 + 0.2 * third, along = uv.y - 0.4;
-                float3 at = p.place + _Centre + p.size * (a * along + b * (uv.x * 0.42) + n * (bend * uv.y * uv.y));
+                float bend = (0.16 + 0.2 * third) * (0.4 + 0.6 * p.ruffle), along = uv.y - 0.4;
+                float3 at = p.place + _Centre + p.size * (a * along + b * (uv.x * p.width) + n * (bend * uv.y * uv.y));
 
                 v2f o;
                 o.pos = mul(UNITY_MATRIX_VP, float4(at, 1));

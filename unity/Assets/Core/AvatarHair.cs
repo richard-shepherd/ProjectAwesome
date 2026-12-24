@@ -19,6 +19,8 @@ namespace ProjectAwesome.Core
         // root, and more and more loosely over the first few nodes. Bend keeps the rest from kinking.
         private static readonly float[] Lift = { 20000, 5000, 1400, 350 };
         private const float Bend = 130;
+        // The mane: longer and lighter, growing from further back, and blown to one side.
+        private const float ManeShortest = 0.46f, ManeLongest = 0.86f, ManeWind = 1.35f, ManeGust = 0.8f, ManeWeight = 0.8f;
         private const float HeadRoom = 1.1f, HeadHalfDepth = 0.11f, ShoulderRadius = 0.05f;
         private const float LongestStep = 1 / 180f, TooFar = 0.5f; // a head that jumps this far has not been swung
         private const int Passes = 3;
@@ -28,7 +30,9 @@ namespace ProjectAwesome.Core
         private readonly float[,] _liveliness = new float[Strands, Nodes];
         private readonly Vector3[] _old = new Vector3[Nodes], _tugs = new Vector3[Nodes];
         private readonly Vector3[] _roots = new Vector3[Strands]; // on a ball round the head: across, up, and back
+        private readonly Vector3[] _maneRoots = new Vector3[Strands], _hairRoots = new Vector3[Strands];
         private readonly float[] _segments = new float[Strands];
+        private float _mane;
         private Pose _pose;
         private bool _started;
 
@@ -52,9 +56,33 @@ namespace ProjectAwesome.Core
                 // From one side to the other, with a parting in the middle, and in two rows: over the top and behind.
                 float side = 2 * k / (Strands - 1f) - 1;
                 double tilt = Math.Sign(side) * (0.14 + 1.15 * Math.Abs(side)), back = IsBehind(k) ? 0.85 : 0.12;
-                _roots[k] = new Vector3((float)Math.Sin(tilt), (float)(Math.Cos(tilt) * Math.Cos(back)), (float)(Math.Cos(tilt) * Math.Sin(back)));
-                // Uneven lengths, in no obvious order.
-                _segments[k] = Maths.Lerp(ShortestLength, LongestLength, k * 0.618f % 1) / (Nodes - 1);
+                _hairRoots[k] = OnHead(tilt, back);
+                // All over the top and back, with no parting.
+                _maneRoots[k] = OnHead(1.12 * side, IsBehind(k) ? 1.15 : 0.3);
+            }
+            Mane = 0;
+        }
+
+        private static Vector3 OnHead(double tilt, double back) =>
+            new Vector3((float)Math.Sin(tilt), (float)(Math.Cos(tilt) * Math.Cos(back)), (float)(Math.Cos(tilt) * Math.Sin(back)));
+
+        /// <summary>
+        /// From 0 for hair that hangs evenly on either side, to 1 for a long mane blowing to one side. It may change
+        /// while the hair is in view, and then it grows from one to the other.
+        /// </summary>
+        public float Mane
+        {
+            get => _mane;
+            set
+            {
+                _mane = value;
+                for (int k = 0; k < Strands; k++)
+                {
+                    _roots[k] = Vector3.Normalize(Vector3.Lerp(_hairRoots[k], _maneRoots[k], value));
+                    // Uneven lengths, in no obvious order.
+                    float t = k * 0.618f % 1;
+                    _segments[k] = Maths.Lerp(Maths.Lerp(ShortestLength, LongestLength, t), Maths.Lerp(ManeShortest, ManeLongest, t), value) / (Nodes - 1);
+                }
             }
         }
 
@@ -110,12 +138,16 @@ namespace ProjectAwesome.Core
                 for (int i = 0; i < Nodes; i++) _old[i] = _places[k, i];
                 _places[k, 0] = Root(pose, k);
 
-                var pull = new Vector3(Breeze * (float)Math.Sin(flow + 0.5f * k), -Gravity, Breeze * (float)Math.Cos(2 * flow + 0.9f * k));
+                float wind = _mane * (ManeWind + ManeGust * (float)Math.Sin(flow + 0.15f * k));
+                var pull = new Vector3(Breeze * (float)Math.Sin(flow + 0.5f * k) + wind, -Gravity * Maths.Lerp(1, ManeWeight, _mane), Breeze * (float)Math.Cos(2 * flow + 0.9f * k));
                 for (int i = 1; i < Nodes; i++) _places[k, i] += _speeds[k, i] * (keep * dt) + pull * (dt * dt);
 
                 // It grows up and away from the parting, which gives it body before it falls in an arc.
                 var root = _roots[k];
-                var grows = Vector3.Normalize(Direction(pose, new Vector3(1.3f * root.X + 0.22f * Math.Sign(root.X), root.Y + 0.25f, 1.3f * root.Z)));
+                // A mane is combed over to one side and back instead, or it would stand out all round like a sunflower.
+                var parted = new Vector3(1.3f * root.X + 0.22f * Math.Sign(root.X), root.Y + 0.25f, 1.3f * root.Z);
+                var combed = new Vector3(1.1f * root.X + 0.34f, 0.7f * root.Y - 0.1f, root.Z + 0.45f);
+                var grows = Vector3.Normalize(Direction(pose, Vector3.Lerp(parted, combed, _mane)));
                 for (int i = 1; i <= Lift.Length; i++)
                 {
                     var push = (_places[k, i - 1] + grows * segment - _places[k, i]) * (0.5f * Spring(Lift[i - 1], dt));

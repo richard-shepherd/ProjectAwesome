@@ -298,3 +298,9 @@ The user agreed to Claude's outline, to be judged by trying it:
 - Lasers to petals: loose petals drift in, then gather from the head down as the light fades. Petals to lasers: they blow away and leave the lines behind. The music decides when, and the person shapes how: gentle movement dissolves, sudden movement bursts.
 - On "I Feel Love": lasers at first, with a few stray petals from verse 1; petals at 1:35; lasers at 1:54; petals at 2:51; blown away at 3:17; gathering slowly from 4:13, fullest at 5:01; scattering for good at 5:27. A few big changes, not one with every phrase.
 - Order: the petal avatar with a key to switch; then the transitions, first on the key and then with the music; then the hands as wind. He tries each part.
+
+## 52. Fewer petals, and hair and a face that are not dog-like (2026-12-24)
+
+The petal avatar should have fewer petals, because it looked too solid and tightly packed. Its hair looked like a spaniel's ears, and its face was a bit dog-like too, so both should change.
+
+**Reason:** the user's choice after seeing the first version (decision 51). Otherwise, "the petals look good". How to change the hair and face was left to Claude; see session 10 in [discussion.md](discussion.md).

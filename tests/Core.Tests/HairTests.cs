@@ -98,6 +98,30 @@ public class HairTests
     }
 
     [Fact]
+    public void A_mane_is_longer_blows_to_one_side_and_grows_smoothly()
+    {
+        var hair = new AvatarHair();
+        for (int i = 0; i < 120; i++) hair.Update(Shape(Rest), 0, 1 / 60f);
+        float Length() => Enumerable.Range(0, AvatarHair.Strands).Average(k => Enumerable.Range(1, Tip).Sum(i => Vector3.Distance(hair.Place(k, i), hair.Place(k, i - 1))));
+        float tip = AverageTip(hair, p => p.X), length = Length();
+        for (int i = 0; i < 240; i++)
+        {
+            var before = hair.Place(3, Tip);
+            hair.Mane = MathF.Min(1, i / 54f);
+            hair.Update(Shape(Rest), 0, 1 / 60f);
+            Assert.True(Vector3.Distance(before, hair.Place(3, Tip)) < 0.05f, $"jumps by {Vector3.Distance(before, hair.Place(3, Tip))} at frame {i}");
+        }
+        Assert.True(AverageTip(hair, p => p.X) > tip + 0.08f, $"only {AverageTip(hair, p => p.X) - tip} to the side");
+        Assert.True(Length() > length + 0.12f, $"only {Length() - length} longer");
+        for (int k = 0; k < AvatarHair.Strands; k++)
+            for (int i = 0; i <= Tip; i++)
+            {
+                var p = hair.Place(k, i);
+                Assert.False(p.Z < 0.02f && MathF.Abs(p.X) < 0.06f && p.Y < Rest.Y + 0.05f && p.Y > Rest.Y - 0.13f, $"strand {k} hangs over the face");
+            }
+    }
+
+    [Fact]
     public void Appears_already_hanging()
     {
         var first = Move(_ => Rest, 1 / 60f);

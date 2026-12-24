@@ -61,10 +61,10 @@ namespace ProjectAwesome.App
             _body.Update(dt);
             _mood.Update(music, _body.Energy, dt);
             _streamers.Update(_body[0], dt);
-            _hair.Update(_body[0], _mood.Flow, dt);
-
             _petalShare = Mathf.MoveTowards(_petalShare, Petals ? 1 : 0, dt / ChangeSeconds);
             float petals = Mathf.SmoothStep(0, 1, _petalShare);
+            if (_hair.Mane != petals) _hair.Mane = petals;
+            _hair.Update(_body[0], _mood.Flow, dt);
             if (petals > 0) DrawPetals(music, petals, dt); else _petals.Reset();
             if (petals < 1) DrawLight(music, 1 - petals);
         }

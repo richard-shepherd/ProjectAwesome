@@ -7,7 +7,7 @@ namespace ProjectAwesome.App
     /// <summary>Hands petals to the Petal shader.</summary>
     internal sealed class PetalDrawing : IDisposable
     {
-        private const int Stride = 64, VerticesEach = 12;
+        private const int Stride = 72, VerticesEach = 12;
         private static readonly int PetalsId = Shader.PropertyToID("_Petals"), CentreId = Shader.PropertyToID("_Centre"),
             ColorId = Shader.PropertyToID("_Color"), AccentId = Shader.PropertyToID("_Accent"),
             FlowId = Shader.PropertyToID("_Flow"), ShowId = Shader.PropertyToID("_Show");

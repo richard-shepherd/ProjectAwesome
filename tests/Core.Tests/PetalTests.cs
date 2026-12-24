@@ -47,7 +47,7 @@ public class PetalTests
         public int OnArm(Joint wrist)
         {
             Vector2 from = Shape.Places[(int)wrist - 2], to = Shape.Places[(int)wrist + 2];
-            return Drawn.Count(p => p.Loose < 0.5f && FromLine(new Vector2(p.Place.X, p.Place.Y), from, to) < 0.08f);
+            return Drawn.Count(p => p.Loose < 0.5f && FromLine(new Vector2(p.Place.X, p.Place.Y), from, to) < 0.16f); // room for those that float off the arm
         }
 
         private static float FromLine(Vector2 p, Vector2 a, Vector2 b)
@@ -58,7 +58,7 @@ public class PetalTests
     }
 
     [Fact]
-    public void Matches_what_the_shader_reads() => Assert.Equal(64, Marshal.SizeOf<Petal>());
+    public void Matches_what_the_shader_reads() => Assert.Equal(72, Marshal.SizeOf<Petal>());
 
     [Fact]
     public void Lie_on_the_body_while_the_person_is_still()
@@ -133,7 +133,7 @@ public class PetalTests
         for (var j = Joint.LeftHip; j <= Joint.RightFoot; j++) d.Shape.Strengths[(int)j] = 0;
         d.Run(1);
         Assert.All(d.Drawn.Where(p => p.Loose < 1 && p.Place.Y < 0.8f), p => Assert.Equal(0, p.Show));
-        Assert.True(d.Drawn.Count(p => p.Show > 0.8f) > 1500);
+        Assert.True(d.Drawn.Count(p => p.Show > 0.8f) > 1000);
     }
 
     [Fact]

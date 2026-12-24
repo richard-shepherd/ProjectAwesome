@@ -508,4 +508,9 @@ His response to the hair: "looks great". He is sure we will spend a lot of time 
 - The first part is built: the petal avatar, with the S key to switch. It starts as light. The switch is a plain fade for now, because the real transitions are the second part.
 - Tested with a made-up person, standing, swaying, dancing, circling the head and sitting. The webcam was not used. How it works is in [tracking.md](tracking.md) and [platform.md](platform.md).
 - When the legs are out of sight, the figure ends at the waist.
-- Next: the user tries it. What to ask him is at the top of [open-questions.md](open-questions.md).
+- The user tried it: "The petals look good." He asked for two changes (decision 52), both done, and not yet seen by him:
+  - Fewer petals: less than half as many on the body, with gaps between them, and more floating a little way off it.
+  - The hair and face. What made them dog-like was two dark, blunt flaps of hair either side of a pale face that tapered like a muzzle, with a dark gap in the middle for a nose. The hair is now a mane: longer, combed over the crown to one side, close to the face in colour, and thinning to wisps in a light breeze. It grows from the light avatar's hair when S is pressed, and that hair is unchanged. The face has a proper jaw, evenly spaced petals so that no holes appear, and closed eyes, brows, a nose and a mouth made from ten slender petals.
+  - An attempt with hair standing out all round looked like a sunflower.
+- He has not said whether moving to shed petals and being still to gather them feels right.
+- Next: his reaction, then the transitions. What to ask him is at the top of [open-questions.md](open-questions.md).

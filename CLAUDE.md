@@ -8,7 +8,7 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24, session 10):** steps 1.1 and 1.2 are done, apart from the fans of beams in 1.1. Step 1.3, petals, is under way, following the outline the user agreed to (decision 51). It has three parts, and he tries each before the next. The first, a petal avatar with the S key to switch between light and petals, is built and tested with a made-up person, but **he has not tried it yet**. Next: his reaction, then part 2, the transitions. Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24, session 10):** steps 1.1 and 1.2 are done, apart from the fans of beams in 1.1. Step 1.3, petals, is under way, following the outline the user agreed to (decision 51). It has three parts, and he tries each before the next. The first, a petal avatar with the S key to switch between light and petals, is built. He says the petals look good, and asked for fewer of them and for less dog-like hair and face (decision 52). That is done, but **he has not seen the result yet**. Next: his reaction, then part 2, the transitions. Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 
