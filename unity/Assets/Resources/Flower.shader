@@ -27,6 +27,7 @@ Shader "ProjectAwesome/Flower"
             };
             StructuredBuffer<Plant> _Plants;
             float3 _Half;            // half the room's width and depth, and its height
+            float2 _Clear;           // where the avatar stands in front, and how much to dim there
             float _Time2, _Pulse, _Light;
 
             static const uint StemParts = 36, Leaves = 12, Blooms = 9;
@@ -118,6 +119,8 @@ Shader "ProjectAwesome/Flower"
                     uv = float2(q.x * c - q.y * s, q.x * s + q.y * c);
                     o.colour = float4(p.colour * bright, p.show);
                 }
+                float aside = (at.x - _Clear.x) / 0.42, above = max(0, at.y - 1.5) / 0.3;
+                o.colour.rgb *= 1 - _Clear.y * exp(-aside * aside - above * above);
                 o.uv = uv;
                 o.pos = mul(UNITY_MATRIX_VP, float4(fold(at), 1));
                 return o;

@@ -39,6 +39,12 @@ namespace ProjectAwesome.App
         private AvatarMood _mood;
         private readonly AvatarChange _change = new AvatarChange();
         private readonly AvatarShape _lit = new AvatarShape();
+        private const int Flames = 6400;
+        private readonly AvatarFire _fire = new AvatarFire();
+        private readonly Material _fireMaterial = new Material(Resources.Load<Shader>("Fire"));
+        private readonly MaterialPropertyBlock _fireBlock = new MaterialPropertyBlock();
+        private readonly GraphicsBuffer _fireHistory = new GraphicsBuffer(GraphicsBuffer.Target.Structured, AvatarFire.Samples * AvatarShape.JointCount, 16);
+        private float _time;
         private readonly float[] _lightShares = new float[AvatarShape.JointCount];
 
         /// <param name="loose">Other petals in the room, drawn together with the avatar's so that nearer ones cover those behind.</param>
@@ -58,8 +64,15 @@ namespace ProjectAwesome.App
         /// <summary>How much of it petals have covered, 0 to 1.</summary>
         public float Formed => _petals.Formed;
 
+        /// <summary>Flames, which the person lights and puts out by crossing their arms.</summary>
+        public AvatarFire Fire => _fire;
+        /// <summary>How far it stands to the right of the middle, in metres, and how much of it there is, 0 to 1.</summary>
+        public float Middle => (_body[0].Places[(int)ProjectAwesome.Core.Joint.LeftShoulder].X + _body[0].Places[(int)ProjectAwesome.Core.Joint.RightShoulder].X) / 2;
+        public float Presence => _body[0].Strengths[(int)ProjectAwesome.Core.Joint.LeftShoulder];
+
         public void Dispose()
         {
+            _fireHistory.Dispose();
             foreach (var c in _copies) c.Dispose();
             _glow.Dispose();
             _petalDrawing.Dispose();
@@ -84,6 +97,24 @@ namespace ProjectAwesome.App
             _lit.CopyFrom(_body[0], _lightShares);
             _streamers.Update(_lit, dt);
             DrawLight(music);
+            _time += dt;
+            _fire.Update(_body[0], dt);
+            if (_fire.Visible) DrawFire(music);
+        }
+
+        private void DrawFire(in MusicState music)
+        {
+            _fireHistory.SetData(_fire.History);
+            _fireBlock.SetBuffer("_History", _fireHistory);
+            _fireBlock.SetInteger("_Newest", _fire.Newest);
+            _fireBlock.SetInteger("_Samples", AvatarFire.Samples);
+            _fireBlock.SetInteger("_Joints", AvatarShape.JointCount);
+            _fireBlock.SetFloat("_Since", _fire.SinceNewest);
+            _fireBlock.SetFloat("_Step", AvatarFire.Step);
+            _fireBlock.SetFloat("_Time2", _time);
+            _fireBlock.SetFloat("_Pulse", _mood.Pulse);
+            _fireBlock.SetFloat("_Away", Distance);
+            ListDrawing<Glow>.Draw(_fireMaterial, _fireBlock, Flames * 6);
         }
 
         private void DrawPetals(in MusicState music)
@@ -99,6 +130,9 @@ namespace ProjectAwesome.App
             float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
             Color main = Even(music.AvatarHue) * brightness, accent = Even(music.AvatarAccentHue) * brightness;
+            // Among flames, the lines glow like embers.
+            main = Color.Lerp(main, new Color(1, 0.3f, 0.06f) * (0.5f * brightness), _fire.Share);
+            accent = Color.Lerp(accent, new Color(1, 0.55f, 0.15f) * (0.6f * brightness), _fire.Share);
             for (int i = Copies - 1; i > 0; i--)
             {
                 _lit.CopyFrom(_body[i], _lightShares);

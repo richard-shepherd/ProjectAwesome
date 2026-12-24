@@ -13,6 +13,7 @@ namespace ProjectAwesome.App
         private LaserEffect _lasers;
         private AvatarEffect _avatar;
         private RoomEffects _room;
+        private Performance _performance;
         private Webcam _webcam;
         private MusicState _state;
         private bool _help = true;
@@ -46,6 +47,7 @@ namespace ProjectAwesome.App
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
                 _avatar = new AvatarEffect(_webcam.Pose, _lasers.Petals, _lasers.Air);
+                _performance = new Performance(_webcam.Pose, _music);
                 _hands = new HandBody(_webcam.Pose);
                 _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
             }
@@ -62,16 +64,19 @@ namespace ProjectAwesome.App
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
             _frameTime = Mathf.Lerp(_frameTime, Time.unscaledDeltaTime, 0.05f);
             Keys();
+            _webcam.Held = _performance.Playing;
+            _performance.Tick(dt);
             _state = _music.Tick(dt);
             var body = _body.Read(dt);
             // The flowers bend in the wind of a sweep, but painting should not blow them about.
             _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
-            _room.Tick(body, _state, _lasers.Air, dt);
+            _room.Tick(body, _state, _lasers.Air, _avatar.Middle, _avatar.Presence, dt);
             _avatar.Tick(_state, dt);
         }
 
         private void OnDestroy()
         {
+            _performance?.Save();
             _lasers?.Dispose();
             _avatar?.Dispose();
             _room?.Dispose();
@@ -109,6 +114,9 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.L)) _room.Plan.Flies.Toggle();
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
+            if (Input.GetKeyDown(KeyCode.X)) _avatar.Fire.Toggle();
+            if (Input.GetKeyDown(KeyCode.R)) _performance.Record();
+            if (Input.GetKeyDown(KeyCode.Y) && _performance.Play()) { _lasers.Clear(); _room.Clear(); }
             if (Input.GetKeyDown(KeyCode.P)) _music.TogglePause();
             if (Input.GetKeyDown(KeyCode.LeftArrow)) _music.Skip(-10);
             if (Input.GetKeyDown(KeyCode.RightArrow)) _music.Skip(10);
@@ -137,6 +145,7 @@ namespace ProjectAwesome.App
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             if (_failure != null) { GUI.Label(new Rect(16, 16, 900, 80), "Could not start: " + _failure); return; }
             if (_music.Status != null) GUI.Label(new Rect(16, 16, 900, 40), _music.Status);
+            if (_performance.Status != null) GUI.Label(new Rect(16, 16, 900, 40), _performance.Status);
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
@@ -155,10 +164,12 @@ namespace ProjectAwesome.App
                 "Left / Right: skip 10 s    P: pause\n" +
                 "[ and ]: visuals later or earlier\n" +
                 "A: avatar on or off\n" +
+                "X, or cross your arms and hold them: set it on fire, or put it out\n" +
                 "S: switch it between light and petals, until the music next does\n" +
                 "F: painting    K: fireworks    B: beams    V: stars    L: fireflies\n" +
                 "    (on or off, until the music next changes them)\n" +
                 "E: turn the flowers into fireworks\n" +
+                "R: record your movements    Y: play the latest back, in time with the song\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
                 (Application.isEditor ? "" : "F11: full screen or a window    Esc: leave full screen, then quit\n") +
                 "H: hide this\n\n" +

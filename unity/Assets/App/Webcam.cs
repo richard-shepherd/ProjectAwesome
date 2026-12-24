@@ -22,6 +22,9 @@ namespace ProjectAwesome.App
 
         /// <summary>As the tracker gave it, without any smoothing of ours.</summary>
         public BodyPose Pose { get; } = new BodyPose();
+        /// <summary>While a recording fills in the pose, what the webcam sees is left out.</summary>
+        public bool Held { get; set; }
+        private readonly BodyPose _unused = new BodyPose();
         public Texture Picture => HasPicture ? _camera : null;
         public string Status { get; private set; } = "Starting the webcam";
         public float PicturesPerSecond => _pictureGap > 0 ? 1 / _pictureGap : 0;
@@ -61,12 +64,12 @@ namespace ProjectAwesome.App
                 _tracker.Submit(_pixels, _camera.width, _camera.height, now);
                 Status = $"{_camera.deviceName}, {_camera.width} x {_camera.height}";
             }
-            if (_tracker.TryGet(Pose, ref _resultNumber, out float work))
+            if (_tracker.TryGet(Held ? _unused : Pose, ref _resultNumber, out float work))
             {
                 Average(ref _resultGap, (float)(now - _lastResult));
                 _lastResult = now;
                 WorkMs = Mathf.Lerp(WorkMs, work, 0.05f);
-                DelayMs = Mathf.Lerp(DelayMs, (float)(now - Pose.Time) * 1000, 0.05f);
+                DelayMs = Mathf.Lerp(DelayMs, (float)(now - (Held ? _unused : Pose).Time) * 1000, 0.05f);
             }
             if (now - _lastLook > LookEverySeconds) Look();
         }
@@ -77,7 +80,7 @@ namespace ProjectAwesome.App
             double now = _lastLook = PoseTracker.Now;
             // A camera can take some seconds to start, so it is given time before being tried again.
             bool quiet = _camera == null || now - Math.Max(_lastPicture, _opened) > QuietSeconds;
-            if (quiet) Pose.Found = false;
+            if (quiet && !Held) Pose.Found = false;
             else if (IsWanted(_camera.deviceName)) return;
 
             var names = Array.ConvertAll(WebCamTexture.devices, d => d.name);

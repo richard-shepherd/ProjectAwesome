@@ -85,6 +85,17 @@ namespace ProjectAwesome.App
             if (_source.clip != null) Seek(_clock.Time + seconds);
         }
 
+        /// <summary>Goes to a time in the song, and plays from there.</summary>
+        public void Go(float time)
+        {
+            if (_source.clip == null) return;
+            Seek(time);
+            if (!_playing) TogglePause();
+        }
+
+        /// <summary>Where the song has got to, in seconds.</summary>
+        public float Time => _clock.Time;
+
         private void Seek(float time)
         {
             time = Mathf.Clamp(time, _track.startAt, Mathf.Min(_track.endAt, _source.clip.length) - 0.5f);

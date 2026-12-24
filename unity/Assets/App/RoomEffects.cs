@@ -58,7 +58,9 @@ namespace ProjectAwesome.App
             _drawBeams.Dispose();
         }
 
-        public void Tick(in BodyInput body, in MusicState music, AirField air, float dt)
+        /// <param name="avatar">How far the avatar stands to the right of the middle. Flowers behind it are dimmer, so that it stays clear.</param>
+        /// <param name="presence">How much of it there is, 0 to 1.</param>
+        public void Tick(in BodyInput body, in MusicState music, AirField air, float avatar, float presence, float dt)
         {
             var now = music;
             _time += dt;
@@ -82,6 +84,7 @@ namespace ProjectAwesome.App
                 block.SetVector("_Half", new Vector4(_room.Width / 2, _room.Depth / 2, _room.Height));
                 block.SetFloat("_Time2", _time);
                 block.SetFloat("_Pulse", music.Pulse);
+                block.SetVector("_Clear", new Vector4(avatar * _room.Depth / 2 / AvatarPetals.EyeDistance, 0.62f * presence));
                 block.SetFloat("_Light", 0.85f + 0.25f * music.Intensity);
                 _drawPlants.Draw(_garden.Looks, _garden.Count);
             }
