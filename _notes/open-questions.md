@@ -4,11 +4,11 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The livelier avatar (decision 49): the user likes the look. Not answered: does it respond by the right amount, do its colours suit it, and does it draw attention away from the figure his hands shape?
-- The hair (decision 50), once he has tried it: is it the right length and weight, and does it windmill as easily as he would like?
+- Petals (step 1.3): what should the first version be? Related questions are under "To settle by trying them out" and "Music playback".
+- The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
-- When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
+- When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first, which is now done.
 
 ## Setting
 

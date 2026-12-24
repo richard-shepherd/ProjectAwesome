@@ -490,5 +490,14 @@ Claude's choices, to be judged by the user:
 The user tried it, and commented on the look: "good, and much better than the original". He asked for two changes (decision 50), both done:
 
 - The star is gone.
-- The crown is replaced by long hair, which lifts a little and then falls round the head and shoulders. It is a simulation, so it swings, streams and windmills according to how the head moves. Tested with a made-up person standing, swaying and circling the head. He has not tried the hair yet.
-- He has not said whether the avatar responds by the right amount, or whether it draws attention from the figure.
+- The crown is replaced by long hair, which lifts a little and then falls round the head and shoulders. It is a simulation, so it swings, streams and windmills according to how the head moves. Tested with a made-up person standing, swaying and circling the head.
+
+His response to the hair: "looks great". He is sure we will spend a lot of time on each world's avatar at a later stage, to refine it and make it extra awesome, but it is already really good.
+
+### Where things stand at the end of session 9
+
+- Decisions 49 and 50 were added. Step 1.2 is done. Everything is committed, and the user does the pushing.
+- Next: petals (step 1.3). He has not discussed them since choosing the track, so start with an outline for him to agree to, as with the avatar. Useful background: the petal dryad (session 2, above), what the track suggests ([i-feel-love.md](tracks/i-feel-love.md)), and the avatar coming and going (decision 41).
+- Claude asked about these, and he has not answered: whether the hair windmills easily enough, whether the avatar responds by the right amount, and whether it draws attention from the lasers.
+- Not tried, as far as we know: the laptop closed, and unplugging the external webcam.
+- Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
