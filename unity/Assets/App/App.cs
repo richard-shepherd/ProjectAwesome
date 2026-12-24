@@ -82,7 +82,7 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.Space)) _lasers.Hang();
             if (Input.GetKeyDown(KeyCode.Backspace)) _lasers.Clear();
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
-            if (Input.GetKeyDown(KeyCode.S)) _avatar.Petals = !_avatar.Petals;
+            if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
             if (Input.GetKeyDown(KeyCode.P)) _music.TogglePause();
             if (Input.GetKeyDown(KeyCode.LeftArrow)) _music.Skip(-10);
             if (Input.GetKeyDown(KeyCode.RightArrow)) _music.Skip(10);
@@ -114,12 +114,14 @@ namespace ProjectAwesome.App
                 "Tab: room or flat view    G: wall guides\n" +
                 "Left / Right: skip 10 s    P: pause\n" +
                 "[ and ]: visuals later or earlier\n" +
-                "A: avatar on or off    S: switch it between light and petals\n" +
+                "A: avatar on or off\n" +
+                "S: switch it between light and petals, until the music next does\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
                 "H: hide this\n\n" +
                 $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +
                 $"Control: {Control()}\n" +
+                $"Avatar: {(_avatar.Change.Petals ? "petals" : "light")}, {(_avatar.Change.ByHand ? "chosen by you" : "chosen by the music")}\n" +
                 $"Loops {s.Loops:0.0}  size {s.Size:0.00} m  spin {s.Spin:0.0}  energy {s.Energy:0.00}");
         }
     }

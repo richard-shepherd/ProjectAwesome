@@ -38,6 +38,8 @@ namespace ProjectAwesome.Core
     /// The avatar made of petals. Each has a home on the body, which it lies on while the person is still. Moving quickly
     /// throws some of them off, only from the part that moves. They fly the way they were thrown, and then curl back.
     /// The rest never let go, so the figure is never lost.
+    /// When the avatar turns to light, all of them leave. They are swept away round the room, and fade or stay to drift
+    /// there. When it turns back, they come in from the room and gather on the body, from the head down.
     /// </summary>
     public sealed class AvatarPetals
     {
@@ -50,6 +52,15 @@ namespace ProjectAwesome.Core
         private const float FloatHeight = 0.1f; // how far the loosest petals float off the body
         private const float FastestHome = 6; // a home that moves faster has jumped, and nobody threw anything
         private const float LongestStep = 1 / 30f;
+
+        // Leaving and arriving. The petals keep to a ring round the person, so that they pass from wall to wall.
+        /// <summary>How far in front of the person's eyes the avatar stands.</summary>
+        public const float EyeDistance = 2.6f;
+        private const float EyeHeight = 1.6f, RingInner = 2.1f, RingOuter = 3.2f, RingBottom = 0.25f, RingTop = 3.2f, NearestToPerson = 1.6f;
+        private const float GentleWind = 0.9f, SuddenWind = 2.6f, WindSeconds = 0.7f, GentleBurst = 0.25f, SuddenBurst = 3.2f;
+        private const float ShortestAway = 2.2f, LongestAway = 4.8f;
+        private const float GentleArrival = 2.6f, SuddenArrival = 1.3f, ArrivalPull = 5;
+        private const float LivelyShare = 0.2f; // how much a lively part leaves sooner, and a lively person gathers later
 
         private enum Zone { Limb, Torso, Head, Hair, Stray }
 
@@ -81,7 +92,8 @@ namespace ProjectAwesome.Core
             new Limb(Joint.LeftKnee, Joint.LeftAnkle, 0.047f, 0.05f, 0.027f, 0.02f, 0, 0.9f, 0.4f, 120),
             new Limb(Joint.LeftAnkle, Joint.LeftFoot, 0.034f, 0.036f, 0.022f, 0, 0.09f, 1, 0.75f, 45)
         };
-        private const int TorsoPetals = 520, HeadPetals = 300, NeckPetals = 50, HairPetals = 46 * AvatarHair.Strands, StrayPetals = 240;
+        // The head is only a little denser than the body, or it looks like a solid mask and the figure top-heavy.
+        private const int TorsoPetals = 520, HeadPetals = 120, NeckPetals = 32, HairPetals = 15 * AvatarHair.Strands, StrayPetals = 240;
 
         // The torso from the shoulders down: how far down, half its width, and half its depth. Kept nearly straight, so
         // that it suits anyone.
@@ -102,6 +114,14 @@ namespace ProjectAwesome.Core
             public Vector3 Out;
             public float Size, Edge, Float, Hold, Tint, Seed, Lit, Width, Ruffle;
             public bool LetsGo;
+            /// <summary>How much of the body must be gathering before it comes, and how little may be left before it goes.</summary>
+            public float ComesAt, GoesAt;
+            /// <summary>Where it drifts in the room: how far round, how far out and how high, each 0 to 1.</summary>
+            public Vector3 Roam;
+            /// <summary>It drifts there when at least this share of the petals should.</summary>
+            public float RoamsAt;
+            /// <summary>The part of the body it covers, or -1.</summary>
+            public int Covers;
         }
 
         private struct Flight
@@ -112,6 +132,16 @@ namespace ProjectAwesome.Core
             /// <summary>Seconds before it starts to return.</summary>
             public float Away;
             public float Spin;
+            /// <summary>Whether it is part of the avatar, even if thrown off for a moment, and whether it has arrived there.</summary>
+            public bool Belongs, Landed;
+            /// <summary>Seconds it takes to settle.</summary>
+            public float Return;
+            /// <summary>Once swept away: seconds before it fades, and how fast the wind carries it.</summary>
+            public float Swept, Wind;
+            public float Show;
+            /// <summary>How much it counts as covering the body, 0 to 1.</summary>
+            public float Here;
+            public Vector3 Normal, Along;
         }
 
         /// <summary>Where a petal belongs at this moment.</summary>
@@ -133,11 +163,14 @@ namespace ProjectAwesome.Core
         private readonly LimbNow[] _limbs = new LimbNow[2 * Limbs.Length + 1]; // the neck comes last
         private readonly Vector2[] _headings = new Vector2[2 * Limbs.Length + 1];
         private readonly int[] _shelves = new int[Shelves + 1];
-        private const int Shelves = 512;
-        private const float Nearest = -1.2f, Furthest = 1.2f;
+        private const int Shelves = 768;
+        private const float Nearest = 1.4f, Furthest = 4.4f; // from the person's eyes
         private uint _random = 2463534242;
-        private bool _started;
-        private float _settled;
+        private bool _begun, _started;
+        private float _settled, _phase, _air, _energy;
+        private PetalWish _wish;
+        private readonly int[] _coverCount = new int[AvatarShape.JointCount];
+        private readonly float[] _cover = new float[AvatarShape.JointCount];
         private AvatarShape _shape;
         private AvatarHair _hair;
         private AvatarMood _mood;
@@ -164,8 +197,8 @@ namespace ProjectAwesome.Core
             {
                 var scatter = new Vector3(Random() - 0.5f, Random() - 0.5f, Random() - 0.5f) * 0.05f;
                 var petal = New(Zone.Hair, k % AvatarHair.Strands, 0.7f, 0, 0.044f, scatter);
-                // Slender petals in streams, thick at the crown and thinning out to nothing, never a blunt end.
-                petal.Along *= 0.4f + 0.6f * petal.Along;
+                // Slender petals in streams, fuller at the crown and thinning out to nothing, never a blunt end.
+                petal.Along *= 0.6f + 0.4f * petal.Along;
                 petal.Width = 0.3f;
                 petal.Ruffle = 0.3f + 0.4f * petal.Along;
                 petal.Size *= 1 - 0.35f * petal.Along;
@@ -179,11 +212,72 @@ namespace ProjectAwesome.Core
                 var ring = new Vector3(0.38f + 0.7f * Random() * Random(), 1.9f * Random() - 1.05f, 2 * (float)Math.PI * Random());
                 _natures[n++] = New(Zone.Stray, 0, 1, Random(), 0.04f, ring);
             }
+            for (int i = 0; i < count; i++)
+            {
+                PlanChange(ref _natures[i]);
+                Appear(ref _flights[i], Drift(_natures[i]));
+            }
         }
+
+        /// <summary>
+        /// Settles when a petal comes and goes. They gather from the head down, and are blown away starting on the
+        /// side the wind blows towards. Chance is mixed into both, so that neither has a hard edge.
+        /// </summary>
+        private void PlanChange(ref Nature nature)
+        {
+            float down, side = 0, t = Math.Clamp(nature.Along, 0, 1);
+            nature.Covers = -1;
+            switch (nature.Zone)
+            {
+                case Zone.Limb when nature.Index == 2 * Limbs.Length:
+                    down = 0.12f;
+                    nature.Covers = (int)Joint.Head;
+                    break;
+                case Zone.Limb:
+                    int limb = nature.Index % Limbs.Length, right = nature.Index / Limbs.Length;
+                    down = LimbDown[limb] + (LimbDown[limb + 1] - LimbDown[limb]) * t;
+                    if (limb == 2) down = 0.45f;
+                    side = (right == 1 ? 1 : -1) * (limb < 3 ? 0.6f + 0.2f * limb : 0.4f);
+                    nature.Covers = (int)(t < 0.5f ? Limbs[limb].From : Limbs[limb].To) + right;
+                    break;
+                case Zone.Torso:
+                    down = 0.15f + 0.4f * t;
+                    side = 0.4f * nature.Out.X;
+                    nature.Covers = (int)(t < 0.5f ? Joint.LeftShoulder : Joint.LeftHip) + (nature.Out.X > 0 ? 1 : 0);
+                    break;
+                case Zone.Head:
+                    down = 0.05f - 0.05f * nature.Out.Y;
+                    side = 0.25f * nature.Out.X;
+                    nature.Covers = (int)Joint.Head;
+                    break;
+                case Zone.Hair:
+                    down = 0.15f * t;
+                    side = 0.4f * t;
+                    nature.Covers = (int)Joint.Head;
+                    break;
+                default:
+                    down = Random();
+                    break;
+            }
+            nature.ComesAt = 0.72f * down + 0.28f * Random();
+            nature.GoesAt = 0.25f * (side + 1) + 0.5f * Random();
+            nature.Roam = new Vector3(Random(), Random(), Random());
+            nature.RoamsAt = 0.001f + Random();
+            if (nature.Covers >= 0) _coverCount[nature.Covers]++;
+        }
+
+        // How far down the body each left limb starts, for the order of gathering. The last is where the feet end.
+        private static readonly float[] LimbDown = { 0.2f, 0.32f, 0.45f, 0.5f, 0.7f, 0.92f, 1 };
 
         public int Count => _natures.Length;
         /// <summary>The share of the body's petals that are in the air, 0 to 1. Those that always drift round it do not count.</summary>
         public float InTheAir { get; private set; }
+        /// <summary>Whether there is anything to draw.</summary>
+        public bool Visible { get; private set; }
+        /// <summary>How much of a part of the body petals have covered, 0 to 1. Those thrown off by dancing still count.</summary>
+        public float Cover(Joint joint) => _cover[(int)joint];
+        /// <summary>How strongly the light of that part should show, 0 to 1. It stays until petals have nearly covered it.</summary>
+        public float Light(Joint joint) => 1 - Maths.Smooth((Cover(joint) - 0.25f) / 0.65f);
 
         private Nature New(Zone zone, int index, float edge, float tint, float size, Vector3 outwards)
         {
@@ -225,8 +319,8 @@ namespace ProjectAwesome.Core
         }
 
         /// <summary>
-        /// Small petals lying flat, for a smooth face. They are evenly spaced, because chance leaves holes, and a dark hole
-        /// in a face looks like a nose or a mouth.
+        /// Loose enough to have gaps between them, as on the body, but evenly spaced: chance leaves large holes, and a
+        /// single dark hole in a face looks like a nose or a mouth.
         /// </summary>
         private Nature NewOnHead(int k)
         {
@@ -234,14 +328,13 @@ namespace ProjectAwesome.Core
             var turn = Spirograph.Circle(k * 2.399963);
             var o = new Vector3(turn.X * round, turn.Y * round, z);
             var petal = New(Zone.Head, 0, 0.1f, 0.3f * Random() * Random(), 0.034f, o);
-            petal.Ruffle = 0.4f;
+            petal.Ruffle = 0.7f;
             petal.Lit = 0.88f + 0.17f * Random();
             if (o.Y > 0.55f - 0.25f * o.X * o.X)
             {
                 // Above the hairline, in the colours of the hair.
                 petal.Tint = 0.3f + 0.15f * Random();
                 petal.Lit = 0.85f;
-                petal.Ruffle = 0.5f;
                 return petal;
             }
             // Only the faintest hint of a face: a little shade where the eyes are, and light down the nose. Anything
@@ -253,47 +346,215 @@ namespace ProjectAwesome.Core
 
         private static float Spot(float x, float y, float wide, float high) => (float)Math.Exp(-(x * x) / (wide * wide) - y * y / (high * high));
 
-        /// <summary>To be called when they are not wanted, so that they next appear in place on the body.</summary>
-        public void Reset() => _started = false;
-
-        public void Update(AvatarShape s, AvatarHair hair, in AvatarMood mood, float dt)
+        public void Update(AvatarShape s, AvatarHair hair, in AvatarMood mood, in PetalWish wish, float dt)
         {
             if (dt <= 0) return;
-            if (!s.Visible) { _started = false; return; }
             _shape = s;
             _hair = hair;
             _mood = mood;
+            _wish = wish;
+            _phase = Turn(_phase + 0.22f * dt);
+            _air += (wish.Air - _air) * Maths.Follow(dt, 1);
             _settled += ((mood.Energy < 0.1f ? 1 : 0) - _settled) * Maths.Follow(dt, mood.Energy < 0.1f ? 1.2f : 0.25f);
-            Measure();
+            bool body = s.Visible;
+            if (body) Measure(); else _started = false;
 
             // A slow frame must not throw petals further than a fast one.
             int steps = Math.Max(1, (int)Math.Ceiling(dt / LongestStep));
             int air = 0;
+            Visible = false;
+            Array.Clear(_cover, 0, _cover.Length);
             for (int i = 0; i < _natures.Length; i++)
             {
                 ref readonly var nature = ref _natures[i];
                 ref var flight = ref _flights[i];
-                var home = Find(nature);
-                if (!_started) flight = new Flight { Place = home.Place, Home = home.Place, Grip = 1 };
-                var moved = (home.Place - flight.Home) / dt;
-                float fast = moved.Length();
-                if (fast > FastestHome) { moved = Vector3.Zero; fast = 0; }
-                for (int k = 1; k <= steps; k++) Move(nature, ref flight, home, home.Place - moved * (dt * (1 - k / (float)steps)), moved, fast, dt / steps);
-                flight.Home = home.Place;
-                if (nature.Zone != Zone.Stray && flight.Grip < 0.5f) air++;
+                bool comes = !flight.Belongs && wish.Gathering && wish.Body > 0 && wish.Body >= Later(nature.ComesAt, _begun ? mood.Energy : 0);
+                if (flight.Belongs || comes) OnBody(nature, ref flight, comes, body, steps, dt);
+                if (!flight.Belongs) InRoom(nature, ref flight, steps, dt);
+
+                if (nature.Covers >= 0) _cover[nature.Covers] += flight.Here / _coverCount[nature.Covers];
+                if (flight.Belongs && nature.Zone != Zone.Stray && flight.Grip < 0.5f) air++;
+                Visible |= flight.Show > 0.004f;
 
                 bool stray = nature.Zone == Zone.Stray;
-                float loose = stray ? 1 : Math.Max(1 - flight.Grip, 0.35f * home.Energy);
+                float free = flight.Belongs ? 1 - flight.Grip : 1;
+                float loose = stray ? 1 : Math.Max(free, flight.Belongs ? 0.35f * _energy : 0);
                 _petals[i] = new Petal
                 {
-                    Place = flight.Place, Normal = home.Normal, Along = home.Along, Size = nature.Size, Loose = loose, Show = home.Strength,
+                    Place = flight.Place, Normal = flight.Normal, Along = flight.Along, Size = nature.Size, Loose = loose, Show = flight.Show,
                     Tint = Math.Clamp(nature.Tint + 0.35f * loose * (stray ? 0 : 1), 0, 1), Spin = flight.Spin, Seed = nature.Seed,
-                    Lit = stray ? 1 : Maths.Lerp(nature.Lit, 1, 1 - flight.Grip),
-                    Width = nature.Width, Ruffle = stray ? 1 : Maths.Lerp(nature.Ruffle, 1, 1 - flight.Grip)
+                    Lit = stray ? 1 : Maths.Lerp(nature.Lit, 1, free),
+                    Width = nature.Width, Ruffle = stray ? 1 : Maths.Lerp(nature.Ruffle, 1, free)
                 };
             }
             InTheAir = air / (float)(_natures.Length - StrayPetals);
-            _started = true;
+            _started = body;
+            _begun = true;
+        }
+
+        /// <summary>Moves a petal that is part of the avatar, or on its way there. It may be sent off instead.</summary>
+        private void OnBody(in Nature nature, ref Flight flight, bool comes, bool body, int steps, float dt)
+        {
+            _energy = 0;
+            if (!body)
+            {
+                // Nobody is there to see it travel, so it is simply in place when they appear.
+                bool stays = !Leaves(nature, 0);
+                flight = new Flight { Belongs = stays, Landed = stays, Grip = 1, Here = stays ? 1 : 0, Normal = -Vector3.UnitZ, Along = -Vector3.UnitY };
+                return;
+            }
+            var home = Find(nature);
+            _energy = home.Energy;
+            if (!_started)
+                flight = new Flight
+                {
+                    Belongs = true, Landed = true, Grip = 1, Here = 1, Show = home.Strength,
+                    Place = home.Place, Home = home.Place, Normal = home.Normal, Along = home.Along
+                };
+            else if (comes) Come(nature, ref flight, home);
+
+            var moved = (home.Place - flight.Home) / dt;
+            float fast = moved.Length();
+            if (fast > FastestHome) { moved = Vector3.Zero; fast = 0; }
+            if (Leaves(nature, home.Energy)) { Go(ref flight, home, moved, fast); return; }
+
+            for (int k = 1; k <= steps; k++) Move(nature, ref flight, home, home.Place - moved * (dt * (1 - k / (float)steps)), moved, fast, dt / steps);
+            if (!flight.Landed || nature.Zone == Zone.Stray) KeepClear(ref flight);
+            flight.Home = home.Place;
+            bool stray = nature.Zone == Zone.Stray;
+            if (flight.Grip >= 1) flight.Landed = true;
+            if (flight.Landed && !stray) { flight.Normal = home.Normal; flight.Along = home.Along; }
+            else Face(ref flight, home.Normal, home.Along, Math.Max(Maths.Follow(dt, 0.4f), stray ? 0 : flight.Grip * flight.Grip * flight.Grip));
+            flight.Show = Towards(flight.Show, home.Strength, dt * (stray ? 2.5f : flight.Landed ? 6 : 1.8f));
+            flight.Here = Towards(flight.Here, flight.Landed ? 1 : flight.Grip * flight.Grip, 4 * dt);
+        }
+
+        private bool Leaves(in Nature nature, float energy) => !_wish.Gathering && _wish.Body <= Later(nature.GoesAt, energy);
+
+        /// <summary>Raises the point at which a petal comes or goes, so that the lively gather later and shed sooner.</summary>
+        private static float Later(float at, float energy) => at + LivelyShare * energy * (1 - at);
+
+        /// <summary>Calls a petal in from the room.</summary>
+        private void Come(in Nature nature, ref Flight flight, in Home home)
+        {
+            if (flight.Show < 0.05f)
+            {
+                // It cannot be seen yet, so it may start anywhere: to either side, and never from behind, or it would pass through the person.
+                float across = 2 * nature.Roam.X - 1;
+                Appear(ref flight, Ring(across + 0.35f * Math.Sign(across), nature));
+            }
+            float lively = _mood.Energy;
+            flight.Belongs = true;
+            flight.Landed = false;
+            flight.Grip = nature.Zone == Zone.Stray ? 1 : 0;
+            flight.Swept = 0;
+            flight.Away = Maths.Lerp(0.7f, 0.15f, lively) * Random();
+            flight.Return = Maths.Lerp(GentleArrival, SuddenArrival, lively) * (0.8f + 0.4f * Random());
+            flight.Home = home.Place;
+        }
+
+        /// <summary>Lets a petal go from the body: it is lifted off gently, or burst away if the person is lively.</summary>
+        private void Go(ref Flight flight, in Home home, Vector3 moved, float fast)
+        {
+            float lively = Math.Max(home.Energy, _mood.Energy);
+            flight.Belongs = flight.Landed = false;
+            flight.Grip = flight.Away = 0;
+            flight.Swept = Maths.Lerp(ShortestAway, LongestAway, Random());
+            flight.Wind = Maths.Lerp(GentleWind, SuddenWind, lively) * (0.7f + 0.6f * Random());
+            // From a little behind the body, so that a burst comes out towards the person.
+            var outwards = flight.Place - new Vector3((_middle + _hips) / 2, 0.15f);
+            outwards /= Math.Max(outwards.Length(), 0.05f);
+            flight.Speed = outwards * (Maths.Lerp(GentleBurst, SuddenBurst, lively) * (0.4f + 0.8f * Random()))
+                + new Vector3(Random() - 0.5f, Random() - 0.3f, Random() - 0.5f) * (0.4f + 0.8f * lively);
+            if (fast > 0) flight.Speed += moved * (0.7f * Math.Min(fast, FastestFlight) / fast);
+        }
+
+        /// <summary>Moves a petal that is not part of the avatar: swept along by the wind at first, and then drifting, or unseen.</summary>
+        private void InRoom(in Nature nature, ref Flight flight, int steps, float dt)
+        {
+            flight.Here = Towards(flight.Here, 0, 3 * dt);
+            if (flight.Swept > 0) flight.Swept -= dt;
+            else
+            {
+                bool drifts = _air >= nature.RoamsAt;
+                if (!drifts && flight.Show <= 0) return;
+                if (flight.Show <= 0) Appear(ref flight, Drift(nature));
+                flight.Show = Towards(flight.Show, drifts ? 1 : 0, dt / 1.4f);
+            }
+
+            var outwards = Vector3.UnitZ;
+            float step = dt / steps;
+            for (int k = 0; k < steps; k++)
+            {
+                var from = new Vector3(flight.Place.X, 0, flight.Place.Z + EyeDistance);
+                float r = from.Length();
+                outwards = r > 1e-3f ? from / r : Vector3.UnitZ;
+                var push = Wind(nature, flight.Place) + outwards * (8 * Outside(r, RingInner, RingOuter))
+                    + new Vector3(0, 8 * Outside(flight.Place.Y, RingBottom, RingTop), 0);
+                if (flight.Swept > 0)
+                {
+                    var wind = new Vector3(outwards.Z, 0.22f, -outwards.X) * flight.Wind;
+                    flight.Speed += (wind - flight.Speed) * Maths.Follow(step, WindSeconds) + push * step;
+                    flight.Place += flight.Speed * step;
+                }
+                else Steer(ref flight, Drift(nature), Vector3.Zero, 0.7f, 0.3f, push, step);
+                KeepClear(ref flight);
+                flight.Spin = Turn(flight.Spin + (0.8f + 1.8f * flight.Speed.Length()) * step);
+            }
+            Face(ref flight, -outwards, -Vector3.UnitY, Maths.Follow(dt, 0.4f));
+        }
+
+        /// <summary>Never too near the person. A petal whose way leads past them slides round instead.</summary>
+        private static void KeepClear(ref Flight flight)
+        {
+            var from = new Vector3(flight.Place.X, 0, flight.Place.Z + EyeDistance);
+            float r = from.Length();
+            if (r < NearestToPerson) flight.Place += (r > 1e-3f ? from / r : Vector3.UnitZ) * (NearestToPerson - r);
+        }
+
+        /// <summary>How far a value is past either limit, as the way back.</summary>
+        private static float Outside(float x, float low, float high) => x < low ? low - x : x > high ? high - x : 0;
+
+        private static float Towards(float from, float to, float step) => from + Math.Clamp(to - from, -step, step);
+
+        private static void Appear(ref Flight flight, Vector3 place)
+        {
+            var eye = new Vector3(0, place.Y, -EyeDistance);
+            flight.Place = place;
+            flight.Speed = Vector3.Zero;
+            flight.Show = 0;
+            flight.Normal = Vector3.Normalize(eye - place);
+            flight.Along = -Vector3.UnitY;
+        }
+
+        /// <summary>Turns a petal part of the way to face and point as given.</summary>
+        private static void Face(ref Flight flight, Vector3 normal, Vector3 along, float share)
+        {
+            var n = Vector3.Lerp(flight.Normal, normal, share);
+            float length = n.Length();
+            n = length > 0.05f ? n / length : normal;
+            var a = Vector3.Lerp(flight.Along, along, share);
+            a -= n * (Vector3.Dot(a, n) * (1 - share));
+            length = a.Length();
+            flight.Normal = n;
+            flight.Along = length > 0.05f ? a / length : along;
+        }
+
+        /// <summary>A place on the ring round the person.</summary>
+        /// <param name="angle">Radians to the right of straight ahead.</param>
+        private static Vector3 Ring(float angle, in Nature nature)
+        {
+            float r = Maths.Lerp(RingInner + 0.1f, RingOuter - 0.1f, nature.Roam.Y);
+            var turn = Spirograph.Circle(angle);
+            return new Vector3(turn.Y * r, Maths.Lerp(RingBottom + 0.1f, RingTop - 0.4f, nature.Roam.Z), turn.X * r - EyeDistance);
+        }
+
+        /// <summary>Where a petal drifts while it is not needed. The more there are, the closer they come round to the front.</summary>
+        private Vector3 Drift(in Nature nature)
+        {
+            float phase = 2 * (float)Math.PI * nature.Seed;
+            float angle = (2 * nature.Roam.X - 1) * (float)Math.PI * (1 - 0.7f * Math.Min(1, 3 * _air)) + 0.3f * (float)Math.Sin(_phase + phase);
+            return Ring(angle, nature) + new Vector3(0, 0.2f * (float)Math.Sin(2 * _phase + 2.7f * phase), 0);
         }
 
         private void Move(in Nature nature, ref Flight flight, in Home home, Vector3 place, Vector3 moved, float fast, float dt)
@@ -310,11 +571,13 @@ namespace ProjectAwesome.Core
                 flight.Away -= dt;
                 flight.Grip = 0;
             }
-            else flight.Grip = Math.Min(1, flight.Grip + dt / ReturnSeconds);
+            else if (flight.Landed) flight.Grip = Math.Min(1, flight.Grip + dt / ReturnSeconds);
+            // One coming from across the room is not gripped until it is near, or it would be snatched the last of the way.
+            else flight.Grip = Math.Min(Math.Clamp(1.02f - Vector3.Distance(flight.Place, place), 0.2f, 1), flight.Grip + dt / flight.Return);
 
             // Being thrown takes both a lively part and real speed, so that a part coming into sight does not count.
             float thrown = home.Energy * Math.Clamp((fast - SlowestThrow) / (FastestThrow - SlowestThrow), 0, 1);
-            if (nature.LetsGo && flight.Grip > 0.7f && Random() < LetGoRate * (0.5f + 0.5f * nature.Edge) * thrown * dt)
+            if (nature.LetsGo && flight.Landed && flight.Grip > 0.7f && Random() < LetGoRate * (0.5f + 0.5f * nature.Edge) * thrown * dt)
             {
                 flight.Away = Maths.Lerp(ShortestFlight, LongestFlight, Random());
                 flight.Grip = 0;
@@ -341,7 +604,7 @@ namespace ProjectAwesome.Core
                 float side = nature.Seed < 0.5f ? -Curl : Curl;
                 push += new Vector3(-way.Y, way.X, 0) * (side * free);
             }
-            float pull = flight.Away > 0 ? 0 : Maths.Lerp(1.2f, nature.Hold, grip * grip * grip * grip);
+            float pull = flight.Away > 0 ? 0 : Maths.Lerp(flight.Landed ? 1.2f : ArrivalPull / flight.Return, nature.Hold, grip * grip * grip * grip);
             // Air holds a petal back more the faster it goes, so even a hard throw stays near the body.
             Steer(ref flight, place, moved * grip, pull, (AirDrag + SpeedDrag * flight.Speed.Length()) * free, push, dt);
             // It tumbles as it flies, and turns the right way up as it lands.
@@ -534,17 +797,21 @@ namespace ProjectAwesome.Core
 
         /// <summary>
         /// Copies the petals in drawing order, furthest first, so that nearer ones cover them. Sorting into shelves by
-        /// depth is close enough, and those on one shelf keep the same order every frame, so they do not flicker.
+        /// distance is close enough, and those on one shelf keep the same order every frame, so they do not flicker.
         /// </summary>
         public void CopyTo(Petal[] ordered)
         {
             Array.Clear(_shelves, 0, _shelves.Length);
-            for (int i = 0; i < _petals.Length; i++) _shelves[Shelf(_petals[i].Place.Z) + 1]++;
+            for (int i = 0; i < _petals.Length; i++) _shelves[Shelf(_petals[i].Place) + 1]++;
             for (int i = 0; i < Shelves; i++) _shelves[i + 1] += _shelves[i];
-            for (int i = 0; i < _petals.Length; i++) ordered[_shelves[Shelf(_petals[i].Place.Z)]++] = _petals[i];
+            for (int i = 0; i < _petals.Length; i++) ordered[_shelves[Shelf(_petals[i].Place)]++] = _petals[i];
         }
 
-        private static int Shelf(float z) => Math.Clamp((int)((Furthest - z) / (Furthest - Nearest) * Shelves), 0, Shelves - 1);
+        private static int Shelf(Vector3 place)
+        {
+            float distance = Vector3.Distance(place, new Vector3(0, EyeHeight, -EyeDistance));
+            return Math.Clamp((int)((Furthest - distance) / (Furthest - Nearest) * Shelves), 0, Shelves - 1);
+        }
 
         /// <summary>From 0 to 1. System.Random is too slow for this many, and this repeats exactly in tests.</summary>
         private float Random()

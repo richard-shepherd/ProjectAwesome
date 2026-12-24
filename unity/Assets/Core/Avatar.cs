@@ -31,6 +31,14 @@ namespace ProjectAwesome.Core
             }
         }
 
+        /// <summary>Copies another shape, with each part shown only as strongly as its share says.</summary>
+        public void CopyFrom(AvatarShape other, float[] shares)
+        {
+            other.Places.CopyTo(Places, 0);
+            other.Energies.CopyTo(Energies, 0);
+            for (int i = 0; i < JointCount; i++) Strengths[i] = other.Strengths[i] * shares[i];
+        }
+
         /// <summary>Drifts after another shape, which makes a trail when several follow each other. Lively parts lag further behind.</summary>
         public void Follow(AvatarShape other, float dt, float calmSeconds, float livelySeconds)
         {

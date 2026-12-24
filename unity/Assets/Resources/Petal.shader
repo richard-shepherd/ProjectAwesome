@@ -31,7 +31,6 @@ Shader "ProjectAwesome/Petal"
             float3 _Centre;
             float4 _Color, _Accent;  // already multiplied by brightness
             float _Flow;             // radians, and only whole multiples of it join up
-            float _Show;             // for fading all of them
 
             struct v2f
             {
@@ -85,7 +84,7 @@ Shader "ProjectAwesome/Petal"
                 o.uv = uv;
                 o.normal = normalize(n - a * (2 * bend * uv.y));
                 o.across = b;
-                o.colour = float4(lerp(_Color.rgb, _Accent.rgb, p.tint), p.show * _Show);
+                o.colour = float4(lerp(_Color.rgb, _Accent.rgb, p.tint), p.show);
                 // The body's own roundness, so the petals together read as a solid form.
                 float form = lerp(0.42 + 0.68 * saturate(dot(p.normal, Sun) * 0.6 + 0.4), 0.9, p.loose);
                 o.look = float4(p.seed, form * p.lit, p.loose, 0);

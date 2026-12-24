@@ -48,6 +48,29 @@ public class MusicTests
     }
 
     [Fact]
+    public void Petals_come_and_go_where_they_were_agreed()
+    {
+        var t = new TrackTimeline(Load());
+        foreach (float light in new[] { 12f, 60, 90, 120, 160, 210, 240, 335, 358 }) Assert.Equal(0, t.At(light).Petals);
+        foreach (float petals in new[] { 94.6f, 110, 171.3f, 190, 300.8f, 320 }) Assert.Equal(1, t.At(petals).Petals);
+        // One slow gathering through the third verse, and otherwise at the person's pace.
+        Assert.InRange(t.At(276).Petals, 0.4f, 0.6f);
+        Assert.Equal(1, t.At(276).PetalGoal);
+        Assert.Equal(0, t.At(40).PetalAir);
+        Assert.InRange(t.At(70).PetalAir, 0.01f, 0.1f);
+        Assert.True(t.At(92.5f).PetalAir > t.At(80).PetalAir);
+        Assert.Equal(0, t.At(355).PetalAir);
+    }
+
+    [Fact]
+    public void A_track_needs_no_petals()
+    {
+        var track = Load();
+        track.petals = null;
+        Assert.Equal(0, new TrackTimeline(track).At(100).Petals);
+    }
+
+    [Fact]
     public void Clock_is_smooth_between_steps_and_follows_seeks()
     {
         var clock = new SmoothClock();

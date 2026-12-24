@@ -18,5 +18,17 @@
     { "name": "Verse 3",       "start": 253.5, "voice": true,  "intensity": 0.65, "hue": 0.78, "avatarHue": 0.13, "avatarAccent": -0.08 },
     { "name": "Chorus 3",      "start": 300.8, "voice": true,  "intensity": 1.00, "hue": 0.97, "avatarHue": 0.50, "avatarAccent": 0.08 },
     { "name": "Ending",        "start": 328.0, "voice": false, "intensity": 0.30, "hue": 0.62, "avatarHue": 0.08, "avatarAccent": -0.07 }
+  ],
+  "petals": [
+    { "at": 49.6,  "over": 8,    "body": 0, "air": 0.04 },
+    { "at": 84.0,  "over": 8,    "body": 0, "air": 0.30 },
+    { "at": 92.6,  "over": 0,    "body": 1, "air": 0.30 },
+    { "at": 114.4, "over": 0,    "body": 0, "air": 0.04 },
+    { "at": 161.0, "over": 8,    "body": 0, "air": 0.30 },
+    { "at": 169.3, "over": 0,    "body": 1, "air": 0.30 },
+    { "at": 197.2, "over": 0,    "body": 0, "air": 0.02 },
+    { "at": 253.5, "over": 45,   "body": 1, "air": 0.20 },
+    { "at": 327.5, "over": 0,    "body": 0, "air": 0.05 },
+    { "at": 340.0, "over": 10,   "body": 0, "air": 0.00 }
   ]
 }

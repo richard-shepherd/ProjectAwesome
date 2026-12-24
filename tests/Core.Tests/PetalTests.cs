@@ -14,6 +14,7 @@ public class PetalTests
         public readonly AvatarHair Hair = new();
         public readonly AvatarPetals Petals = new();
         public readonly Petal[] Drawn;
+        public PetalWish Wish = PetalWish.Full;
 
         public Dancer()
         {
@@ -37,7 +38,7 @@ public class PetalTests
                 Shape.Energies[(int)Joint.RightElbow] = 0.4f * lively;
                 Shape.Energies[(int)Joint.RightWrist] = Shape.Energies[(int)Joint.RightHand] = lively;
                 Hair.Update(Shape, 0, dt);
-                Petals.Update(Shape, Hair, new AvatarMood { Energy = wave > 0 ? 0.5f : 0 }, dt);
+                Petals.Update(Shape, Hair, new AvatarMood { Energy = wave > 0 ? 0.5f : 0 }, Wish, dt);
                 Petals.CopyTo(Drawn);
                 each?.Invoke();
             }
@@ -137,12 +138,14 @@ public class PetalTests
         Assert.True(d.Drawn.Count(p => p.Show > 0.8f) > 1000);
     }
 
+    private static float FromEye(Petal p) => Vector3.Distance(p.Place, new Vector3(0, 1.6f, -AvatarPetals.EyeDistance));
+
     [Fact]
     public void Are_drawn_from_back_to_front_with_none_lost()
     {
         var d = new Dancer();
         d.Run(1);
-        for (int i = 1; i < d.Drawn.Length; i++) Assert.True(d.Drawn[i].Place.Z < d.Drawn[i - 1].Place.Z + 0.01f);
+        for (int i = 1; i < d.Drawn.Length; i++) Assert.True(FromEye(d.Drawn[i]) < FromEye(d.Drawn[i - 1]) + 0.01f);
         Assert.Equal(d.Drawn.Length, d.Drawn.Select(p => (p.Seed, p.Size)).Distinct().Count());
     }
 
@@ -154,7 +157,7 @@ public class PetalTests
         var hair = new AvatarHair();
         var petals = new AvatarPetals();
         var drawn = new Petal[petals.Count];
-        for (int i = 0; i < 10; i++) { hair.Update(shape, 0, Dt); petals.Update(shape, hair, default, Dt); }
+        for (int i = 0; i < 10; i++) { hair.Update(shape, 0, Dt); petals.Update(shape, hair, default, PetalWish.Full, Dt); }
         petals.CopyTo(drawn);
         Assert.All(drawn, p => Assert.True(float.IsFinite(p.Place.LengthSquared()) && float.IsFinite(p.Normal.LengthSquared())));
     }

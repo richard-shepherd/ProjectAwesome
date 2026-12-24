@@ -7,16 +7,16 @@ namespace ProjectAwesome.App
     /// <summary>
     /// The person as a figure standing just beyond the front wall and facing them like a mirror image. It is either woven
     /// from strands of light, which flare and trail echoes and ribbons where they move, or made of petals, which fly off
-    /// and return. It has colours of its own, and is dimmer than the figure they are shaping, which is in front.
+    /// and return. The music turns it from one into the other, and so can the person. It has colours of its own, and is dimmer than the figure they are shaping, which is in front.
     /// </summary>
     public sealed class AvatarEffect : IDisposable
     {
         // To be tuned by eye.
         private const int Copies = 6, Runners = 24;
-        private const float Distance = 2.6f, CopySpacing = 0.22f; // metres from the eye
+        private const float Distance = AvatarPetals.EyeDistance, CopySpacing = 0.22f; // metres from the eye
         private const float GlowHalfWidth = 0.046f, BrightnessBesideFigure = 0.68f;
         private const float InnerGlowHalfWidth = 0.2f, InnerGlow = 0.16f;
-        private const float ChangeSeconds = 0.9f, PetalBrightness = 1.55f, PetalSaturation = 0.84f;
+        private const float PetalBrightness = 1.55f, PetalSaturation = 0.84f;
 
         private sealed class Copy
         {
@@ -36,7 +36,9 @@ namespace ProjectAwesome.App
         private readonly AvatarPetals _petals = new AvatarPetals();
         private readonly PetalDrawing _petalDrawing;
         private AvatarMood _mood;
-        private float _petalShare;
+        private readonly AvatarChange _change = new AvatarChange();
+        private readonly AvatarShape _lit = new AvatarShape();
+        private readonly float[] _lightShares = new float[AvatarShape.JointCount];
 
         public AvatarEffect(BodyPose pose)
         {
@@ -46,8 +48,8 @@ namespace ProjectAwesome.App
         }
 
         public bool Wanted { get => _body.Wanted; set => _body.Wanted = value; }
-        /// <summary>Whether it is made of petals or of light. It fades from one to the other when this changes.</summary>
-        public bool Petals { get; set; }
+        /// <summary>How it is changing between petals and light.</summary>
+        public AvatarChange Change => _change;
 
         public void Dispose()
         {
@@ -60,39 +62,46 @@ namespace ProjectAwesome.App
         {
             _body.Update(dt);
             _mood.Update(music, _body.Energy, dt);
-            _streamers.Update(_body[0], dt);
-            _petalShare = Mathf.MoveTowards(_petalShare, Petals ? 1 : 0, dt / ChangeSeconds);
-            float petals = Mathf.SmoothStep(0, 1, _petalShare);
-            if (_hair.Mane != petals) _hair.Mane = petals;
+            _change.Update(music, _mood.Energy, dt);
+            var wish = _change.Wish;
+            if (!Wanted) wish.Air = 0;
+            float mane = Mathf.SmoothStep(0, 1, _petals.Cover(ProjectAwesome.Core.Joint.Head));
+            if (_hair.Mane != mane) _hair.Mane = mane;
             _hair.Update(_body[0], _mood.Flow, dt);
-            if (petals > 0) DrawPetals(music, petals, dt); else _petals.Reset();
-            if (petals < 1) DrawLight(music, 1 - petals);
+            _petals.Update(_body[0], _hair, _mood, wish, dt);
+            if (_petals.Visible) DrawPetals(music);
+
+            // Light shows wherever petals do not cover it.
+            for (int i = 0; i < _lightShares.Length; i++) _lightShares[i] = _petals.Light((ProjectAwesome.Core.Joint)i);
+            _lit.CopyFrom(_body[0], _lightShares);
+            _streamers.Update(_lit, dt);
+            DrawLight(music);
         }
 
-        private void DrawPetals(in MusicState music, float show, float dt)
+        private void DrawPetals(in MusicState music)
         {
-            _petals.Update(_body[0], _hair, _mood, dt);
-            if (!_body[0].Visible) return;
             float brightness = PetalBrightness * (0.75f + 0.25f * music.Intensity) * (1 + 0.12f * _mood.Pulse);
-            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.AvatarHue) * brightness, Soft(music.AvatarAccentHue) * brightness, _mood.Flow, show);
+            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.AvatarHue) * brightness, Soft(music.AvatarAccentHue) * brightness, _mood.Flow);
         }
 
-        private void DrawLight(in MusicState music, float show)
+        private void DrawLight(in MusicState music)
         {
-            float brightness = show * BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
+            float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
             Color main = Even(music.AvatarHue) * brightness, accent = Even(music.AvatarAccentHue) * brightness;
             for (int i = Copies - 1; i > 0; i--)
             {
-                if (!_body[i].Visible) continue;
-                _lines.FillEcho(_body[i], _mood);
+                _lit.CopyFrom(_body[i], _lightShares);
+                if (!_lit.Visible) continue;
+                _lines.FillEcho(_lit, _mood);
                 float strength = Mathf.Pow(0.75f, i);
                 Draw(_copies[i], Distance + CopySpacing * i, GlowHalfWidth, main * strength, accent * strength, music, runners, Runners / 4);
             }
-            if (!_body[0].Visible) return;
-            _lines.FillGlow(_body[0], _mood);
+            _lit.CopyFrom(_body[0], _lightShares);
+            if (!_lit.Visible) return;
+            _lines.FillGlow(_lit, _mood);
             Draw(_glow, Distance, InnerGlowHalfWidth, main * InnerGlow, accent * InnerGlow, music, 0, 1);
-            _lines.FillBody(_body[0], _hair, _streamers, _mood);
+            _lines.FillBody(_lit, _hair, _streamers, _mood);
             Draw(_copies[0], Distance, GlowHalfWidth, main, accent, music, runners, Runners);
         }
 

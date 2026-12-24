@@ -14,6 +14,22 @@ namespace ProjectAwesome.Core
         public float startAt;
         public float endAt;
         public Section[] sections;
+        /// <summary>When the avatar turns to petals and back, in time order. Without any, it stays light.</summary>
+        public PetalCue[] petals;
+    }
+
+    /// <summary>From this moment, move towards these amounts of petals.</summary>
+    [Serializable]
+    public sealed class PetalCue
+    {
+        /// <summary>In seconds.</summary>
+        public float at;
+        /// <summary>How many seconds to take. With 0, the person's own movement sets the pace.</summary>
+        public float over;
+        /// <summary>How much of the avatar is petals, from 0 to 1. The rest is light.</summary>
+        public float body;
+        /// <summary>The share of the other petals that drift about the room, from 0 to 1.</summary>
+        public float air;
     }
 
     [Serializable]
@@ -44,12 +60,17 @@ namespace ProjectAwesome.Core
         /// <summary>The avatar's main and second colours.</summary>
         public float AvatarHue, AvatarAccentHue;
         public Section Section;
+        /// <summary>How much of the avatar should be petals now, and how much it is heading for.</summary>
+        public float Petals, PetalGoal;
+        /// <summary>The share of the other petals that should be drifting about the room.</summary>
+        public float PetalAir;
     }
 
     public sealed class TrackTimeline
     {
         private const float BlendSeconds = 1.5f, AvatarWander = 0.035f;
         private readonly Track _track;
+        private readonly PetalCue[] _cues;
 
         public TrackTimeline(Track track)
         {
@@ -58,6 +79,10 @@ namespace ProjectAwesome.Core
             if (track.sections == null || track.sections.Length == 0) throw new ArgumentException("A track needs at least one section.");
             for (int i = 1; i < track.sections.Length; i++)
                 if (track.sections[i].start <= track.sections[i - 1].start) throw new ArgumentException("Sections must be in time order.");
+            _cues = track.petals ?? Array.Empty<PetalCue>();
+            for (int i = 1; i < _cues.Length; i++)
+                if (_cues[i].at < _cues[i - 1].at + _cues[i - 1].over || _cues[i].at <= _cues[i - 1].at)
+                    throw new ArgumentException("Petal cues must be in time order, each ending before the next begins.");
             _track = track;
         }
 
@@ -72,6 +97,7 @@ namespace ProjectAwesome.Core
             float blend = Maths.Smooth((time - now.start) / BlendSeconds);
             // Wanders slowly, in its own time and not the figure's.
             float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + AvatarWander * (float)Math.Sin(time * 0.23f);
+            var (petals, petalGoal, air) = PetalsAt(time);
             return new MusicState
             {
                 Time = time,
@@ -81,8 +107,22 @@ namespace ProjectAwesome.Core
                 Hue = Maths.LerpHue(before.hue, now.hue, blend),
                 AvatarHue = Maths.Wrap(avatarHue),
                 AvatarAccentHue = Maths.Wrap(avatarHue + Maths.Lerp(before.avatarAccent, now.avatarAccent, blend)),
-                Section = now
+                Section = now,
+                Petals = petals,
+                PetalGoal = petalGoal,
+                PetalAir = air
             };
+        }
+
+        private (float body, float goal, float air) PetalsAt(float time)
+        {
+            int i = -1;
+            while (i + 1 < _cues.Length && time >= _cues[i + 1].at) i++;
+            if (i < 0) return (0, 0, 0);
+            var now = _cues[i];
+            float t = now.over > 0 ? Math.Min(1, (time - now.at) / now.over) : 1;
+            float bodyBefore = i > 0 ? _cues[i - 1].body : 0, airBefore = i > 0 ? _cues[i - 1].air : 0;
+            return (Maths.Lerp(bodyBefore, now.body, t), now.body, Maths.Lerp(airBefore, now.air, t));
         }
     }
 
