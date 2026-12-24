@@ -37,12 +37,15 @@ The plugin is in use, and works well so far. Unity's sample remains the fallback
 
 - The user tried it on 2026-12-24: "It works and feels great - already so much better than the mouse."
 
-## For the avatar of laser lines, the rest of step 1.2 (Claude's notes)
+## How the avatar follows the body (2026-12-24)
 
-- The `LaserLine` shader draws closed loops only. An avatar needs open lines, so the shader needs a small extension.
-- `BodyPose.Bones` lists the lines of the stick figure. `TrackingPanel` fades those with low confidence, which the avatar will need to do too.
-- `BodyPoint.Metres` is measured from the hips, so it may be poor when they are out of sight, as when sitting. `HandBody` avoids this by using `Picture`, measured from the shoulders.
-- Poses arrive about 15 times a second, so the avatar's points need smoothing between them, as `HandBody` does for the hands.
+Tested with a made-up person only. The user has not tried it yet.
+
+- `Shoulders` in the core measures the body from the shoulders, for the hands and the avatar alike. `AvatarBody` turns the pose into a life-sized shape and `AvatarLines` into four lines: hand to hand, down each side, and the head. `AvatarEffect` draws them. The numbers to tune are at the top of each.
+- It uses places in the picture, not `BodyPoint.Metres`, which is measured from the hips and may be poor when they are out of sight. So the avatar is flat: an arm reaching forward only looks shorter.
+- A part counts as unseen if its confidence is low or it is outside the picture. It fades, and hangs loosely from the part above it.
+- The camera's height and tilt are unknown, so crouching and rising are measured from the usual height over the last 10 s or so. A long crouch will slowly come back up.
+- Points are smoothed by 0.05 s, and each copy in the trail follows the one before by 0.09 s.
 - Keep raw tracking data available for recording (see smoothing, below).
 
 ## Limits of the webcam stage

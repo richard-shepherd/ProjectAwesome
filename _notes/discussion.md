@@ -447,3 +447,10 @@ Claude's view (not agreed):
 - Next: the third part, a crude avatar of laser lines. Notes for it are in [tracking.md](tracking.md), and what needs settling is at the top of [open-questions.md](open-questions.md).
 - Not tried yet: standing further back, the laptop closed, and unplugging the external webcam.
 - Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+
+## Session 8: 2026-12-24
+
+- Claude outlined the avatar of laser lines, and the user agreed to it as described (decision 48).
+- It is built and tested with a made-up person, standing, dancing and sitting. The webcam was not used.
+- The user has not tried it yet. Claude is least sure whether the avatar and the figure compete for attention on one monitor, which is why the A key turns it off.
+- Next: he tries it. Petals (step 1.3) wait until he has. The questions still to hear from him at the end of session 7 are still open.

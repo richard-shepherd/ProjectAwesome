@@ -11,6 +11,7 @@ namespace ProjectAwesome.App
         private HandBody _hands;
         private HandsOrMouse _body;
         private LaserEffect _lasers;
+        private AvatarEffect _avatar;
         private Webcam _webcam;
         private MusicState _state;
         private bool _help = true;
@@ -41,6 +42,7 @@ namespace ProjectAwesome.App
                 _webcam = gameObject.AddComponent<Webcam>();
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
+                _avatar = new AvatarEffect(_webcam.Pose);
                 _hands = new HandBody(_webcam.Pose);
                 _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
             }
@@ -59,9 +61,14 @@ namespace ProjectAwesome.App
             Keys();
             _state = _music.Tick(dt);
             _lasers.Tick(_body.Read(dt), _state, dt);
+            _avatar.Tick(_state, dt);
         }
 
-        private void OnDestroy() => _lasers?.Dispose();
+        private void OnDestroy()
+        {
+            _lasers?.Dispose();
+            _avatar?.Dispose();
+        }
 
         private string Control()
         {
@@ -74,6 +81,7 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.Tab)) _view.ToggleFlat();
             if (Input.GetKeyDown(KeyCode.Space)) _lasers.Hang();
             if (Input.GetKeyDown(KeyCode.Backspace)) _lasers.Clear();
+            if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.P)) _music.TogglePause();
             if (Input.GetKeyDown(KeyCode.LeftArrow)) _music.Skip(-10);
             if (Input.GetKeyDown(KeyCode.RightArrow)) _music.Skip(10);
@@ -94,7 +102,7 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 420, 380),
+            GUI.Label(new Rect(16, 40, 420, 400),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
                 "Turn them like a steering wheel: spin, and more or fewer loops\n\n" +
@@ -105,6 +113,7 @@ namespace ProjectAwesome.App
                 "Tab: room or flat view    G: wall guides\n" +
                 "Left / Right: skip 10 s    P: pause\n" +
                 "[ and ]: visuals later or earlier\n" +
+                "A: avatar on or off\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
                 "H: hide this\n\n" +
                 $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +

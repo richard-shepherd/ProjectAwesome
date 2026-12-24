@@ -31,7 +31,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 - **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
-- **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points could be drawn this way. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and ran at 53 frames per second with seven figures. Mending the ribbons made it slower still (26 ms of processor time a frame). The shader takes 0.5 ms, and runs at 211 frames per second.
+- **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points can be drawn this way, and with its `OPEN_LINES` keyword, lines with ends that fade along their length. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and ran at 53 frames per second with seven figures. Mending the ribbons made it slower still (26 ms of processor time a frame). The shader takes 0.5 ms, and runs at 211 frames per second. The avatar and its trail lowered a 1600x900 test from 347 to 278, on the NVIDIA card and without the webcam.
 - **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
 - **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
 - **Input:** the older `Input` class, which the project settings allow.
@@ -45,6 +45,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
 - To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
 - To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not. For the hands, the added script switched off `Webcam` and filled in its `Pose` with made-up points. Do not save pictures from the real webcam.
+- The project leaves out Unity's modules for screenshots and PNG files, so an added script must use `ReadPixels`, save the raw bytes and convert them outside Unity.
 - Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.
 - To compile without Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders. Used before the MediaPipe plugin was added; it would now need the plugin's scripts and libraries as well.
 - The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. A built copy used the NVIDIA card. So did the editor, when run in batch mode. The editor's own window has not been checked.
@@ -73,4 +74,5 @@ The mouse takes over whenever it is used, and hands control back after 1.5 s. Th
 | Tab / G / H | Room or flat view / wall guides / help text |
 | Left, Right / P | Skip 10 s / pause |
 | `[` / `]` | Visuals later / earlier, by 10 ms |
+| A | Avatar on or off |
 | C | Webcam picture with stick figure, stick figure only, or neither |

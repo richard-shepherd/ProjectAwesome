@@ -19,7 +19,7 @@ namespace ProjectAwesome.App
         }
 
         private readonly Room _room;
-        private readonly Material _material = new Material(Resources.Load<Shader>("LaserLine"));
+        private readonly Material _material = LaserLine.NewMaterial(open: false);
         private readonly SpirographController _controller = new SpirographController();
         private readonly SpirographRenderer _live;
         private readonly List<Hanging> _hanging = new List<Hanging>();

@@ -264,3 +264,14 @@ The user gave the explicit instruction to start. The first laser effect is glowi
 Webcam tracking (step 1.2) comes before the full-screen app. It uses the user's external webcam, not the laptop's own.
 
 **Reason:** the user will often use an external monitor with the laptop closed.
+
+## 48. The first laser avatar (2026-12-24)
+
+The user agreed to Claude's outline for a first attempt, to be judged by trying it:
+
+- A few flowing laser lines, not a stick figure, with fainter copies trailing behind.
+- Life-sized, facing him like a mirror image, just behind the front wall.
+- Dimmer than the figure his hands shape, and behind it. The figure follows his real hands, not the avatar's (decision 41).
+- Parts the camera cannot see fade out instead of being guessed.
+- It shares the colours and beat of the music, more gently than the figure.
+- It fades in and out with the person for now, and a key turns it on or off. Forming from the room and dissolving back into it comes with the petals.

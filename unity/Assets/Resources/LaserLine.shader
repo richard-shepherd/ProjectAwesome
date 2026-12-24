@@ -1,4 +1,4 @@
-// A glowing laser line through a closed loop of points. Each segment gets a rectangle wide enough for the glow, and
+// A glowing laser line through a closed loop of points, or with OPEN_LINES, several lines that have ends. Each segment gets a rectangle wide enough for the glow, and
 // each pixel works out its exact distance from the line. The rectangles overlap at the joins, so every pixel is
 // claimed by one of the two segments that meet there, and tips come out round however sharp they are.
 Shader "ProjectAwesome/LaserLine"
@@ -16,9 +16,14 @@ Shader "ProjectAwesome/LaserLine"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+            // Several lines one after another, each with two ends, and a strength at every point.
+            #pragma multi_compile_local _ OPEN_LINES
             #include "UnityCG.cginc"
 
             StructuredBuffer<float3> _Line;  // x and y in the figure's plane, z is depth
+            #ifdef OPEN_LINES
+            StructuredBuffer<float> _Strength;  // 0 to 1. At the last point of a line, -1 minus the strength
+            #endif
             int _Count;
             float3 _Centre, _Right, _Up, _Forward;
             float4 _Shape;     // radius, depth, distance from the eye, half the width of the glow
@@ -33,7 +38,17 @@ Shader "ProjectAwesome/LaserLine"
                 nointerpolation float4 ends : TEXCOORD0;      // the segment's two ends
                 nointerpolation float4 borders : TEXCOORD1;   // directions square to the borders with its neighbours
                 nointerpolation float index : TEXCOORD2;
+                nointerpolation float3 fade : TEXCOORD3;      // strength at the two ends, and 1 if the line stops here
             };
+
+            #ifdef OPEN_LINES
+            bool isLast(uint i) { return _Strength[i % (uint)_Count] < 0; }
+            float strength(uint i)
+            {
+                float s = _Strength[i % (uint)_Count];
+                return s < 0 ? -1 - s : s;
+            }
+            #endif
 
             // A point of the line as the eye sees it on the figure's plane, in metres from the centre.
             float2 onPlane(uint i)
@@ -72,13 +87,28 @@ Shader "ProjectAwesome/LaserLine"
                 float2 before = onPlane(segment + _Count - 1), a = onPlane(segment), b = onPlane(segment + 1), after = onPlane(segment + 2);
                 float2 dBefore = heading(before, a), d = heading(a, b), dAfter = heading(b, after);
 
-                float2 q = atEnd ? b + d * overhang(d, dAfter) : a - d * overhang(dBefore, d);
+                float reachBefore = overhang(dBefore, d), reachAfter = overhang(d, dAfter);
+                float4 borders = float4(border(dBefore, d), border(d, dAfter));
+                float3 fade = float3(1, 1, 0);
+                #ifdef OPEN_LINES
+                fade = float3(strength(segment), strength(segment + 1), 0);
+                // At an end there is no neighbour to share with, so the glow is drawn all the way round it.
+                if (isLast(segment + _Count - 1)) { reachBefore = _Shape.w; borders.xy = 0; }
+                if (isLast(segment + 1)) { reachAfter = _Shape.w; fade.z = 1; }
+                #endif
+
+                float2 q = atEnd ? b + d * reachAfter : a - d * reachBefore;
                 q += float2(-d.y, d.x) * (side * _Shape.w);
                 v2f o;
                 o.pos = mul(UNITY_MATRIX_VP, float4(_Centre + _Right * q.x + _Up * q.y, 1));
                 o.ends = float4(a, b);
-                o.borders = float4(border(dBefore, d), border(d, dAfter));
+                o.borders = borders;
                 o.index = segment;
+                o.fade = fade;
+                #ifdef OPEN_LINES
+                // Nothing joins one line to the next, and nothing is drawn where it could not be seen.
+                if (isLast(segment) || max(fade.x, fade.y) <= 0) o.pos = float4(0, 0, 0, 1);
+                #endif
                 return o;
             }
 
@@ -97,7 +127,7 @@ Shader "ProjectAwesome/LaserLine"
             float4 frag(v2f i) : SV_Target
             {
                 float2 q = lookingAt(i.pos.xy), a = i.ends.xy, b = i.ends.zw;
-                if (dot(q - a, i.borders.xy) < 0 || dot(q - b, i.borders.zw) >= 0) discard;
+                if (dot(q - a, i.borders.xy) < 0 || (i.fade.z < 0.5 && dot(q - b, i.borders.zw) >= 0)) discard;
 
                 float2 ab = b - a;
                 float t = saturate(dot(q - a, ab) / max(dot(ab, ab), 1e-14));
@@ -111,7 +141,7 @@ Shader "ProjectAwesome/LaserLine"
                 float light = 1 + 2.5 * runner;
                 float3 white = dot(_Color.rgb, float3(0.3, 0.5, 0.2)).xxx;
                 float3 c = _Color.rgb * (core * 1.6 + halo) * light + white * core * (0.35 + runner);
-                return float4(c, 1);
+                return float4(c * lerp(i.fade.x, i.fade.y, t), 1);
             }
             ENDCG
         }

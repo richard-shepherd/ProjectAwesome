@@ -4,7 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The avatar of laser lines: where does it appear on the monitor, how big, and how does it share the space with the figure the hands are shaping? What should it do about legs the camera cannot see?
+- The avatar of laser lines (decision 48), once the user has tried it: does it feel like him, and does it compete with the figure for attention on one monitor? Are its size, place and brightness right, and is the trail too much or too little?
 - Do the hand controls also work standing further back? As far as we know the user has only tried them sitting down.
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
