@@ -19,6 +19,17 @@ namespace ProjectAwesome.Core
         public float beams, stars, flies;
         /// <summary>Whether figures on every wall repeat what the person does.</summary>
         public float dancers;
+        /// <summary>Whether an arc joins the hands, and a quick downward sweep strikes.</summary>
+        public float lightning;
+        /// <summary>Whether the walls crack where the hands sweep.</summary>
+        public float cracks;
+        /// <summary>Flames round the foot of the walls, which the hands raise.</summary>
+        public float flames;
+        public float embers;
+        /// <summary>Whether the avatar burns, and whether it has wings.</summary>
+        public float fire, wings;
+        /// <summary>Whether everything in the room hangs still in the air. Only the avatar goes on moving.</summary>
+        public float still;
     }
 
     /// <summary>One exact moment in a track when something happens all at once.</summary>
@@ -27,17 +38,19 @@ namespace ProjectAwesome.Core
     {
         /// <summary>In seconds.</summary>
         public float at;
-        /// <summary>"seed", "surge" or "erupt".</summary>
+        /// <summary>"seed", "surge", "erupt", "shatter", "strike" or "flare".</summary>
         public string what;
-        /// <summary>For "seed", how many flowers come up.</summary>
+        /// <summary>For "seed", how many flowers come up, and for "strike", how many bolts.</summary>
         public int count;
     }
 
     /// <summary>One thing that the music brings in and takes away, and that the person can switch by hand.</summary>
     public sealed class Feature
     {
-        private const float FadeSeconds = 1.2f;
+        private readonly float _fadeSeconds;
         private float _music = float.NaN, _chosen;
+
+        public Feature(float fadeSeconds = 1.2f) { _fadeSeconds = fadeSeconds; }
 
         /// <summary>How much there is of it now, 0 to 1.</summary>
         public float Level { get; private set; }
@@ -59,7 +72,7 @@ namespace ProjectAwesome.Core
         {
             if (music != _music) ByHand = false;
             _music = music;
-            Level += Math.Clamp(Goal - Level, -dt / FadeSeconds, dt / FadeSeconds);
+            Level += Math.Clamp(Goal - Level, -dt / _fadeSeconds, dt / _fadeSeconds);
         }
     }
 
@@ -72,8 +85,20 @@ namespace ProjectAwesome.Core
         private float _time = float.NaN, _garden, _sinceLow = 100;
 
         public readonly Feature Paint = new Feature(), Fireworks = new Feature(), Beams = new Feature(), Stars = new Feature(), Flies = new Feature(), Figure = new Feature(), Dancers = new Feature();
+        // These come on a hard beat, so they must be quick.
+        public readonly Feature Lightning = new Feature(0.3f), Cracks = new Feature(0.3f), Flames = new Feature(0.5f), Embers = new Feature(), Wings = new Feature(0.3f), Fire = new Feature(0.3f), Still = new Feature(0.12f);
+        private readonly Feature[] _all;
+        private readonly SceneCue _everything;
 
-        public SceneDirector(Track track) { _moments = track.moments ?? Array.Empty<Moment>(); }
+        public SceneDirector(Track track)
+        {
+            _moments = track.moments ?? Array.Empty<Moment>();
+            _everything = track.free != null && track.free.Length > 0 ? track.free[0] : Everything;
+            _all = new[] { Paint, Fireworks, Beams, Stars, Flies, Figure, Dancers, Lightning, Cracks, Flames, Embers, Wings, Fire, Still };
+        }
+
+        /// <summary>How fast time runs for what is in the room: 1 as usual, and nearly 0 while it is frozen.</summary>
+        public float Pace => 1 - 0.975f * Still.Level;
 
         /// <summary>
         /// Everything is available, and nothing changes unless the person changes it. The hands then do two things: low
@@ -86,7 +111,7 @@ namespace ProjectAwesome.Core
             {
                 if (value == _free) return;
                 _free = value;
-                foreach (var f in new[] { Paint, Fireworks, Beams, Stars, Flies, Figure, Dancers }) f.Release();
+                foreach (var f in _all) f.Release();
             }
         }
         private bool _free;
@@ -98,13 +123,20 @@ namespace ProjectAwesome.Core
         /// <param name="low">Whether a hand is reaching low down, where flowers are planted.</param>
         public void Update(in MusicState music, bool low, float dt, Action<Moment> reached)
         {
-            var scene = Free ? Everything : music.Scene ?? Plain;
+            var scene = Free ? _everything : music.Scene ?? Plain;
             Paint.Update(scene.paint, dt);
             Fireworks.Update(scene.fireworks, dt);
             Beams.Update(scene.beams, dt);
             Stars.Update(scene.stars, dt);
             Flies.Update(scene.flies, dt);
             Dancers.Update(scene.dancers, dt);
+            Lightning.Update(scene.lightning, dt);
+            Cracks.Update(scene.cracks, dt);
+            Flames.Update(scene.flames, dt);
+            Embers.Update(scene.embers, dt);
+            Wings.Update(scene.wings, dt);
+            Fire.Update(scene.fire, dt);
+            Still.Update(scene.still, dt);
             // The hands cannot do both, so the figure makes way for painting.
             _sinceLow = low ? 0 : _sinceLow + dt;
             float figure = Free && Paint.On ? (_sinceLow < PaintSeconds ? 0 : 1) : Paint.ByHand ? (Paint.On ? 0 : 1) : scene.figure;

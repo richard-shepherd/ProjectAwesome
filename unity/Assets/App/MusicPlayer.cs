@@ -16,6 +16,7 @@ namespace ProjectAwesome.App
         private readonly SmoothClock _clock = new SmoothClock();
         private bool _playing;
 
+        public string Title => _track.title;
         /// <summary>Added to the time used for visuals, to line them up with what is heard.</summary>
         public float VisualOffset { get; set; }
         public string Status { get; private set; } = "Loading music...";
@@ -23,11 +24,18 @@ namespace ProjectAwesome.App
 
         public void Load(Track track, string folder)
         {
+            var timeline = new TrackTimeline(track);
             _track = track;
-            _timeline = new TrackTimeline(track);
-            _source = gameObject.AddComponent<AudioSource>();
+            _timeline = timeline;
+            StopAllCoroutines();
+            if (_source == null) _source = gameObject.AddComponent<AudioSource>();
             _source.playOnAwake = false;
             _source.spatialBlend = 0;
+            _source.Stop();
+            if (_source.clip != null) Destroy(_source.clip);
+            _source.clip = null;
+            _playing = false;
+            Status = "Loading music...";
             _clock.Reset(track.startAt);
             StartCoroutine(LoadClip(Path.Combine(folder, track.file)));
         }

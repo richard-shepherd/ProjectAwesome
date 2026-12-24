@@ -50,6 +50,7 @@ namespace ProjectAwesome.App
                 {
                     case "at": _music.Go(Number(p, 1)); yield return null; break;
                     case "until": while (_music.Time < Number(p, 1)) yield return null; break;
+                    case "ready": yield return null; while (_music.Status != null) yield return null; break;
                     case "wait": yield return new WaitForSeconds(Number(p, 1)); break;
                     case "dance": _dance = p[1]; _since = Time.time; break;
                     case "press": Press(p[1]); break;
@@ -82,6 +83,13 @@ namespace ProjectAwesome.App
                 case "avatar": avatar.Wanted = !avatar.Wanted; break;
                 case "petals": avatar.Change.Swap(); break;
                 case "fire": avatar.Fire.Toggle(); break;
+                case "lightning": room.Plan.Lightning.Toggle(); break;
+                case "cracks": room.Plan.Cracks.Toggle(); break;
+                case "flames": room.Plan.Flames.Toggle(); break;
+                case "embers": room.Plan.Embers.Toggle(); break;
+                case "wings": room.Plan.Wings.Toggle(); break;
+                case "shatter": room.Shatter(); break;
+                case "song": typeof(App).GetMethod("NextSong", Hidden).Invoke(_app, null); break;
                 case "record": performance.Record(); break;
                 case "play": if (!performance.Play()) throw new InvalidOperationException("Nothing to play back"); break;
                 case "flat": FindAnyObjectByType<RoomView>().ToggleFlat(); break;

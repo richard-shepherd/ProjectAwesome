@@ -8,7 +8,7 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24, session 13):** steps 1.1 to 1.3 are done and the user is happy with them. While he was away, and with his permission to use its own judgement, Claude built step 1.4 (painting) and much more: fireworks, fans of beams, stars, fireflies, backing dancers, the avatar on fire, a plan for the song that brings them in, a free mode, recording and playback, and a full-screen app. **He has now tried it, and says it is "generally excellent".** He will probably give more detailed feedback later. He has not commented on any single feature, so do not treat the details as agreed. Next: ask for that feedback, and act on it before building anything new. What to ask is at the top of [_notes/open-questions.md](_notes/open-questions.md). Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24, session 14):** steps 1.1 to 1.3 are done and the user is happy with them. In session 13 Claude built step 1.4 (painting) and much more while he was away. He says it is "generally excellent", but has not commented on any single feature, so do not treat the details as agreed. In session 14 he added a second song, "The Vengeful One", and asked for an analysis of its key moments, and for effects and transitions that suit metal, left to Claude's imagination. Those are built: lightning, walls that crack and shatter, flames, embers, burning wings, and a room that freezes. **He has not seen any of it yet.** Next: he tries it (N changes the song), and confirms the timings by ear. What to ask is at the top of [_notes/open-questions.md](_notes/open-questions.md). Act on his feedback before building anything new. Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 
@@ -38,6 +38,7 @@ At the start of a session, read these to pick up where the discussion left off. 
 - [_notes/plan.md](_notes/plan.md): order of work, and which step comes next
 - [_notes/tracking.md](_notes/tracking.md): tracking research, webcam and depth cameras
 - [_notes/tracks/i-feel-love.md](_notes/tracks/i-feel-love.md): analysis of the first track, with sections, timings, and the method for later tracks, which includes finding the key beats (decision 61)
+- [_notes/tracks/the-vengeful-one.md](_notes/tracks/the-vengeful-one.md): analysis of the second track, and what the app does with it
 - [_notes/earlier-version.md](_notes/earlier-version.md): what the old video shows (background, not to be copied)
 
 Many decisions are deliberately not firm: check for "working direction" and "tentative" before relying on one. Record something as a decision only once the user has agreed to it. Suggestions and ideas under consideration belong in the discussion notes or open questions. Link any new notes file here.

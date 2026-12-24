@@ -32,6 +32,14 @@ namespace ProjectAwesome.App
             Draw(_material, Block, count * _verticesEach);
         }
 
+        /// <summary>For a shader that finds its vertices elsewhere, and only looks things up in the list.</summary>
+        public void Draw(T[] things, int count, int vertices)
+        {
+            if (count <= 0) return;
+            _buffer.SetData(things, 0, 0, count);
+            Draw(_material, Block, vertices);
+        }
+
         public static void Draw(Material material, MaterialPropertyBlock block, int vertices)
         {
             var p = new RenderParams(material)

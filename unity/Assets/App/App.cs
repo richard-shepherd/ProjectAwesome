@@ -20,6 +20,8 @@ namespace ProjectAwesome.App
         private float _frameTime = 1 / 60f;
         private string _failure;
         private bool _heldPetals;
+        private Settings _settings;
+        private Room _shape;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Begin()
@@ -35,8 +37,8 @@ namespace ProjectAwesome.App
             QualitySettings.vSyncCount = 1;
             try
             {
-                var settings = Settings.Load();
-                var room = new Room(settings.roomWidth, settings.roomDepth, settings.roomHeight, settings.eyeHeight);
+                var settings = _settings = Settings.Load();
+                var room = _shape = new Room(settings.roomWidth, settings.roomDepth, settings.roomHeight, settings.eyeHeight);
                 _view = gameObject.AddComponent<RoomView>();
                 _view.Build(room, settings.pixelsPerMetre);
                 _lasers = new LaserEffect(room);
@@ -48,7 +50,7 @@ namespace ProjectAwesome.App
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
                 _avatar = new AvatarEffect(_webcam.Pose, _lasers.Petals, _lasers.Air);
-                _performance = new Performance(_webcam.Pose, _music);
+                _performance = new Performance(_webcam.Pose, _music, settings.track);
                 _hands = new HandBody(_webcam.Pose);
                 _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
             }
@@ -78,7 +80,8 @@ namespace ProjectAwesome.App
             var body = _body.Read(dt);
             // The flowers bend in the wind of a sweep, but painting should not blow them about.
             _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
-            _room.Tick(body, _state, _lasers.Air, _avatar.Middle, _avatar.Presence, dt);
+            _room.Tick(body, _state, _lasers.Air, _avatar, dt);
+            _avatar.Fire.Follow(_room.Plan.Fire.Goal > 0);
             _avatar.Tick(_state, _room.Plan.Dancers.Level, dt);
         }
 
@@ -106,6 +109,11 @@ namespace ProjectAwesome.App
             Add(_room.Plan.Stars, "stars");
             Add(_room.Plan.Flies, "fireflies");
             Add(_room.Plan.Dancers, "dancers");
+            Add(_room.Plan.Lightning, "lightning");
+            Add(_room.Plan.Cracks, "cracks");
+            Add(_room.Plan.Flames, "flames");
+            Add(_room.Plan.Embers, "embers");
+            Add(_room.Plan.Wings, "wings");
             return $"{(list == "" ? "nothing more" : list)}    {_room.Flowers} flowers";
         }
 
@@ -122,6 +130,13 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.V)) _room.Plan.Stars.Toggle();
             if (Input.GetKeyDown(KeyCode.D)) _room.Plan.Dancers.Toggle();
             if (Input.GetKeyDown(KeyCode.L)) _room.Plan.Flies.Toggle();
+            if (Input.GetKeyDown(KeyCode.J)) _room.Plan.Lightning.Toggle();
+            if (Input.GetKeyDown(KeyCode.T)) _room.Plan.Cracks.Toggle();
+            if (Input.GetKeyDown(KeyCode.Q)) _room.Shatter();
+            if (Input.GetKeyDown(KeyCode.I)) _room.Plan.Flames.Toggle();
+            if (Input.GetKeyDown(KeyCode.O)) _room.Plan.Embers.Toggle();
+            if (Input.GetKeyDown(KeyCode.W)) _room.Plan.Wings.Toggle();
+            if (Input.GetKeyDown(KeyCode.N)) NextSong();
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
             if (Input.GetKeyDown(KeyCode.X)) _avatar.Fire.Toggle();
@@ -137,6 +152,30 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.H)) _help = !_help;
             if (Input.GetKeyDown(KeyCode.Home)) _view.LookAhead();
             if (Input.GetMouseButton(1)) _view.Look(Input.GetAxisRaw("Mouse X") * 3, -Input.GetAxisRaw("Mouse Y") * 3);
+        }
+
+        private void NextSong()
+        {
+            string before = _settings.track;
+            try
+            {
+                _settings.NextTrack();
+                if (_settings.track == before) return;
+                var track = _settings.LoadTrack();
+                var room = new RoomEffects(_shape, track);
+                room.Plan.Free = _room.Plan.Free;
+                _performance.Save();
+                _music.Load(track, _settings.musicFolder);
+                _room.Dispose();
+                _room = room;
+                _lasers.Clear();
+                _performance = new Performance(_webcam.Pose, _music, _settings.track);
+            }
+            catch (System.Exception e)
+            {
+                _failure = $"{_settings.track}: {e.Message}";
+                Debug.LogException(e);
+            }
         }
 
         /// <summary>Between the music leading, and the person choosing everything.</summary>
@@ -167,13 +206,15 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 480, 640),
+            GUI.Label(new Rect(16, 40, 560, 720),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
                 "Turn them like a steering wheel: spin, and more or fewer loops\n" +
                 "Once the figure has turned to petals: each hand, or the mouse, is wind\n" +
                 "Painting: sweep low to plant flowers, and sweep up to make them climb\n" +
-                "Fireworks: throw a hand up quickly\n\n" +
+                "Fireworks: throw a hand up quickly\n" +
+                "Lightning: hold it between your hands, and sweep one down quickly to strike\n" +
+                "Cracks: sweep over the walls    Flames: raise your hands, or sweep to the side\n\n" +
                 "Mouse: the figure follows    Wheel: size\n" +
                 "Hold left: sideways for spin, up or down for loops\n" +
                 "Space: leave a copy hanging    Backspace: clear them, and the flowers\n" +
@@ -187,12 +228,14 @@ namespace ProjectAwesome.App
                 "F: painting    K: fireworks    B: beams    V: stars    L: fireflies    D: dancers\n" +
                 "    (on or off, until the music next changes them)\n" +
                 "E: turn the flowers into fireworks\n" +
+                "J: lightning    T: cracks    I: flames    O: embers    W: wings    Q: shatter the walls\n" +
+                "N: next song\n" +
                 "M: let the music lead, or be free to do everything at any time\n" +
                 "R: record your movements    Y: play the latest back, in time with the song\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
                 (Application.isEditor ? "" : "F11: full screen or a window    Esc: leave full screen, then quit\n") +
                 "H: hide this\n\n" +
-                $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
+                $"{_music.Title}: {_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +
                 $"Control: {Control()}\n" +
                 $"Avatar: {(_avatar.Change.Petals ? "petals" : "light")}, {(_avatar.Change.ByHand ? "chosen by you" : "chosen by the music")}\n" +

@@ -68,6 +68,10 @@ namespace ProjectAwesome.App
 
         /// <summary>Flames, which the person lights and puts out by crossing their arms.</summary>
         public AvatarFire Fire => _fire;
+        /// <summary>The body as it is now.</summary>
+        public AvatarShape Shape => _body[0];
+        /// <summary>How lively the person is, 0 to 1.</summary>
+        public float Energy => _mood.Energy;
         /// <summary>How far it stands to the right of the middle, in metres, and how much of it there is, 0 to 1.</summary>
         public float Middle => (_body[0].Places[(int)ProjectAwesome.Core.Joint.LeftShoulder].X + _body[0].Places[(int)ProjectAwesome.Core.Joint.RightShoulder].X) / 2;
         public float Presence => _body[0].Strengths[(int)ProjectAwesome.Core.Joint.LeftShoulder];

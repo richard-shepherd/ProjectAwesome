@@ -19,7 +19,18 @@ namespace ProjectAwesome.App
         private float _time, _lastAdded;
         private string _message;
 
-        public Performance(BodyPose pose, MusicPlayer music) { _pose = pose; _music = music; }
+        public Performance(BodyPose pose, MusicPlayer music, string track) { _pose = pose; _music = music; _track = track; }
+
+        private const string FirstTrack = "i-feel-love";
+        private readonly string _track;
+
+        /// <summary>Whether a recording belongs to this track. Its name ends with it, except for the earliest ones.</summary>
+        private bool IsMine(string file)
+        {
+            string name = Path.GetFileNameWithoutExtension(file);
+            return name.Length > DateFormat.Length ? name.EndsWith(" " + _track, StringComparison.Ordinal) : _track == FirstTrack;
+        }
+        private const string DateFormat = "yyyy-MM-dd HH-mm-ss";
 
         public bool Playing => _playing != null;
         public string Status => _recording != null ? $"Recording, {_time:0} s (R to stop)" : _playing != null ? $"Playing back, {_time:0} of {_playing.Seconds:0} s (Y to stop)" : _message;
@@ -42,8 +53,8 @@ namespace ProjectAwesome.App
             if (_playing != null) { Stop(); return false; }
             try
             {
-                var files = Directory.Exists(Folder) ? Directory.GetFiles(Folder, "*.txt") : Array.Empty<string>();
-                if (files.Length == 0) { _message = "Nothing has been recorded yet (R to record)"; return false; }
+                var files = Directory.Exists(Folder) ? Array.FindAll(Directory.GetFiles(Folder, "*.txt"), IsMine) : Array.Empty<string>();
+                if (files.Length == 0) { _message = "Nothing has been recorded with this song yet (R to record)"; return false; }
                 Array.Sort(files, StringComparer.Ordinal); // named by date
                 using (var from = new StreamReader(files[files.Length - 1])) _playing = Recording.Load(from);
             }
@@ -84,7 +95,7 @@ namespace ProjectAwesome.App
             try
             {
                 Directory.CreateDirectory(Folder);
-                using (var to = new StreamWriter(Path.Combine(Folder, DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss") + ".txt"))) done.Save(to);
+                using (var to = new StreamWriter(Path.Combine(Folder, DateTime.Now.ToString(DateFormat) + " " + _track + ".txt"))) done.Save(to);
                 _message = $"Recorded {done.Seconds:0} s (Y to play it back)";
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { _message = "Could not save the recording: " + e.Message; }

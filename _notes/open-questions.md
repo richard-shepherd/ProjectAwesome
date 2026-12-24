@@ -4,6 +4,15 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
+- The second song and the metal effects, built in session 14 and **not yet seen by him**. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
+  - Do the big changes land where they should? The walls breaking at 1:10.59 matters most. The word "one" (1:20.12) was found by measuring, and has not been checked by ear.
+  - For each effect: keep, change or drop? Lightning, cracks, shattering walls, flames, embers, wings, and the frozen room.
+  - Lightning: is a quick downward sweep easy, and does it strike when he only lowers his arms?
+  - Flames: do they follow his hands closely enough?
+  - Wings: do they feel like his own arms? Do they flatter?
+  - Do the freezes at 3:20 and 4:08 feel deliberate, or like a fault?
+  - Is it too much at once in the last chorus?
+  - Bright bolts and pieces flying past could be uncomfortable for some people, above all anyone sensitive to flashing light. Should there be a gentler setting before others try it?
 - Everything built in session 13. He has tried it and says it is "generally excellent", with more detailed feedback likely later. None of the points below is answered yet. For each feature: keep, change or drop?
   - Painting: does it plant when he means it to, and not when he is only moving? Can he reach the foot of the wall and the ceiling comfortably? Do the flowers follow the hand closely enough?
   - May the laser figure stay away from 3:17 to 4:13, while the hands paint? Decision 51 has it come back at 3:17.
@@ -65,7 +74,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - Is a phone wanted as a backup control?
 - How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
-- Which track to use for the fire? (Claude suggested a strong beat and clear changes.)
+- Is "The Vengeful One" the track for the fire (decision 44)? It uses it now, but he has not said so.
+- How should he change song, besides the N key? (The reach-out menu is planned for stage 3, decision 19.)
 
 ## Technical (later)
 

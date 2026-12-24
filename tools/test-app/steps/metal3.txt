@@ -1,0 +1,12 @@
+# The Vengeful One, part 3, with every kind of movement, to look for errors.
+press help
+press song
+ready
+at 219
+dance sway
+until 235
+dance throw
+until 250
+dance lift
+wait 14
+shot looped

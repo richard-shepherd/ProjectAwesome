@@ -1,0 +1,30 @@
+# The Vengeful One: the bridge, the walls breaking at 3:20.118, the room frozen, and the band back at 3:21.529.
+press help
+press song
+ready
+at 169
+dance sway
+until 170.2
+shot double
+at 185
+dance throw
+until 199.9
+shot bridge
+until 200.35
+shot frozen1
+until 200.9
+shot frozen2
+until 201.45
+shot frozen3
+until 201.75
+shot back1
+until 202.3
+shot back2
+at 247
+dance lift
+until 250.5
+shot last
+until 251.5
+shot end1
+until 260.9
+shot silence

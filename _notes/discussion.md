@@ -645,3 +645,31 @@ How they come in on "I Feel Love":
 - Next: his detailed feedback. What to ask is at the top of [open-questions.md](open-questions.md). The one to settle first is the laser figure staying away from 3:17 to 4:13, because it changes decision 51. If he agrees to it, record that in [decisions.md](decisions.md).
 - Not built, though it was in Claude's outline for painting: flowers shedding their petals into the avatar during verse 3. They stay until "love" instead, and then burst into fireworks.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.
+
+## Session 14: 2026-12-24
+
+- The user asked to add another song, and put "The Vengeful One" (Disturbed) in the music folder. He asked Claude to analyse it and find the significant moments for transformations, and to create more effects and transitions suitable for metal, leaving them to Claude's imagination.
+- The analysis is in [the-vengeful-one.md](tracks/the-vengeful-one.md). He has not confirmed the timings by ear.
+- The effects and how the song uses them are **Claude's choice, and he has not seen them yet**. Nothing here is agreed.
+- Tested with a made-up person, in pictures. The webcam was not used, so how it feels is unknown.
+
+The idea behind them is a storm in the verses, walls that crack as the drums drop out, and an inferno in the choruses:
+
+- **Lightning**: an arc between the hands, and bolts struck by a quick downward sweep, the opposite of throwing a firework.
+- **Cracks** that grow across the walls from wherever the hands sweep, and then **the walls shatter** as the drums return. This is the main transition, and the avatar catches fire in it. Behind it are decision 35 (build up to a big change) and the idea of spreading from session 2.
+- **Flames** that climb to the hands, and run round the room after a sideways sweep. **Embers** that swirl with the hands.
+- **Burning wings** on the avatar, each following one arm. They are for decision 33: raising the arms is easy for anyone, and looks impressive. They open on "one", in "I'm the vengeful one", as the petals burst on "love".
+- **The frozen room**: twice only the voice is left, and the flying pieces, flames and embers hang still until the band returns. Only the avatar goes on moving.
+
+Also:
+
+- N changes the song. The app still starts with "I Feel Love". Recordings now remember which song they belong to.
+- Free mode offers what suits the song: lightning, flames and embers in this one.
+- All the new effects have keys, and work with "I Feel Love" too, whose own plan is unchanged.
+- Problems found and put right: cracks went on growing on walls that had already gone, short arcs looked like scribbles, and the foot of the flames was one flat colour.
+
+### Where things stand at the end of session 14
+
+- Next: he tries the new song. What to ask is at the top of [open-questions.md](open-questions.md). His detailed feedback on session 13 is still to come as well.
+- Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
+- Not measured: the frame rate with the webcam running, and at full screen on his monitor.

@@ -22,6 +22,14 @@ namespace ProjectAwesome.App
         public static Settings Load() => Read<Settings>("settings.json");
         public Track LoadTrack() => Read<Track>("tracks/" + track + ".json");
 
+        /// <summary>Moves on to the next track there is an analysis for, in the order of their file names.</summary>
+        public void NextTrack()
+        {
+            var all = Array.ConvertAll(Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "tracks"), "*.json"), Path.GetFileNameWithoutExtension);
+            Array.Sort(all, StringComparer.Ordinal);
+            track = all[(Array.IndexOf(all, track) + 1) % all.Length];
+        }
+
         public byte[] LoadPoseModel() =>
             File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath, "models", "pose_landmarker_" + poseModel + ".bytes"));
 

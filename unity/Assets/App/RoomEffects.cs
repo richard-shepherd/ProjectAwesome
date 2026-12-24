@@ -29,6 +29,8 @@ namespace ProjectAwesome.App
         private readonly MaterialPropertyBlock _stars = new MaterialPropertyBlock();
         private float _time, _travel, _rush;
         private bool _eruptWanted;
+        private readonly MetalEffects _metal;
+        private float _lively;
 
         public RoomEffects(Room room, Track track)
         {
@@ -39,6 +41,7 @@ namespace ProjectAwesome.App
             _fireworks = new Fireworks(map);
             _flies = new Fireflies(map);
             Plan = new SceneDirector(track);
+            _metal = new MetalEffects(room);
         }
 
         public SceneDirector Plan { get; }
@@ -48,7 +51,9 @@ namespace ProjectAwesome.App
 
         /// <summary>Every flower bursts into fireworks on the next beat.</summary>
         public void Erupt() => _eruptWanted = true;
-        public void Clear() => _garden.Wilt();
+        /// <summary>The walls shatter on the next beat.</summary>
+        public void Shatter() => _metal.Shatter();
+        public void Clear() { _garden.Wilt(); _metal.Clear(); }
 
         public void Dispose()
         {
@@ -56,16 +61,20 @@ namespace ProjectAwesome.App
             _drawBursts.Dispose();
             _drawGlows.Dispose();
             _drawBeams.Dispose();
+            _metal.Dispose();
         }
 
-        /// <param name="avatar">How far the avatar stands to the right of the middle. Flowers behind it are dimmer, so that it stays clear.</param>
-        /// <param name="presence">How much of it there is, 0 to 1.</param>
-        public void Tick(in BodyInput body, in MusicState music, AirField air, float avatar, float presence, float dt)
+        /// <param name="figure">The avatar. Flowers and flames behind it are dimmer, so that it stays clear.</param>
+        public void Tick(in BodyInput body, in MusicState music, AirField air, AvatarEffect figure, float dt)
         {
             var now = music;
-            _time += dt;
+            float avatar = figure.Middle, presence = figure.Presence, real = dt;
+            _lively = figure.Energy;
             _hands.Update(body, dt);
             Plan.Update(music, _hands.Low, dt, m => Reached(m, now));
+            // While the room is frozen, hardly any time passes in it.
+            dt *= Plan.Pace;
+            _time += dt;
             if (Plan.Wilt) _garden.Wilt();
             // The pulse is highest just after a beat. Without one, as when paused, it goes at once.
             if (_eruptWanted && (music.Pulse > 0.85f || dt <= 0 || !(music.BeatSeconds > 0))) { _eruptWanted = false; Burst(); }
@@ -74,7 +83,7 @@ namespace ProjectAwesome.App
             foreach (var flower in _garden.Popped) _fireworks.Pop(flower, _garden.Glare);
             _fireworks.Update(_hands, music, Plan.Fireworks.Level, dt);
             _flies.Update(_hands, music, Plan.Flies.Level, Plan.Paint.Level, dt);
-            _fan.Update(body, dt);
+            _fan.Update(body, real);
 
             DrawStars(music, dt);
             if (Plan.Beams.Level > 0) DrawBeams(music);
@@ -93,11 +102,13 @@ namespace ProjectAwesome.App
                 _drawBursts.Block.SetInteger("_Sparks", Sparks);
                 _drawBursts.Draw(_fireworks.All, Core.Fireworks.Most);
             }
+            _metal.Tick(Plan, _hands, figure.Shape, music, _lively, dt, real);
             if (_flies.Visible) _drawGlows.Draw(_flies.Glows, Core.Fireflies.Count);
         }
 
         private void Reached(Moment m, in MusicState music)
         {
+            if (_metal.Reached(m, _hands, music, _lively)) return;
             switch (m.what)
             {
                 case "seed": _garden.Seed(m.count, music, 6); break;

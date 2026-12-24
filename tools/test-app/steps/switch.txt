@@ -1,0 +1,33 @@
+# Switching songs there and back, and a recording with each.
+press help
+dance sway
+at 100
+wait 1
+shot love_before
+press song
+ready
+at 88
+press record
+dance lift
+wait 3
+press record
+press play
+wait 1
+shot metal_playback
+wait 2.5 # until it has finished by itself
+press song
+ready
+at 100
+dance sway
+wait 2
+shot love_after
+press shatter
+press wings
+press flames
+press lightning
+wait 1.2
+shot love_by_hand
+press song
+ready
+wait 1
+shot metal_again

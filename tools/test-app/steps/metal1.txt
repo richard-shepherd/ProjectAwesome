@@ -1,0 +1,11 @@
+# The Vengeful One, part 1, with every kind of movement, to look for errors.
+press help
+press song
+ready
+at 1
+dance sway
+until 20
+dance throw
+until 40
+dance wide
+until 50

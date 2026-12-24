@@ -20,6 +20,8 @@ namespace ProjectAwesome.Core
         public SceneCue[] scenes;
         /// <summary>The exact moments when something happens all at once.</summary>
         public Moment[] moments;
+        /// <summary>What free mode offers with this track, as one scene. Without it, painting, fireworks and the laser figure.</summary>
+        public SceneCue[] free;
     }
 
     /// <summary>From this moment, move towards these amounts of petals.</summary>

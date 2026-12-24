@@ -31,6 +31,10 @@ bash tools/test-app/metas.sh             # before committing new files in unity/
 | `free` | Free mode |
 | `record` | Recording and playback |
 | `fps` | Frame rates |
+| `metal1` to `metal3` | Most of "The Vengeful One", to look for errors |
+| `metal-start`, `storm`, `inferno`, `freeze` | Its introduction and free mode; lightning, cracks and the walls breaking; the wings and flames; the frozen room |
+| `switch` | Changing song, and recordings with each |
+| `metal-fps` | Frame rates with that song |
 
 `run.sh` also takes the path of a list kept elsewhere, for a quick look at something. New steps need no new build. One step to a line, and `#` starts a comment:
 
@@ -40,7 +44,8 @@ bash tools/test-app/metas.sh             # before committing new files in unity/
 | `until 206` | Waits until the song gets there |
 | `wait 2` | Waits that many seconds |
 | `dance low` | Moves in a new way, until told otherwise: `still`, `sway`, `low`, `lift`, `throw`, `hold`, `cross`, `wide`, `close`, or `gone` for nobody there |
-| `press paint` | Does what a key does: `paint`, `fireworks`, `beams`, `stars`, `flies`, `dancers`, `erupt`, `avatar`, `petals`, `fire`, `record`, `play`, `flat`, `free`, `help` |
+| `press paint` | Does what a key does: `paint`, `fireworks`, `beams`, `stars`, `flies`, `dancers`, `erupt`, `avatar`, `petals`, `fire`, `lightning`, `cracks`, `flames`, `embers`, `wings`, `shatter`, `song` (the next one), `record`, `play`, `flat`, `free`, `help` |
+| `ready` | Waits until the music has loaded, after `press song` |
 | `look 60 -25` | Turns the view, in degrees across and then down |
 | `ahead` | Faces the front again |
 | `zoom 38 8` | A closer view: its width in degrees, and how far down it looks |
@@ -49,4 +54,4 @@ bash tools/test-app/metas.sh             # before committing new files in unity/
 
 Allow about 2 s after `at` before a gesture, because the avatar must have appeared first.
 
-`Dancer.cs` reaches some private parts of `App.cs` by name (`_room`, `_avatar`, `_performance`, `_help` and `SwitchMode`). If one is renamed, change it there too.
+`Dancer.cs` reaches some private parts of `App.cs` by name (`_room`, `_avatar`, `_performance`, `_help`, `SwitchMode` and `NextSong`). If one is renamed, change it there too.
