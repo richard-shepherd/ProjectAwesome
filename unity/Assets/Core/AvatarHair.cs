@@ -19,8 +19,8 @@ namespace ProjectAwesome.Core
         // root, and more and more loosely over the first few nodes. Bend keeps the rest from kinking.
         private static readonly float[] Lift = { 20000, 5000, 1400, 350 };
         private const float Bend = 130;
-        // The mane: longer and lighter, growing from further back, and blown to one side.
-        private const float ManeShortest = 0.46f, ManeLongest = 0.86f, ManeWind = 1.35f, ManeGust = 0.8f, ManeWeight = 0.8f;
+        // The mane: lighter and more uneven, growing from further back, and blown to one side.
+        private const float ManeShortest = 0.3f, ManeLongest = 0.58f, ManeWind = 1.35f, ManeGust = 0.8f, ManeWeight = 0.8f;
         private const float HeadRoom = 1.1f, HeadHalfDepth = 0.11f, ShoulderRadius = 0.05f;
         private const float LongestStep = 1 / 180f, TooFar = 0.5f; // a head that jumps this far has not been swung
         private const int Passes = 3;
@@ -67,8 +67,8 @@ namespace ProjectAwesome.Core
             new Vector3((float)Math.Sin(tilt), (float)(Math.Cos(tilt) * Math.Cos(back)), (float)(Math.Cos(tilt) * Math.Sin(back)));
 
         /// <summary>
-        /// From 0 for hair that hangs evenly on either side, to 1 for a long mane blowing to one side. It may change
-        /// while the hair is in view, and then it grows from one to the other.
+        /// From 0 for hair that hangs evenly on either side, to 1 for a loose mane blowing to one side. It may
+        /// change while the hair is in view, and then one turns smoothly into the other.
         /// </summary>
         public float Mane
         {
@@ -146,7 +146,7 @@ namespace ProjectAwesome.Core
                 var root = _roots[k];
                 // A mane is combed over to one side and back instead, or it would stand out all round like a sunflower.
                 var parted = new Vector3(1.3f * root.X + 0.22f * Math.Sign(root.X), root.Y + 0.25f, 1.3f * root.Z);
-                var combed = new Vector3(1.1f * root.X + 0.34f, 0.7f * root.Y - 0.1f, root.Z + 0.45f);
+                var combed = new Vector3(1.1f * root.X + 0.34f, 0.85f * root.Y + 0.15f, root.Z + 0.4f);
                 var grows = Vector3.Normalize(Direction(pose, Vector3.Lerp(parted, combed, _mane)));
                 for (int i = 1; i <= Lift.Length; i++)
                 {

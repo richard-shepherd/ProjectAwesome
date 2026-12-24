@@ -43,7 +43,7 @@ namespace ProjectAwesome.Core
     {
         // To be tuned by eye. Metres and seconds.
         private const float CanLetGo = 0.55f; // the share of petals that can be thrown off
-        private const float LetGoRate = 3.4f, SlowestThrow = 0.6f, FastestThrow = 2.6f; // a second, and metres a second
+        private const float LetGoRate = 3.4f, SlowestThrow = 0.6f, FastestThrow = 2.6f, FastestFlight = 3.6f; // a second, and metres a second
         private const float ShortestFlight = 0.35f, LongestFlight = 1.3f, ReturnSeconds = 1.3f;
         private const float AirDrag = 0.9f, SpeedDrag = 0.6f, Fall = 0.35f, Flutter = 1.7f, Curl = 5, CurlReach = 0.4f;
         private const float FirmHold = 42, LightHold = 13; // how quickly a petal finds its place, per second
@@ -77,16 +77,17 @@ namespace ProjectAwesome.Core
             new Limb(Joint.LeftShoulder, Joint.LeftElbow, 0.056f, 0.048f, 0.038f, 0, 0.05f, 0.6f, 0.1f, 115),
             new Limb(Joint.LeftElbow, Joint.LeftWrist, 0.038f, 0.036f, 0.024f, 0.05f, 0.11f, 0.8f, 0.35f, 90),
             new Limb(Joint.LeftWrist, Joint.LeftHand, 0.024f, 0.036f, 0.016f, 0.11f, 0.13f, 1, 0.75f, 48),
-            new Limb(Joint.LeftHip, Joint.LeftKnee, 0.078f, 0.07f, 0.047f, 0, 0.02f, 0.6f, 0.1f, 175),
+            new Limb(Joint.LeftHip, Joint.LeftKnee, 0.072f, 0.067f, 0.048f, 0, 0.02f, 0.6f, 0.1f, 175),
             new Limb(Joint.LeftKnee, Joint.LeftAnkle, 0.047f, 0.05f, 0.027f, 0.02f, 0, 0.9f, 0.4f, 120),
             new Limb(Joint.LeftAnkle, Joint.LeftFoot, 0.034f, 0.036f, 0.022f, 0, 0.09f, 1, 0.75f, 45)
         };
         private const int TorsoPetals = 520, HeadPetals = 300, NeckPetals = 50, HairPetals = 46 * AvatarHair.Strands, StrayPetals = 240;
 
-        // The torso from the shoulders down: how far down, half its width, and half its depth.
+        // The torso from the shoulders down: how far down, half its width, and half its depth. Kept nearly straight, so
+        // that it suits anyone.
         private static readonly (float down, float wide, float deep)[] TorsoShape =
         {
-            (-0.06f, 0.11f, 0.05f), (0.03f, 0.165f, 0.08f), (0.25f, 0.158f, 0.105f), (0.62f, 0.106f, 0.082f), (0.95f, 0.142f, 0.1f), (1.1f, 0.125f, 0.085f)
+            (-0.06f, 0.11f, 0.05f), (0.03f, 0.172f, 0.08f), (0.25f, 0.163f, 0.105f), (0.62f, 0.128f, 0.09f), (0.95f, 0.13f, 0.095f), (1.1f, 0.115f, 0.085f)
         };
 
         /// <summary>What never changes about a petal.</summary>
@@ -99,7 +100,7 @@ namespace ProjectAwesome.Core
             public float Along;
             /// <summary>Out from the middle of the body: x to the right (or across a limb), y up, z away from the person.</summary>
             public Vector3 Out;
-            public float Size, Edge, Float, Hold, Tint, Seed, Lit, Width, Ruffle, Lean;
+            public float Size, Edge, Float, Hold, Tint, Seed, Lit, Width, Ruffle;
             public bool LetsGo;
         }
 
@@ -145,7 +146,7 @@ namespace ProjectAwesome.Core
 
         public AvatarPetals()
         {
-            int count = TorsoPetals + HeadPetals + FacePetals + NeckPetals + HairPetals + StrayPetals;
+            int count = TorsoPetals + HeadPetals + NeckPetals + HairPetals + StrayPetals;
             foreach (var limb in Limbs) count += 2 * limb.Petals;
             _natures = new Nature[count];
             _flights = new Flight[count];
@@ -159,7 +160,6 @@ namespace ProjectAwesome.Core
             for (int k = 0; k < NeckPetals; k++) _natures[n++] = NewOnLimb(2 * Limbs.Length, 0.2f, 0.05f);
             for (int k = 0; k < TorsoPetals; k++) _natures[n++] = New(Zone.Torso, 0, 0.5f, Mixed(0), 0.038f, Around());
             for (int k = 0; k < HeadPetals; k++) _natures[n++] = NewOnHead(k);
-            Face(ref n);
             for (int k = 0; k < HairPetals; k++)
             {
                 var scatter = new Vector3(Random() - 0.5f, Random() - 0.5f, Random() - 0.5f) * 0.05f;
@@ -244,39 +244,14 @@ namespace ProjectAwesome.Core
                 petal.Ruffle = 0.5f;
                 return petal;
             }
+            // Only the faintest hint of a face: a little shade where the eyes are, and light down the nose. Anything
+            // drawn more clearly gives it a sex and an expression, and those should be the person's own.
+            float eyes = Spot(Math.Abs(o.X) - 0.4f, o.Y - 0.05f, 0.24f, 0.15f), nose = Spot(o.X, o.Y + 0.1f, 0.13f, 0.28f);
+            petal.Lit *= 1 - 0.36f * eyes + 0.12f * nose;
             return petal;
         }
 
-        /// <summary>A calm face with its eyes closed, from a few slender petals. The places are in metres from the middle.</summary>
-        private void Face(ref int n)
-        {
-            for (int side = -1; side <= 1; side += 2)
-            {
-                // Two petals make the curve of the lashes, one from each corner of the eye.
-                _natures[n++] = Feature(side * 0.030f, 0, side * 1.15f, 0.03f, 0.21f, 1, 0.16f);
-                _natures[n++] = Feature(side * 0.054f, 0, side * -1.15f, 0.03f, 0.21f, 1, 0.16f);
-                _natures[n++] = Feature(side * 0.04f, 0.035f, side * 1.65f, 0.046f, 0.14f, 0.8f, 0.4f);
-                _natures[n++] = Feature(side * 0.008f, -0.066f, side * 1.45f, 0.028f, 0.24f, 1, 0.75f);
-            }
-            _natures[n++] = Feature(0, -0.018f, 0, 0.044f, 0.17f, 0, 1.4f);
-            _natures[n++] = Feature(0, -0.076f, 0, 0.021f, 0.62f, 1, 0.9f);
-        }
-        private const int FacePetals = 10;
-
-        /// <param name="lean">The way it points, in radians: 0 for down, and a quarter turn for the right.</param>
-        private Nature Feature(float x, float y, float lean, float size, float width, float tint, float lit)
-        {
-            float across = x / AvatarLines.HeadHalfWidth, up = y / AvatarLines.HeadHalfHeight;
-            var petal = New(Zone.Head, 0, 0, tint, size, new Vector3(across, up, -(float)Math.Sqrt(1 - across * across - up * up)));
-            petal.Size = size;
-            petal.Width = width;
-            petal.Lean = lean;
-            petal.Lit = lit;
-            petal.Ruffle = 0;
-            petal.Float = 0.014f; // clear of the petals of the skin
-            petal.LetsGo = false;
-            return petal;
-        }
+        private static float Spot(float x, float y, float wide, float high) => (float)Math.Exp(-(x * x) / (wide * wide) - y * y / (high * high));
 
         /// <summary>To be called when they are not wanted, so that they next appear in place on the body.</summary>
         public void Reset() => _started = false;
@@ -343,8 +318,10 @@ namespace ProjectAwesome.Core
             {
                 flight.Away = Maths.Lerp(ShortestFlight, LongestFlight, Random());
                 flight.Grip = 0;
-                flight.Speed = moved * (0.75f + 0.4f * Random()) + home.Normal * 0.3f
-                    + new Vector3(Random() - 0.5f, Random() - 0.5f, 1.6f * (Random() - 0.5f)) * (0.3f + 0.2f * fast);
+                // Even a violent fling leaves them near enough to come back soon.
+                float speed = Math.Min(fast, FastestFlight);
+                flight.Speed = moved * (speed / fast * (0.75f + 0.4f * Random())) + home.Normal * 0.3f
+                    + new Vector3(Random() - 0.5f, Random() - 0.5f, 1.6f * (Random() - 0.5f)) * (0.3f + 0.2f * speed);
             }
 
             float grip = flight.Grip, free = 1 - grip;
@@ -510,11 +487,10 @@ namespace ProjectAwesome.Core
             // Full at the cheeks, and drawn in to the chin.
             float jaw = o.Y < -0.15f ? 1 - 0.3f * Maths.Smooth((-0.15f - o.Y) / 0.85f) : 1;
             var normal = new Vector3(_headAcross * o.X + _headUp * o.Y, o.Z);
-            var lean = Spirograph.Circle(nature.Lean);
             var place = new Vector3(_head + _headAcross * (o.X * jaw * AvatarLines.HeadHalfWidth) + _headUp * (o.Y * AvatarLines.HeadHalfHeight), o.Z * 0.105f - 0.01f);
             return new Home
             {
-                Place = place + normal * floating, Normal = normal, Along = new Vector3(_headAcross * lean.Y - _headUp * lean.X, 0),
+                Place = place + normal * floating, Normal = normal, Along = new Vector3(-_headUp, 0),
                 Strength = _shape.Strengths[(int)Joint.Head], Energy = _shape.Energies[(int)Joint.Head]
             };
         }

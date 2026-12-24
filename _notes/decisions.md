@@ -303,4 +303,10 @@ The user agreed to Claude's outline, to be judged by trying it:
 
 The petal avatar should have fewer petals, because it looked too solid and tightly packed. Its hair looked like a spaniel's ears, and its face was a bit dog-like too, so both should change.
 
-**Reason:** the user's choice after seeing the first version (decision 51). Otherwise, "the petals look good". How to change the hair and face was left to Claude; see session 10 in [discussion.md](discussion.md).
+**Reason:** the user's choice after seeing pictures of the first version (decision 51). Otherwise, "the petals look good". How to change the hair and face was left to Claude; see session 10 in [discussion.md](discussion.md).
+
+## 53. A more unisex petal avatar, with less facial definition (2026-12-24)
+
+The face should be less defined, and the figure look more unisex. Refines decision 52.
+
+**Reason:** the user's choice after seeing the test pictures, where the face had a lot of definition and looked quite female.

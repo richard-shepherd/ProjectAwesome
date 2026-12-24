@@ -4,7 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The petal avatar (decisions 51 and 52): are there now the right number of petals, and do the hair and face look human? Does the face suit it, or would he prefer none? Not answered yet: does shedding petals by moving, and gathering them by being still, feel right, or should it be the other way round? Do enough petals fly, and far enough? Do the warm colours suit it?
+- The petal avatar (decisions 51 to 53), once he has tried it: is the number of petals right, and does it look unisex, with the right amount of face? Not answered yet: does shedding petals by moving, and gathering them by being still, feel right, or should it be the other way round? Do enough petals fly, and far enough? Do the warm colours suit it?
 - The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
