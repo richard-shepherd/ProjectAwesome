@@ -4,13 +4,15 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- Everything built in session 13, which he has not tried. For each: keep, change or drop?
+- Everything built in session 13. He has tried it and says it is "generally excellent", with more detailed feedback likely later. None of the points below is answered yet. For each feature: keep, change or drop?
   - Painting: does it plant when he means it to, and not when he is only moving? Can he reach the foot of the wall and the ceiling comfortably? Do the flowers follow the hand closely enough?
   - May the laser figure stay away from 3:17 to 4:13, while the hands paint? Decision 51 has it come back at 3:17.
   - Fireworks: is a quick upward throw easy, and does it ever go off by accident? Is the burst on the half beat worth the short wait?
   - The flowers bursting into fireworks on the last "love": too much, together with the laser figure bursting into petals?
   - Do the beams and the backing dancers in verse 2 leave the figure in his hands clear enough?
   - The fire: does crossing the arms light it by accident?
+  - Is 3:42 the right moment for the flowers to surge (222.35 s, measured but not confirmed by ear)?
+  - Does it run smoothly with the webcam on, and at full screen?
   - In free mode, is lowering the hands to paint, and raising them for the lasers, natural?
 - When the light returns at the end of each chorus, should the figure wait for the avatar, or come back with it as now? Not urgent.
 - The wind (decision 58), now stronger: he says it is great, but not whether the strength is right. Does it run smoothly with the webcam on?
@@ -30,6 +32,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Plan
 
+- Once his feedback on session 13 is dealt with, is stage 1 finished? If so, stage 2 starts with proper research into depth cameras and prices ([plan.md](plan.md)).
 - Where does the avatar coming and going (decision 41) go in the order of work? It is not in [plan.md](plan.md) yet. (A first music-led plan, and flowers that turn into fireworks, were built in session 13.)
 - After stage 1: is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Waiting until then is decision 43.)
 

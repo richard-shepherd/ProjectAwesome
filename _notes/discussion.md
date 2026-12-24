@@ -607,7 +607,7 @@ Asked, not answered: whether the wind is now right, the new petal colours, the f
 ## Session 13: 2026-12-24
 
 - Claude outlined painting. Before answering, the user said he would be away until about 8pm, and asked for "a whole bunch of cool features", at Claude's discretion, based on our conversations and on ideas of its own.
-- So everything below is **Claude's choice, and he has seen none of it**. It should not be treated as agreed. Every effect has a key, and the song's plan is a few lines in the track file, so anything can be dropped easily.
+- So everything below is **Claude's choice**, made before he had seen any of it. (He tried it at the end of the session, below.) The details should not be treated as agreed. Every effect has a key, and the song's plan is a few lines in the track file, so anything can be dropped easily.
 - Tested with a made-up person, in pictures, through the whole song. The webcam was not used, so how it feels is unknown.
 
 What was built, and where the idea came from:
@@ -639,6 +639,8 @@ How they come in on "I Feel Love":
 
 ### Where things stand
 
+- He tried it on 2026-12-24: "it is generally excellent". He will probably have more detailed feedback later. He did not say which parts he tried, or comment on any one of them.
 - Everything is committed, and the user does the pushing.
-- Next: he tries it. What to ask is at the top of [open-questions.md](open-questions.md). Suggest one thing at a time, starting with painting: play from about 3:15, or press F at any time.
+- Next: his detailed feedback. What to ask is at the top of [open-questions.md](open-questions.md). The one to settle first is the laser figure staying away from 3:17 to 4:13, because it changes decision 51. If he agrees to it, record that in [decisions.md](decisions.md).
+- Not built, though it was in Claude's outline for painting: flowers shedding their petals into the avatar during verse 3. They stay until "love" instead, and then burst into fireworks.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.

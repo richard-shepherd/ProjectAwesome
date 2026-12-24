@@ -59,6 +59,9 @@ Tested with a made-up person, and tried by the user on 2026-12-24, at each stage
 - Petals off the body keep to a ring 2.1 to 3.2 m from the person, and never come nearer than 1.6 m, so they pass from wall to wall and not through the person. Tests check that, and that none jumps in view.
 - `AvatarHair.Mane` turns the light avatar's hair (0) into the petal avatar's (1), and can change while in view. It is not longer, but looser, more uneven, and combed and blown to one side.
 - What went wrong in the petal figure, for later avatars: dark flaps of hair either side of a pale face look like a spaniel's ears; petals placed by chance leave dark holes that look like a nose, so the face is evenly covered; hair standing out all round looks like a sunflower; petals seen edge-on look like splinters; and clear features, a narrow waist and very long hair make it look female.
+- Fire (session 13): `AvatarFire` remembers where the joints were for the last 160 steps of 1/60 s, and the `Fire` shader draws flames that trail from them. The arms count as crossed when the wrists have passed each other by 0.10 m on the avatar, and are held there for 0.8 s. If it lights by accident, tune `HoldSeconds` and `CrossedBy` at the top of the file first.
+- Painting (session 13): the numbers to tune are at the top of `Garden.cs`: `PlantBelow` (how low a hand must point, in metres), `SlowSweep`, `FastSweep`, `ClimbReach` and `ClimbSpeed`. For throwing fireworks they are at the top of `Fireworks.cs`: `ThrowSpeed` (2.4 m/s at the wall) and `HardThrow`.
+- Backing dancers (session 13): `Dancers` keeps the avatar's lines for about the last 2 s and draws them again on the other walls, so they cost very little. They appear only while the avatar is light, not petals.
 - Keep raw tracking data available for recording (see smoothing, below).
 
 ## Limits of the webcam stage
