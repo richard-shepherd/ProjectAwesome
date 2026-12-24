@@ -51,6 +51,7 @@ Tested with a made-up person, and tried by the user on 2026-12-24, at each stage
 - `AvatarHair` simulates 26 strands with weight and momentum, which fall against the head and shoulders. Length, gravity, lift and drag are at the top of the file. Gravity is about half the real thing, so that ordinary movement makes it fly. Anything that pushes one part of a strand must push back on its neighbours: an early version did not, and its tips whipped about for ever with the head still.
 - The head's tilt is limited, so that bowing below the shoulders does not turn the head upside down.
 - `AvatarStreamers` remembers where the hands and feet have been for 1.2 s, for the ribbons.
+- `AvatarPetals` gives each petal a home on a simple solid body built round the same joints. Up to 60% of the petals can be thrown off, by a part that is both lively and faster than 0.6 m/s; the rest never let go, so the figure is not lost. The numbers to tune are at the top of the file. Petals of one even warm tint looked like bare skin on a mannequin, so neighbouring petals differ in colour.
 - Keep raw tracking data available for recording (see smoothing, below).
 
 ## Limits of the webcam stage

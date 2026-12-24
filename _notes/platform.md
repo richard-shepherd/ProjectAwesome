@@ -32,6 +32,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
 - **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points can be drawn this way, and with its `OPEN_LINES` keyword, lines with ends that fade along their length. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and ran at 53 frames per second with seven figures. Mending the ribbons made it slower still (26 ms of processor time a frame). The shader takes 0.5 ms, and runs at 211 frames per second. The avatar and its trail lowered a 1600x900 test from 347 to 278, on the NVIDIA card and without the webcam. The livelier avatar (decision 49) runs at about 220 in a similar test, and at about 155 with its hair, whose simulation takes 1.3 ms a frame.
+- **Petals:** `AvatarPetals` in the core moves about 6,000 petals on the processor and puts them in order, furthest first. The `Petal` shader draws them. At 1920x1080, with a made-up dancer and no webcam, it ran at 105 frames per second, against 158 for the avatar of light. If much larger numbers are wanted, for example to fill the room, moving them on the graphics card is the next thing to try.
 - **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
 - **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
 - **Input:** the older `Input` class, which the project settings allow.
@@ -77,4 +78,5 @@ The mouse takes over whenever it is used, and hands control back after 1.5 s. Th
 | Left, Right / P | Skip 10 s / pause |
 | `[` / `]` | Visuals later / earlier, by 10 ms |
 | A | Avatar on or off |
+| S | Switch the avatar between light and petals |
 | C | Webcam picture with stick figure, stick figure only, or neither |

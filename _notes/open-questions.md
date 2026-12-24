@@ -4,7 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- Petals (step 1.3): what should the first version be? Related questions are under "To settle by trying them out" and "Music playback".
+- The petal avatar (decision 51, part 1): how does it look and feel? Does shedding petals by moving, and gathering them by being still, feel right, or should it be the other way round? Do enough petals fly, and far enough? Do the warm colours suit it?
 - The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
@@ -42,7 +42,6 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How does the system know when the person is painting, and when they are only moving?
 - How long do painted things last?
 - Are hand trails always on? How does a transformation end?
-- For the petal figure, what makes it gather and what makes it scatter: moving, stillness or something else?
 
 ## Music playback
 
@@ -51,7 +50,6 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
 - Which track to use for the fire? (Claude suggested a strong beat and clear changes.)
-- Should petals follow the voice in "I Feel Love", and lasers the instrumental parts? (See [i-feel-love.md](tracks/i-feel-love.md).)
 
 ## Technical (later)
 

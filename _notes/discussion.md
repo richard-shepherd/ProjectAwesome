@@ -501,3 +501,11 @@ His response to the hair: "looks great". He is sure we will spend a lot of time 
 - Claude asked about these, and he has not answered: whether the hair windmills easily enough, whether the avatar responds by the right amount, and whether it draws attention from the lasers.
 - Not tried, as far as we know: the laptop closed, and unplugging the external webcam.
 - Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+
+## Session 10: 2026-12-24
+
+- Claude outlined the petals, and the user agreed (decision 51). He asked for a start on the petal avatar.
+- The first part is built: the petal avatar, with the S key to switch. It starts as light. The switch is a plain fade for now, because the real transitions are the second part.
+- Tested with a made-up person, standing, swaying, dancing, circling the head and sitting. The webcam was not used. How it works is in [tracking.md](tracking.md) and [platform.md](platform.md).
+- When the legs are out of sight, the figure ends at the waist.
+- Next: the user tries it. What to ask him is at the top of [open-questions.md](open-questions.md).

@@ -287,3 +287,14 @@ The avatar should be more alive, with a more complex and dynamic design. It can 
 The avatar's hair hangs down and flows round the head and shoulders, with a little upward lift at the roots so that it does not look limp. It flows when the head and body move, and can windmill as in headbanging. This replaces the flame-like crown. The star in the chest is removed.
 
 **Reason:** the user's choice after seeing the livelier avatar (decision 49).
+
+## 51. How the petals will work (2026-12-24)
+
+The user agreed to Claude's outline, to be judged by trying it:
+
+- The avatar is made of thousands of separate petals: dense at the head and body, looser at the edges, with strays always drifting round it. They are soft and tinted, and catch the light instead of glowing. The long hair stays, as streams of petals.
+- Moving quickly sheds petals, only from the part that moves. They fly the way they were thrown, then curl back. Being still settles them. (Claude is least sure of this part. It is easy to reverse.)
+- When petals take over, the hands act like wind on the petals in the air, in place of the laser figure.
+- Lasers to petals: loose petals drift in, then gather from the head down as the light fades. Petals to lasers: they blow away and leave the lines behind. The music decides when, and the person shapes how: gentle movement dissolves, sudden movement bursts.
+- On "I Feel Love": lasers at first, with a few stray petals from verse 1; petals at 1:35; lasers at 1:54; petals at 2:51; blown away at 3:17; gathering slowly from 4:13, fullest at 5:01; scattering for good at 5:27. A few big changes, not one with every phrase.
+- Order: the petal avatar with a key to switch; then the transitions, first on the key and then with the music; then the hands as wind. He tries each part.

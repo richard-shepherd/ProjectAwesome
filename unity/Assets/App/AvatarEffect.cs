@@ -5,9 +5,9 @@ using UnityEngine;
 namespace ProjectAwesome.App
 {
     /// <summary>
-    /// The person as a figure woven from strands of light, standing just beyond the front wall and facing them like a
-    /// mirror image. Where they move it flares, and trails echoes and ribbons behind it. It has colours of its own, and
-    /// is dimmer than the figure they are shaping, which is in front.
+    /// The person as a figure standing just beyond the front wall and facing them like a mirror image. It is either woven
+    /// from strands of light, which flare and trail echoes and ribbons where they move, or made of petals, which fly off
+    /// and return. It has colours of its own, and is dimmer than the figure they are shaping, which is in front.
     /// </summary>
     public sealed class AvatarEffect : IDisposable
     {
@@ -16,6 +16,7 @@ namespace ProjectAwesome.App
         private const float Distance = 2.6f, CopySpacing = 0.22f; // metres from the eye
         private const float GlowHalfWidth = 0.046f, BrightnessBesideFigure = 0.68f;
         private const float InnerGlowHalfWidth = 0.2f, InnerGlow = 0.16f;
+        private const float ChangeSeconds = 0.9f, PetalBrightness = 1.55f, PetalSaturation = 0.84f;
 
         private sealed class Copy
         {
@@ -32,20 +33,27 @@ namespace ProjectAwesome.App
         private readonly AvatarLines _lines = new AvatarLines();
         private readonly Copy[] _copies = new Copy[Copies];
         private readonly Copy _glow = new Copy();
+        private readonly AvatarPetals _petals = new AvatarPetals();
+        private readonly PetalDrawing _petalDrawing;
         private AvatarMood _mood;
+        private float _petalShare;
 
         public AvatarEffect(BodyPose pose)
         {
             _body = new AvatarBody(pose, Copies);
             for (int i = 0; i < Copies; i++) _copies[i] = new Copy();
+            _petalDrawing = new PetalDrawing(_petals.Count);
         }
 
         public bool Wanted { get => _body.Wanted; set => _body.Wanted = value; }
+        /// <summary>Whether it is made of petals or of light. It fades from one to the other when this changes.</summary>
+        public bool Petals { get; set; }
 
         public void Dispose()
         {
             foreach (var c in _copies) c.Dispose();
             _glow.Dispose();
+            _petalDrawing.Dispose();
         }
 
         public void Tick(in MusicState music, float dt)
@@ -55,7 +63,23 @@ namespace ProjectAwesome.App
             _streamers.Update(_body[0], dt);
             _hair.Update(_body[0], _mood.Flow, dt);
 
-            float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
+            _petalShare = Mathf.MoveTowards(_petalShare, Petals ? 1 : 0, dt / ChangeSeconds);
+            float petals = Mathf.SmoothStep(0, 1, _petalShare);
+            if (petals > 0) DrawPetals(music, petals, dt); else _petals.Reset();
+            if (petals < 1) DrawLight(music, 1 - petals);
+        }
+
+        private void DrawPetals(in MusicState music, float show, float dt)
+        {
+            _petals.Update(_body[0], _hair, _mood, dt);
+            if (!_body[0].Visible) return;
+            float brightness = PetalBrightness * (0.75f + 0.25f * music.Intensity) * (1 + 0.12f * _mood.Pulse);
+            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.AvatarHue) * brightness, Soft(music.AvatarAccentHue) * brightness, _mood.Flow, show);
+        }
+
+        private void DrawLight(in MusicState music, float show)
+        {
+            float brightness = show * BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
             Color main = Even(music.AvatarHue) * brightness, accent = Even(music.AvatarAccentHue) * brightness;
             for (int i = Copies - 1; i > 0; i--)
@@ -86,10 +110,17 @@ namespace ProjectAwesome.App
         }
 
         /// <summary>A pure colour, evened out so that gold does not outshine violet. Otherwise some sections would be far brighter than others.</summary>
-        private static Color Even(float hue)
+        private static Color Even(float hue, float saturation = 0.85f)
         {
-            var c = Color.HSVToRGB(hue, 0.85f, 1);
+            var c = Color.HSVToRGB(hue, saturation, 1);
             return c * Mathf.Pow(0.5f / (0.3f * c.r + 0.59f * c.g + 0.11f * c.b), 0.4f);
+        }
+
+        /// <summary>The tint of a petal. Its brightest part stays at 1, because petals are lit and do not glow.</summary>
+        private static Color Soft(float hue)
+        {
+            var c = Even(hue, PetalSaturation);
+            return c / Mathf.Max(1, c.maxColorComponent);
         }
     }
 }
