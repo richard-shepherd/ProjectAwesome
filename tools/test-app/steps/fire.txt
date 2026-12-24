@@ -1,0 +1,16 @@
+# Crossing the arms lights the fire. Close up.
+at 60
+press help
+zoom 38 8
+wait 2 # the avatar must have appeared first
+dance cross
+wait 0.75
+shot building
+wait 0.9
+shot lit
+dance hold
+wait 2
+shot calm
+dance throw
+wait 2.3
+shot throwing

@@ -18,6 +18,7 @@ The user gave the instruction to start coding on 2026-12-23. Follow the order in
   - `Assets/Editor/`: the build script, in Unity's menu as Project Awesome > Build the app.
   - `Assets/StreamingAssets/`: `settings.json` (music folder, room size, webcam) and `tracks/` (one analysis file per song).
 - `tools/get-mediapipe.ps1`: fetches the body tracking plugin and its models, which are not in the repo. The project does not compile without them.
+- `tools/test-app/`: builds and runs a copy of the app with a made-up dancer in place of the webcam, to see and measure effects without the user. See [its readme](tools/test-app/README.md).
 - `tests/Core.Tests/`: run with `dotnet test tests/Core.Tests`.
 - Every tracking source implements `IBodySource`, so effects never know which device is in use.
 - Songs stay outside the repo.

@@ -1,0 +1,9 @@
+# Free mode: low hands paint, and otherwise they shape the lasers.
+at 60
+press free
+dance low
+wait 5
+shot painting
+dance wide
+wait 5
+shot lasers

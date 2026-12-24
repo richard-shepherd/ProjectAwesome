@@ -1,0 +1,9 @@
+# Beams and backing dancers in verse 2.
+at 124
+press help
+dance wide
+until 131
+shot front
+look 70 -5
+wait 0.3
+shot side

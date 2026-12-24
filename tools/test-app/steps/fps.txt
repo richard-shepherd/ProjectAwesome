@@ -1,0 +1,18 @@
+# Frame rates. Run this one alone.
+at 199
+press help
+dance low
+until 206
+dance lift
+until 214
+fps 4 garden
+dance throw
+until 224
+fps 4 garden_and_fireworks
+at 126
+dance wide
+until 131
+fps 4 beams_and_dancers
+at 299
+dance sway
+fps 6 love

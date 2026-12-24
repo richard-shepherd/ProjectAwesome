@@ -1,0 +1,16 @@
+# Part 6 of the whole song, with every kind of movement, to look for errors.
+at 302
+press help
+dance sway
+until 311
+dance low
+until 320
+dance lift
+until 329
+shot part6
+dance throw
+until 338
+dance wide
+until 347
+dance cross
+until 356

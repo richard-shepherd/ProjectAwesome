@@ -641,6 +641,7 @@ How they come in on "I Feel Love":
 
 - He tried it on 2026-12-24: "it is generally excellent". He will probably have more detailed feedback later. He did not say which parts he tried, or comment on any one of them.
 - Everything is committed, and the user does the pushing.
+- He asked for the test tools (the made-up dancer and its scripts) to be added to the project. They are in `tools/test-app/`, with a readme.
 - Next: his detailed feedback. What to ask is at the top of [open-questions.md](open-questions.md). The one to settle first is the laser figure staying away from 3:17 to 4:13, because it changes decision 51. If he agrees to it, record that in [decisions.md](decisions.md).
 - Not built, though it was in Claude's outline for painting: flowers shedding their petals into the avatar during verse 3. They stay until "love" instead, and then burst into fireworks.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.

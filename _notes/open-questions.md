@@ -8,7 +8,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
   - Painting: does it plant when he means it to, and not when he is only moving? Can he reach the foot of the wall and the ceiling comfortably? Do the flowers follow the hand closely enough?
   - May the laser figure stay away from 3:17 to 4:13, while the hands paint? Decision 51 has it come back at 3:17.
   - Fireworks: is a quick upward throw easy, and does it ever go off by accident? Is the burst on the half beat worth the short wait?
-  - The flowers bursting into fireworks on the last "love": too much, together with the laser figure bursting into petals?
+  - The flowers bursting into fireworks on the last "love": too much, together with the laser figure bursting into petals? Where flowers were planted thickly, the bursts are white in the middle for a moment (seen in a test picture): too bright, or just right?
   - Do the beams and the backing dancers in verse 2 leave the figure in his hands clear enough?
   - The fire: does crossing the arms light it by accident?
   - Is 3:42 the right moment for the flowers to surge (222.35 s, measured but not confirmed by ear)?

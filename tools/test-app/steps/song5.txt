@@ -1,0 +1,16 @@
+# Part 5 of the whole song, with every kind of movement, to look for errors.
+at 244
+press help
+dance sway
+until 253
+dance low
+until 262
+dance lift
+until 271
+shot part5
+dance throw
+until 280
+dance wide
+until 289
+dance cross
+until 298

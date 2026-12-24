@@ -1,0 +1,16 @@
+# Part 2 of the whole song, with every kind of movement, to look for errors.
+at 70
+press help
+dance sway
+until 79
+dance low
+until 88
+dance lift
+until 97
+shot part2
+dance throw
+until 106
+dance wide
+until 115
+dance cross
+until 124

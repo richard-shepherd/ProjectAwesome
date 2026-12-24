@@ -1,0 +1,19 @@
+# Painting: planting, climbing, the surge at 3:42, and a side wall.
+at 197
+press help
+dance low
+until 206
+shot planting
+until 212
+dance lift
+until 221.5
+shot climbing
+until 222.9
+shot surge
+look 60 -25
+wait 0.3
+shot side
+ahead
+dance throw
+until 227
+shot fireworks

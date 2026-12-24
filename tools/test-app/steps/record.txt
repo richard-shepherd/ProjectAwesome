@@ -1,0 +1,16 @@
+# Recording and playback. The first two pictures should show the same pose, and the last the end of playback.
+at 100
+dance wide
+wait 1
+press record
+wait 4
+shot recorded
+press record
+wait 1
+dance still
+wait 1
+press play
+wait 3.9
+shot played
+wait 1
+shot over
