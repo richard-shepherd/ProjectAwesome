@@ -635,7 +635,7 @@ How they come in on "I Feel Love":
 | 5:28 | New flowers come up all round the room, with fireflies |
 
 - This differs from decision 51 in one way: the laser figure returns at 4:13, and not at 3:17. The choruses were left as they were, apart from the stars and what happens at 5:02.
-- Problems found and put right: flowers were smeared near the corners of the ceiling, the eruption was so bright that it went white, flowers hid the avatar (those behind it are now dimmer), and turning the hands like a wheel counted as painting in free mode.
+- Problems found and put right: flowers were smeared near the corners of the ceiling, the eruption was so bright that the whole picture went white (where flowers are thick, the bursts still do for a moment), flowers hid the avatar (those behind it are now dimmer), and turning the hands like a wheel counted as painting in free mode.
 
 ### Where things stand
 
