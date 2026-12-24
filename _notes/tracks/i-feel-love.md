@@ -33,7 +33,7 @@ Measured 2026-12-24, for the burst (decision 60). At the start of each chorus, e
 | Chorus 2 | 171.52 | 172.00 | **172.48** |
 | Chorus 3 | 300.99 | 301.47 | **301.95** |
 
-These are the beats. The voice dips for the "l" there, and opens into the vowel within about 0.1 s. The user has not yet confirmed them by ear.
+These are the beats. The voice dips for the "l" there, and opens into the vowel within about 0.1 s. The user has tried the burst on them, and says it lands on the right beat.
 
 ## What it suggests (Claude's view, not agreed)
 
@@ -49,6 +49,13 @@ When the petals and lasers change over is now agreed in decision 51 ([decisions.
 `unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). `petalHue` and `petalAccent` are the same for the petals, which wear the colours of what they are about to become (decision 56). `petalPale` runs from 0 for full colour to 1 for pale, with a second colour that is nearly white. They may only change at a section where few petals are about: here, at the start of verse 2, the instrumental and verse 3. When choosing colours, keep the figure far from both the avatar and the petals, during the blend between sections too. Tests check this. `petals` lists when the avatar changes: from the time `at`, over `over` seconds (0 leaves the pace to the person), towards `body` (how much of the avatar is petals) and `air` (the share of the other petals drifting about the room). `burst` is when the laser figure bursts into petals. The avatar hurries, if it must, to be whole by then. The quick changes to petals start about 5.5 s before it. If this file and that one disagree, the JSON is what plays.
 
 ## Method, for later tracks
+
+**Look for the key beats as well as the sections (decision 61).** These are the few exact moments that a big change should land on. The start of a section is not precise enough: here, "love" comes about a second after the chorus begins, and that second made a lot of difference. For each big change:
+
+1. List what could be the key moment: the main word of the title or chorus, the first beat after a build-up or a silence, or where the drums, bass or a new sound come in. (This list is Claude's suggestion. Only the word has been tried.)
+2. Measure it to within about 0.05 s, and compare it with the nearest beat. If they agree, use the beat.
+3. Ask the user which moment matters, and to confirm the timing by ear, because Claude cannot hear the song.
+4. Put it in the track file as an exact time, and start whatever leads up to it early enough to be finished by then.
 
 The script was not kept. It ran in a temporary Python 3.10 environment with `librosa`, `demucs` and CPU `torch`:
 

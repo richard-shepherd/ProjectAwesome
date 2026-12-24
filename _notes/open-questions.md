@@ -4,8 +4,9 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The burst on "love" (decision 60), once he has tried it: does it land on the word? Should the figure also wait for the avatar when the light returns, at the end of each chorus?
-- The wind (decision 58), now stronger: is it right? Are there enough petals to stir? Does it run smoothly with the webcam on?
+- Painting (step 1.4): what should it look like, and how does it fit with the lasers and petals? To be outlined and agreed first. Background is in the questions below and in [discussion.md](discussion.md).
+- When the light returns at the end of each chorus, should the figure wait for the avatar, or come back with it as now? Not urgent.
+- The wind (decision 58), now stronger: he says it is great, but not whether the strength is right. Does it run smoothly with the webcam on?
 - Do the colours of the later choruses work (decision 59)?
 - What else could be going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)
 - The transitions (decision 55): he has tried them and says they are great. Not answered: is the slow gathering in verse 3 (4:13 to 5:00) too slow? Should S hold until the next change in the music, as now, or for good?

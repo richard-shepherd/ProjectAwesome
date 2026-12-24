@@ -591,9 +591,12 @@ The user tried the wind and the burst:
 - To be whole in time, the avatar starts to gather about 5.5 s before the burst, which is 2.4 s earlier than before, and hurries if the person is calm. The build-up of loose petals starts 2 s earlier. A lively person's avatar is whole sooner, and then waits for the word.
 - With the S key, the figure still bursts on the next beat after the avatar is whole.
 
-He has not tried these changes yet. He did not mention the new petal colours, the figure coming back at the end of each chorus, or how smoothly it runs.
+He tried these changes: "it's great". The transition landing on the right key beat makes a lot of difference, and he asked for a note that song analysis should try to find these beats (decision 61).
+
+Asked, not answered: whether the wind is now right, the new petal colours, the figure coming back at the end of each chorus, and how smoothly it runs with the webcam on.
 
 ### Where things stand
 
-- All three parts of the petals are built. Next: he tries the stronger wind and the new timing. After that, step 1.4 of [plan.md](plan.md), painting.
+- Petals, step 1.3, are done. Everything is committed, and the user does the pushing.
+- Next: step 1.4 of [plan.md](plan.md), painting. Start with an outline for him to agree to, as with the avatar and the petals.
 - Without the webcam, it averaged 94 frames a second while petals gathered, 143 while they were stirred and 93 while they left. Not measured with it.

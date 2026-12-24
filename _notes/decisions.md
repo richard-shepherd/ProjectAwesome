@@ -352,3 +352,9 @@ All the petal transitions use colours that petals have, and not blue. Extends de
 In the choruses of "I Feel Love", the laser figure bursts into petals on the word "love" of the first "I feel love", and rapidly. Refines decision 58.
 
 **Reason:** the user's choice after trying it. Bursting after the avatar has formed was a lot better, but came too late.
+
+## 61. Song analysis looks for the key beats (2026-12-24)
+
+Analysing a song should try to find its key beats, meaning the exact moments a listener waits for, and not only its tempo and sections. Big transitions can then land on them. "Love" in "I feel love" is the first example. How to look for them is under Method in [i-feel-love.md](tracks/i-feel-love.md).
+
+**Reason:** the user's, after trying the burst on "love" (decision 60): landing on the right key beat makes a lot of difference.
