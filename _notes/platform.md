@@ -96,7 +96,7 @@ Added in session 14, for "The Vengeful One" (Claude's first attempt; the user ha
 | Raise or lower the arms, while there are wings | Each wing opens and folds with its arm |
 | Sweep, while there are embers | They swirl round the room that way |
 
-Added in session 15 (Claude's first attempt; the user has not tried them yet). To choose a song, at any time:
+Added in session 15 (Claude's first attempt; the user has tried the song, and has not yet commented on any of these). To choose a song, at any time:
 
 | Hands | What they do |
 |---|---|

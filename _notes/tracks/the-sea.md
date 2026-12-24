@@ -1,6 +1,6 @@
 # Track analysis: The Sea
 
-File: `D:\music\ProjectAwesome\The Sea.mp3` (outside the repo, 5:46, 128 kbps). The user's theme for it: **a day at the beach**, much more mellow than the other two. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**.
+File: `D:\music\ProjectAwesome\The Sea.mp3` (outside the repo, 5:46, 128 kbps). The user's theme for it: **a day at the beach**, much more mellow than the other two. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**. (He has tried the song in the app: the weakest of the three, "though with some good bits". He did not mention the timing.)
 
 ## Beat
 
@@ -32,7 +32,7 @@ File: `D:\music\ProjectAwesome\The Sea.mp3` (outside the repo, 5:46, 128 kbps). 
 3. **2:40.66**, where the drums stop.
 4. **1:23.85 and 4:35.88**, where the music thins out.
 
-## What the app does with it (Claude's choice; the user has not seen it yet)
+## What the app does with it (Claude's choice; the user has tried it, and says it needs work)
 
 One day, from before dawn to night. The sun crosses the sky as the song goes on.
 

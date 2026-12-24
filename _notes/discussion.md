@@ -680,7 +680,7 @@ Also:
 - The user added a third song, "The Sea", "much more mellow", with a day at the beach as its theme. He suggested water, waves, surf and sand as effects, transformations or new avatars, and asked Claude to analyse the song and work out when the transitions should be.
 - He also asked for a way to pick the song by movement, as well as the N key, and left the design to Claude.
 - The analysis is in [the-sea.md](tracks/the-sea.md). He has not confirmed the timings by ear.
-- Everything below is **Claude's choice, and he has not seen it yet**. Tested with a made-up person, in pictures and by the core tests. The webcam was not used, so how it feels is unknown.
+- Everything below is **Claude's choice, made before he had seen any of it**. He tried the song at the end of the session (below). Claude tested it only with a made-up person, in pictures and by the core tests.
 
 The idea is one day, from before dawn to night, told by the song:
 
@@ -699,6 +699,12 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
 
 ### Where things stand at the end of session 15
 
-- Next: he tries the song and the menu. Then ask for his notes on them, and for those still to come on sessions 13 and 14. What to ask is at the top of [open-questions.md](open-questions.md).
+- He tried "The Sea" on 2026-12-24. What he said:
+  - It is the weakest of the three, "though with some good bits". He did not say which bits.
+  - "I Feel Love" is "definitely the best", and he thinks that is partly because "we curated it more carefully".
+  - The two newer songs will need work. The things in them that don't quite work "will be very useful to help us refine which types of things do work".
+- He did not mention choosing a song by movement, or the timings, so it is not known whether he tried the menu.
+- Claude's observations, not discussed with him: the core of "I Feel Love" (the laser figure, the avatar, the petals, the burst on "love" and the wind) was built in small steps in sessions 6 to 12, and he tried most of them and corrected them before the next. That led to many of the decisions from 45 to 61. The two newer songs were each built whole in one session, from Claude's ideas, before he saw anything. The additions of session 13 to "I Feel Love" were made that way too, so they have not been curated either.
+- Next: with him, go through what works and what does not, starting with "The Sea", and look for what the good parts have in common. Then improve the two newer songs. Suggested by Claude, not agreed: do it as "I Feel Love" was done, with one change at a time, tried before the next. What to ask is at the top of [open-questions.md](open-questions.md).
 - Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.

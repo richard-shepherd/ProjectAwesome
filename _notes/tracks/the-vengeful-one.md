@@ -1,6 +1,6 @@
 # Track analysis: The Vengeful One
 
-Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**. (He has tried the song in the app, and says it was "great fun", but did not mention the timing.).
+Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**. (He has tried the song in the app, and says it was "great fun", but that it will need work. He did not mention the timing.)
 
 ## Beat
 
