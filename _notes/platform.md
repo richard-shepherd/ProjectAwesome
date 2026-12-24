@@ -17,7 +17,7 @@ Claude writes all the code and the user directs, so work that lives in text file
 
 - Whether the add-on supports multiple cameras, body silhouettes, or recording and replay
 - Alignment of projected images across walls (warping and blending)
-- Performance on the current laptop
+- Performance on the current laptop with heavier effects, such as petals. The laser figures run easily (below).
 
 ## Approach (tentative, along with Unity)
 
@@ -31,7 +31,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 - **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
-- **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points could be drawn this way. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and took 26 ms a frame for seven figures, where this takes 0.5 ms.
+- **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points could be drawn this way. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and ran at 53 frames per second with seven figures. Mending the ribbons made it slower still (26 ms of processor time a frame). The shader takes 0.5 ms, and runs at 211 frames per second.
 - **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
 - **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
 - **Input:** the older `Input` class, which the project settings allow.
@@ -39,6 +39,8 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 ## Running Unity (from the first run, 2026-12-23)
 
 - To run it: open the project from the Hub and press Play (an empty scene is fine). To set the Hub up again, locate the editor on the Installs page, then add `D:\code\ProjectAwesome\unity` on the Projects page.
+- To make it bigger: choose Play Maximized in the Game tab's dropdown before pressing Play, or double-click the Game tab. Unity's toolbar stays visible. True full screen needs a built app, which does not exist yet.
+- To build an app: the project has no scene and no build script, and a build needs both. In the temporary copy, a short editor script made an empty scene and called `BuildPipeline.BuildPlayer`, which worked. The app finds the music through `settings.json`, so the song need not be copied.
 - The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
 - To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
 - To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not.

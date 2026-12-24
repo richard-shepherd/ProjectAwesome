@@ -8,6 +8,8 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
+**Where things stand (2026-12-24):** step 1.1 runs in Unity, and the user is happy with it. Next, he is to choose between a small full-screen app and going straight to webcam tracking (step 1.2). See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+
 ## Code
 
 - `unity/`: the Unity project (6000.3.31f1, built-in render pipeline). Everything is created from code when Play is pressed, so no scene setup is needed.

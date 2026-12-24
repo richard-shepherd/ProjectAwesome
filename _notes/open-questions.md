@@ -2,6 +2,10 @@
 
 Remove a question once it is settled, and record the outcome in [decisions.md](decisions.md).
 
+## Next
+
+- Which comes first: a full-screen app (F11 to switch, Esc to leave, started with a double-click), or webcam tracking, step 1.2? Claude offered the app when the user asked how to go full screen. He has not chosen yet.
+
 ## Setting
 
 - What are the room's size and ceiling height, and can it be cleared or made dark?

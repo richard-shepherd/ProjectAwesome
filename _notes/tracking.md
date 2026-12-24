@@ -16,6 +16,14 @@ Two ways to use it in Unity:
 
 Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial in step 1.2.
 
+## What step 1.2 needs from the code (Claude's notes, 2026-12-24)
+
+- `BodyInput` in `unity/Assets/Core/BodyInput.cs` holds only one pointing direction, how far apart the hands are, and whether the person is holding the effect. Two hands and the avatar need more: body points, with the tracker's confidence in each.
+- The mouse and keyboard should go on working beside the webcam, for testing.
+- With the mouse, holding the button switches between moving a figure and reshaping it. What does that job with two hands is not settled.
+- The `LaserLine` shader draws closed loops only. An avatar of laser lines needs open lines, so the shader needs a small extension.
+- Keep raw tracking data available for recording (see smoothing, below).
+
 ## Limits of the webcam stage
 
 - Needs a lit room.

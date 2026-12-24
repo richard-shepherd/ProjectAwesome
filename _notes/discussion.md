@@ -424,5 +424,10 @@ Claude's view (not agreed):
 - No new decisions.
 - The user ran it, and says it looks good.
 - He felt in control, though the mouse was a bit unnatural, and he thinks body gestures will be better. He found the pulse on the beat, so the beat timing stays as it is, although measurements had suggested it might be about 30 ms early.
-- He asked how to make it full screen.
-- Next: webcam tracking, step 1.2 of [plan.md](plan.md). Claude has suggested it, and the user has not yet said to start.
+- He asked how to make it full screen. Claude explained how to enlarge it in the editor (see [platform.md](platform.md)), and offered to build a small app for true full screen, with F11 to switch and Esc to leave.
+
+### Where things stand at the end of session 6
+
+- Step 1.1 is done, apart from the fans of beams (decision 46), which have no place in the order yet.
+- Next: the user chooses between the full-screen app and webcam tracking, step 1.2 of [plan.md](plan.md). He has not said to start either. What webcam tracking needs from the code is in [tracking.md](tracking.md).
+- Still to hear from him: whether the colours suit each section, and whether it is anything like the planetarium show.
