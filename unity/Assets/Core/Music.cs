@@ -16,6 +16,10 @@ namespace ProjectAwesome.Core
         public Section[] sections;
         /// <summary>When the avatar turns to petals and back, in time order. Without any, it stays light.</summary>
         public PetalCue[] petals;
+        /// <summary>What else the room offers and when, in time order. Without any, only the laser figure.</summary>
+        public SceneCue[] scenes;
+        /// <summary>The exact moments when something happens all at once.</summary>
+        public Moment[] moments;
     }
 
     /// <summary>From this moment, move towards these amounts of petals.</summary>
@@ -82,6 +86,10 @@ namespace ProjectAwesome.Core
         public float PetalAir;
         /// <summary>Seconds until the laser figure should burst into petals, less than 0 afterwards. Null when the music does not say.</summary>
         public float? BurstIn;
+        /// <summary>How long a beat lasts.</summary>
+        public float BeatSeconds;
+        /// <summary>What the room offers now. Null when the track does not say.</summary>
+        public SceneCue Scene;
     }
 
     public sealed class TrackTimeline
@@ -89,6 +97,7 @@ namespace ProjectAwesome.Core
         private const float BlendSeconds = 1.5f, AvatarWander = 0.035f;
         private readonly Track _track;
         private readonly PetalCue[] _cues;
+        private readonly SceneCue[] _scenes;
 
         public TrackTimeline(Track track)
         {
@@ -104,6 +113,9 @@ namespace ProjectAwesome.Core
             for (int i = 0; i < _cues.Length; i++)
                 if (_cues[i].burst != 0 && (_cues[i].burst < _cues[i].at + _cues[i].over || (i + 1 < _cues.Length && _cues[i].burst >= _cues[i + 1].at)))
                     throw new ArgumentException("A burst must come after its petals have been called, and before the next cue.");
+            _scenes = track.scenes ?? Array.Empty<SceneCue>();
+            for (int i = 1; i < _scenes.Length; i++)
+                if (_scenes[i].at <= _scenes[i - 1].at) throw new ArgumentException("Scenes must be in time order.");
             _track = track;
         }
 
@@ -137,8 +149,17 @@ namespace ProjectAwesome.Core
                 Petals = petals,
                 PetalGoal = petalGoal,
                 PetalAir = air,
-                BurstIn = burstIn
+                BurstIn = burstIn,
+                BeatSeconds = 60 / _track.bpm,
+                Scene = SceneAt(time)
             };
+        }
+
+        private SceneCue SceneAt(float time)
+        {
+            SceneCue now = null;
+            foreach (var s in _scenes) if (time >= s.at) now = s;
+            return now;
         }
 
         private (float body, float goal, float air, float? burstIn) PetalsAt(float time)

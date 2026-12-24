@@ -11,6 +11,8 @@ namespace ProjectAwesome.Core
     {
         // To be tuned by trying it. Lengths are in shoulder widths.
         private const float YawPerWidth = 40, FurthestYaw = 55, PitchPerWidth = 16, LevelHeight = -0.5f; // degrees; chest height is level
+        private const float BrushDownPerWidth = 52, BrushUpPerWidth = 22; // degrees: from the floor with the arms low, to the ceiling with them up
+        private const float HangingAside = 0.65f, HangingHeight = -1.5f, NotReaching = 0.35f, Reaching = 0.8f;
         private const float TogetherGap = 0.4f, WideGap = 3.4f, TurningGap = 0.6f;
         private const float FastHands = 6; // widths a second
         private const float FollowSeconds = 0.04f, FadeSeconds = 0.25f, SpeedSeconds = 0.1f;
@@ -45,8 +47,8 @@ namespace ProjectAwesome.Core
             float speed = Math.Max(Track(ref _left, BodyPart.LeftWrist, dt), Track(ref _right, BodyPart.RightWrist, dt));
             _input.Speed += (Math.Min(1, speed / FastHands) - _input.Speed) * Maths.Follow(dt, SpeedSeconds);
 
-            _input.Left = Point(_left);
-            _input.Right = Point(_right);
+            _input.Left = Point(_left, -1);
+            _input.Right = Point(_right, 1);
             float total = _left.Weight + _right.Weight;
             if (total <= 0) { _hasAngle = false; return _input; }
             _input.Pointing = Direction((_left.Place * _left.Weight + _right.Place * _right.Weight) / total);
@@ -87,15 +89,28 @@ namespace ProjectAwesome.Core
         }
 
         /// <summary>A hand that has just been lost stays where it was, and must not count as moving.</summary>
-        private static HandPoint Point(in Hand hand) =>
-            hand.Seen ? new HandPoint { Pointing = Direction(hand.Place), Sure = hand.Weight } : default;
+        /// <param name="side">-1 for the left hand and 1 for the right.</param>
+        private static HandPoint Point(in Hand hand, int side)
+        {
+            if (!hand.Seen) return default;
+            float raised = hand.Place.Y - LevelHeight;
+            float reach = Vector2.Distance(hand.Place, new Vector2(side * HangingAside, HangingHeight));
+            return new HandPoint
+            {
+                Pointing = Direction(hand.Place), Sure = hand.Weight,
+                Brush = Direction(hand.Place, raised * (raised < 0 ? BrushDownPerWidth : BrushUpPerWidth)),
+                Reach = Maths.Smooth((reach - NotReaching) / (Reaching - NotReaching))
+            };
+        }
 
-        private static Vector3 Direction(Vector2 place)
+        private static Vector3 Direction(Vector2 place) => Direction(place, (place.Y - LevelHeight) * PitchPerWidth);
+
+        private static Vector3 Direction(Vector2 place, float upwards)
         {
             const double degrees = Math.PI / 180;
             // Eases off towards the sides, so that a figure stays on the one monitor we have.
             double yaw = FurthestYaw * Math.Tanh(place.X * YawPerWidth / FurthestYaw) * degrees;
-            double pitch = Math.Clamp((place.Y - LevelHeight) * PitchPerWidth, -80, 80) * degrees;
+            double pitch = Math.Clamp(upwards, -80, 80) * degrees;
             return new Vector3((float)(Math.Sin(yaw) * Math.Cos(pitch)), (float)Math.Sin(pitch), (float)(Math.Cos(yaw) * Math.Cos(pitch)));
         }
     }

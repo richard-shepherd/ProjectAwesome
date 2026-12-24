@@ -29,6 +29,10 @@ namespace ProjectAwesome.Core
         public Vector3 Pointing;
         /// <summary>From 0 when it cannot be seen to 1.</summary>
         public float Sure;
+        /// <summary>The same as Pointing, but with a more generous aim, so that an easy reach covers the walls from the floor to the ceiling.</summary>
+        public Vector3 Brush;
+        /// <summary>How far it is held out from the body: 0 hanging at the person's side, 1 reaching.</summary>
+        public float Reach;
     }
 
     public interface IBodySource

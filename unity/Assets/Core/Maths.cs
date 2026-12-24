@@ -23,6 +23,13 @@ namespace ProjectAwesome.Core
             return Wrap(a + d * t);
         }
 
+        /// <summary>Red, green and blue, each from 0 to 1.</summary>
+        public static System.Numerics.Vector3 Colour(float hue, float saturation, float value)
+        {
+            float Part(float shift) => value * (1 - saturation * Math.Clamp(2 - Math.Abs(Wrap(hue + shift) * 6 - 3), 0, 1));
+            return new System.Numerics.Vector3(Part(0), Part(2 / 3f), Part(1 / 3f));
+        }
+
         /// <summary>Brings a hue back to between 0 and 1.</summary>
         public static float Wrap(float hue) => hue - (float)Math.Floor(hue);
     }

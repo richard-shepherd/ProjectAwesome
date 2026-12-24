@@ -30,7 +30,7 @@ namespace ProjectAwesome.App
         private readonly float[] _light = new float[Spirograph.LinePoints];
         private readonly GraphicsBuffer _lightBuffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, Spirograph.LinePoints, 4);
         private readonly FigureBreak _break = new FigureBreak();
-        private float _broken = -1;
+        private float _broken = -1, _presence = 1;
         private readonly Stack<SpirographRenderer> _spare = new Stack<SpirographRenderer>();
 
         public LaserEffect(Room room) { _room = room; _live = new SpirographRenderer(_material); }
@@ -44,7 +44,7 @@ namespace ProjectAwesome.App
         /// <summary>Leaves a copy of the live figure where it is. The oldest fades once there are too many.</summary>
         public void Hang()
         {
-            if (_broken > 0.5f) return; // there is nothing to see
+            if (_broken > 0.5f || _presence < 0.5f) return; // there is nothing to see
             _hanging.Add(new Hanging { State = _controller.State, Renderer = _spare.Count > 0 ? _spare.Pop() : new SpirographRenderer(_material) });
             int staying = 0;
             for (int i = _hanging.Count - 1; i >= 0; i--)
@@ -67,9 +67,12 @@ namespace ProjectAwesome.App
 
         /// <param name="wish">How the avatar is changing between light and petals.</param>
         /// <param name="formed">How much of the avatar petals have covered, 0 to 1.</param>
-        public void Tick(in BodyInput body, in MusicState music, in PetalWish wish, float formed, float dt)
+        /// <param name="presence">How much of the figures there is, 0 to 1. They fade out while the hands are busy with something else.</param>
+        /// <param name="breeze">How much the hands stir the air while the figure is whole, 0 to 1.</param>
+        public void Tick(in BodyInput body, in MusicState music, in PetalWish wish, float formed, float presence, float breeze, float dt)
         {
             Petals.Finish();
+            _presence = presence;
             _break.Update(wish, formed, music, dt);
             float broken = _break.Share;
             if (broken != _broken)
@@ -78,8 +81,8 @@ namespace ProjectAwesome.App
                 LoosePetals.FillLight(broken, _light);
                 _lightBuffer.SetData(_light);
             }
-            bool shows = broken < 1;
-            _live.Draw(_controller.Update(body, music, dt), _room, music, 1, _lightBuffer, shows);
+            bool shows = broken < 1 && presence > 0;
+            _live.Draw(_controller.Update(body, music, dt), _room, music, presence, _lightBuffer, shows);
             _lines.Clear();
             _lines.Add(_live.Line);
             for (int i = _hanging.Count - 1; i >= 0; i--)
@@ -94,11 +97,11 @@ namespace ProjectAwesome.App
                 }
                 h.State.Energy *= Mathf.Exp(-dt / 2);
                 SpirographController.Animate(ref h.State, music, dt);
-                h.Renderer.Draw(h.State, _room, music, 0.7f * h.Fade, _lightBuffer, shows);
+                h.Renderer.Draw(h.State, _room, music, 0.7f * h.Fade * presence, _lightBuffer, shows);
                 if (!h.Leaving) _lines.Add(h.Renderer.Line);
             }
             // The hands let go of the figure and take hold of the air by the same amount.
-            Air.Update(body, broken, dt);
+            Air.Update(body, Mathf.Max(broken, breeze), dt);
             Petals.Begin(_lines, broken, Air, _controller.State.Energy, dt);
         }
     }

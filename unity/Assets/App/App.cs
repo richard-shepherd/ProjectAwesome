@@ -12,6 +12,7 @@ namespace ProjectAwesome.App
         private HandsOrMouse _body;
         private LaserEffect _lasers;
         private AvatarEffect _avatar;
+        private RoomEffects _room;
         private Webcam _webcam;
         private MusicState _state;
         private bool _help = true;
@@ -38,7 +39,9 @@ namespace ProjectAwesome.App
                 _view.Build(room, settings.pixelsPerMetre);
                 _lasers = new LaserEffect(room);
                 _music = gameObject.AddComponent<MusicPlayer>();
-                _music.Load(settings.LoadTrack(), settings.musicFolder);
+                var track = settings.LoadTrack();
+                _music.Load(track, settings.musicFolder);
+                _room = new RoomEffects(room, track);
                 _webcam = gameObject.AddComponent<Webcam>();
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
@@ -60,7 +63,10 @@ namespace ProjectAwesome.App
             _frameTime = Mathf.Lerp(_frameTime, Time.unscaledDeltaTime, 0.05f);
             Keys();
             _state = _music.Tick(dt);
-            _lasers.Tick(_body.Read(dt), _state, _avatar.Change.Wish, _avatar.Formed, dt);
+            var body = _body.Read(dt);
+            // The flowers bend in the wind of a sweep, but painting should not blow them about.
+            _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
+            _room.Tick(body, _state, _lasers.Air, dt);
             _avatar.Tick(_state, dt);
         }
 
@@ -68,6 +74,7 @@ namespace ProjectAwesome.App
         {
             _lasers?.Dispose();
             _avatar?.Dispose();
+            _room?.Dispose();
         }
 
         private string Control()
@@ -76,11 +83,30 @@ namespace ProjectAwesome.App
             return _hands.Hands == 2 ? "both hands" : _hands.Hands == 1 ? "one hand" : "hands out of sight";
         }
 
+        private string InTheRoom()
+        {
+            string list = "";
+            void Add(Feature f, string name) { if (f.On) list += (list == "" ? "" : ", ") + name; }
+            Add(_room.Plan.Paint, "painting");
+            Add(_room.Plan.Fireworks, "fireworks");
+            Add(_room.Plan.Beams, "beams");
+            Add(_room.Plan.Stars, "stars");
+            Add(_room.Plan.Flies, "fireflies");
+            return $"{(list == "" ? "nothing more" : list)}    {_room.Flowers} flowers";
+        }
+
         private void Keys()
         {
+            FullScreen();
             if (Input.GetKeyDown(KeyCode.Tab)) _view.ToggleFlat();
             if (Input.GetKeyDown(KeyCode.Space)) _lasers.Hang();
-            if (Input.GetKeyDown(KeyCode.Backspace)) _lasers.Clear();
+            if (Input.GetKeyDown(KeyCode.Backspace)) { _lasers.Clear(); _room.Clear(); }
+            if (Input.GetKeyDown(KeyCode.F)) _room.Plan.Paint.Toggle();
+            if (Input.GetKeyDown(KeyCode.K)) _room.Plan.Fireworks.Toggle();
+            if (Input.GetKeyDown(KeyCode.E)) _room.Erupt();
+            if (Input.GetKeyDown(KeyCode.B)) _room.Plan.Beams.Toggle();
+            if (Input.GetKeyDown(KeyCode.V)) _room.Plan.Stars.Toggle();
+            if (Input.GetKeyDown(KeyCode.L)) _room.Plan.Flies.Toggle();
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
             if (Input.GetKeyDown(KeyCode.P)) _music.TogglePause();
@@ -94,6 +120,17 @@ namespace ProjectAwesome.App
             if (Input.GetMouseButton(1)) _view.Look(Input.GetAxisRaw("Mouse X") * 3, -Input.GetAxisRaw("Mouse Y") * 3);
         }
 
+        /// <summary>Only in the built app. In the editor, Unity decides.</summary>
+        private static void FullScreen()
+        {
+            if (Application.isEditor) return;
+            bool leave = Input.GetKeyDown(KeyCode.Escape);
+            if (leave && !Screen.fullScreen) { Application.Quit(); return; }
+            if (!leave && !Input.GetKeyDown(KeyCode.F11)) return;
+            if (Screen.fullScreen) Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
+            else Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+        }
+
         private void OnGUI()
         {
             float scale = Mathf.Max(1, Screen.height / 900f);
@@ -103,26 +140,33 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 420, 400),
+            GUI.Label(new Rect(16, 40, 460, 560),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
                 "Turn them like a steering wheel: spin, and more or fewer loops\n" +
-                "Once the figure has turned to petals: each hand, or the mouse, is wind\n\n" +
+                "Once the figure has turned to petals: each hand, or the mouse, is wind\n" +
+                "Painting: sweep low to plant flowers, and sweep up to make them climb\n" +
+                "Fireworks: throw a hand up quickly\n\n" +
                 "Mouse: the figure follows    Wheel: size\n" +
                 "Hold left: sideways for spin, up or down for loops\n" +
-                "Space: leave a copy hanging    Backspace: clear them\n" +
+                "Space: leave a copy hanging    Backspace: clear them, and the flowers\n" +
                 "Hold right: look around    Home: face front\n" +
                 "Tab: room or flat view    G: wall guides\n" +
                 "Left / Right: skip 10 s    P: pause\n" +
                 "[ and ]: visuals later or earlier\n" +
                 "A: avatar on or off\n" +
                 "S: switch it between light and petals, until the music next does\n" +
+                "F: painting    K: fireworks    B: beams    V: stars    L: fireflies\n" +
+                "    (on or off, until the music next changes them)\n" +
+                "E: turn the flowers into fireworks\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
+                (Application.isEditor ? "" : "F11: full screen or a window    Esc: leave full screen, then quit\n") +
                 "H: hide this\n\n" +
                 $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +
                 $"Control: {Control()}\n" +
                 $"Avatar: {(_avatar.Change.Petals ? "petals" : "light")}, {(_avatar.Change.ByHand ? "chosen by you" : "chosen by the music")}\n" +
+                $"In the room: {InTheRoom()}\n" +
                 $"Loops {s.Loops:0.0}  size {s.Size:0.00} m  spin {s.Spin:0.0}  energy {s.Energy:0.00}");
         }
     }

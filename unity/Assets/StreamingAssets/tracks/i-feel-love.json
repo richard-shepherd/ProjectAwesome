@@ -30,5 +30,24 @@
     { "at": 253.5, "over": 46.5, "body": 1, "air": 0.20, "burst": 301.95 },
     { "at": 327.5, "over": 0,    "body": 0, "air": 0.05 },
     { "at": 340.0, "over": 10,   "body": 0, "air": 0.00 }
+  ],
+  "scenes": [
+    { "at": 0.0,    "figure": 1, "stars": 0.7 },
+    { "at": 49.6,   "figure": 1, "stars": 0.35 },
+    { "at": 114.4,  "figure": 1, "stars": 0.5, "beams": 1 },
+    { "at": 126.4,  "figure": 1, "stars": 0.35, "beams": 0.55 },
+    { "at": 157.0,  "figure": 1, "stars": 0.35 },
+    { "at": 197.2,  "figure": 0, "stars": 0.6, "paint": 1, "garden": 1, "flies": 1 },
+    { "at": 222.35, "figure": 0, "stars": 1, "paint": 1, "garden": 1, "flies": 0.4, "fireworks": 1 },
+    { "at": 253.5,  "figure": 1, "stars": 0.4, "garden": 1, "flies": 0.4 },
+    { "at": 301.95, "figure": 1, "stars": 0.4, "garden": 1, "fireworks": 1 },
+    { "at": 328.0,  "figure": 1, "stars": 0.7, "garden": 1, "flies": 1 },
+    { "at": 350.0,  "figure": 1, "stars": 0.5, "flies": 0.5 }
+  ],
+  "moments": [
+    { "at": 199.33, "what": "seed", "count": 40 },
+    { "at": 222.35, "what": "surge" },
+    { "at": 301.95, "what": "erupt" },
+    { "at": 328.32, "what": "seed", "count": 70 }
   ]
 }

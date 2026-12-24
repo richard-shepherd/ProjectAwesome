@@ -21,7 +21,7 @@ namespace ProjectAwesome.App
             _spread = Mathf.Clamp01(_spread + Input.mouseScrollDelta.y * 0.05f);
             if (Application.isFocused && _view.TryPointing(Input.mousePosition, out var d)) _pointing = d;
             return new BodyInput { Pointing = _pointing.ToCore(), Spread = _spread, Holding = Input.GetMouseButton(0),
-                Right = new HandPoint { Pointing = _pointing.ToCore(), Sure = 1 } };
+                Right = new HandPoint { Pointing = _pointing.ToCore(), Sure = 1, Brush = _pointing.ToCore(), Reach = 1 } };
         }
     }
 }
