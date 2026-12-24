@@ -8,13 +8,14 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24, session 12):** steps 1.1 to 1.3 are done, apart from the fans of beams in 1.1. The petals (step 1.3, decisions 51 to 61) are finished, and the user says they are great: the avatar turns from light to petals and back with the music or the S key, the laser figure bursts into petals on the word "love", and the hands stir them as wind. Next: step 1.4, painting, starting with an outline for him to agree to. Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24, session 13):** steps 1.1 to 1.3 are done and the user is happy with them. While he was away, and with his permission to use its own judgement, Claude built step 1.4 (painting) and much more: fireworks, fans of beams, stars, fireflies, backing dancers, the avatar on fire, a plan for the song that brings them in, a free mode, recording and playback, and a full-screen app. **He has not tried any of it yet, and none of it is agreed.** Next: he tries it, one thing at a time, and says what to keep, change or drop. Tracking works best standing up, further from the webcam. Each world's avatar will be refined at a later stage, so do not keep polishing one unless he asks. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 
 - `unity/`: the Unity project (6000.3.31f1, built-in render pipeline). Everything is created from code when Play is pressed, so no scene setup is needed.
   - `Assets/Core/`: room geometry, music timeline, body input and effect logic. Plain C#, and must not reference Unity.
   - `Assets/App/`: the Unity layer (cameras, drawing, sound, webcam tracking, mouse and keyboard).
+  - `Assets/Editor/`: the build script, in Unity's menu as Project Awesome > Build the app.
   - `Assets/StreamingAssets/`: `settings.json` (music folder, room size, webcam) and `tracks/` (one analysis file per song).
 - `tools/get-mediapipe.ps1`: fetches the body tracking plugin and its models, which are not in the repo. The project does not compile without them.
 - `tests/Core.Tests/`: run with `dotnet test tests/Core.Tests`.

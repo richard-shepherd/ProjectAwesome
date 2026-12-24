@@ -35,6 +35,12 @@ Measured 2026-12-24, for the burst (decision 60). At the start of each chorus, e
 
 These are the beats. The voice dips for the "l" there, and opens into the vowel within about 0.1 s. The user has tried the burst on them, and says it lands on the right beat.
 
+## The return at 3:42
+
+Measured 2026-12-24, on each beat. The high sounds come back all at once on the beat at **222.35 s**: from about -51 to -37 dB between 4 and 9 kHz, and from -78 to -44 dB above that. It is the sharpest change in the song. The flowers surge there. The user has not yet confirmed it by ear.
+
+The high sounds fade out gradually from about 3:14, and are gone by 201.3 s. They fade again from 5:24, so neither has one exact moment.
+
 ## What it suggests (Claude's view, not agreed)
 
 When the petals and lasers change over is now agreed in decision 51 ([decisions.md](../decisions.md)): a few big changes, and not one with each phrase as suggested here.
@@ -46,7 +52,7 @@ When the petals and lasers change over is now agreed in decision 51 ([decisions.
 
 ## Used by the app
 
-`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). `petalHue` and `petalAccent` are the same for the petals, which wear the colours of what they are about to become (decision 56). `petalPale` runs from 0 for full colour to 1 for pale, with a second colour that is nearly white. They may only change at a section where few petals are about: here, at the start of verse 2, the instrumental and verse 3. When choosing colours, keep the figure far from both the avatar and the petals, during the blend between sections too. Tests check this. `petals` lists when the avatar changes: from the time `at`, over `over` seconds (0 leaves the pace to the person), towards `body` (how much of the avatar is petals) and `air` (the share of the other petals drifting about the room). `burst` is when the laser figure bursts into petals. The avatar hurries, if it must, to be whole by then. The quick changes to petals start about 5.5 s before it. If this file and that one disagree, the JSON is what plays.
+`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). `petalHue` and `petalAccent` are the same for the petals, which wear the colours of what they are about to become (decision 56). `petalPale` runs from 0 for full colour to 1 for pale, with a second colour that is nearly white. They may only change at a section where few petals are about: here, at the start of verse 2, the instrumental and verse 3. When choosing colours, keep the figure far from both the avatar and the petals, during the blend between sections too. Tests check this. `petals` lists when the avatar changes: from the time `at`, over `over` seconds (0 leaves the pace to the person), towards `body` (how much of the avatar is petals) and `air` (the share of the other petals drifting about the room). `burst` is when the laser figure bursts into petals. The avatar hurries, if it must, to be whole by then. The quick changes to petals start about 5.5 s before it. `scenes` says what else the room offers from each time on: `figure` (the laser figure), `paint`, `garden` (whether planted flowers stay), `fireworks`, `beams`, `stars`, `flies` and `dancers`, each from 0 to 1, and 0 when left out except for `figure`. `moments` are exact times when something happens at once: `seed` (flowers come up by themselves), `surge` and `erupt`. To take something out of the song, remove its name from `scenes`. If this file and that one disagree, the JSON is what plays.
 
 ## Method, for later tracks
 
@@ -63,3 +69,4 @@ The script was not kept. It ran in a temporary Python 3.10 environment with `lib
 - Voice: `demucs` (model `htdemucs`, about two and a half minutes for this track), then the loudness of the voice part every 0.1 s, counted as present above about -26 dB, joining gaps under 2 s.
 - Words: `demucs` on each chorus alone, about a minute and a half for all three side by side, then the loudness, pitch and brightness of the voice every 40 ms, read by eye. "I" is bright and high, "f" is a short gap, "ee" is dull (little between 900 and 2,000 Hz), and "o" is full there. Speech recognition (`faster-whisper`) was unsure of long sung notes, and up to several seconds out.
 - Sections: loudness in four frequency bands every 5 s, and the biggest changes above 4 kHz.
+- Sudden returns: loudness in five bands on every beat, which shows the exact beat. It needs only `numpy` and `miniaudio`, and takes a few seconds.

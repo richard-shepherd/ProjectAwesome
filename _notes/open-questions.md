@@ -4,17 +4,23 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- Painting (step 1.4): what should it look like, and how does it fit with the lasers and petals? To be outlined and agreed first. Background is in the questions below and in [discussion.md](discussion.md).
+- Everything built in session 13, which he has not tried. For each: keep, change or drop?
+  - Painting: does it plant when he means it to, and not when he is only moving? Can he reach the foot of the wall and the ceiling comfortably? Do the flowers follow the hand closely enough?
+  - May the laser figure stay away from 3:17 to 4:13, while the hands paint? Decision 51 has it come back at 3:17.
+  - Fireworks: is a quick upward throw easy, and does it ever go off by accident? Is the burst on the half beat worth the short wait?
+  - The flowers bursting into fireworks on the last "love": too much, together with the laser figure bursting into petals?
+  - Do the beams and the backing dancers in verse 2 leave the figure in his hands clear enough?
+  - The fire: does crossing the arms light it by accident?
+  - In free mode, is lowering the hands to paint, and raising them for the lasers, natural?
 - When the light returns at the end of each chorus, should the figure wait for the avatar, or come back with it as now? Not urgent.
 - The wind (decision 58), now stronger: he says it is great, but not whether the strength is right. Does it run smoothly with the webcam on?
 - Do the colours of the later choruses work (decision 59)?
-- What else could be going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)
+- Are the stars and fireflies (session 13) the right sort of thing to have going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)
 - The transitions (decision 55): he has tried them and says they are great. Not answered: is the slow gathering in verse 3 (4:13 to 5:00) too slow? Should S hold until the next change in the music, as now, or for good?
 - The petal avatar (decisions 51 to 54): is the head right now? He has tried it and says it is very good, but has not said whether shedding petals by moving, and gathering them by being still, feels right, whether enough petals fly, and far enough, or whether the warm colours suit it.
 - The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
-- When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first, which is now done.
 
 ## Setting
 
@@ -24,7 +30,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Plan
 
-- Where do full music-led mode, effects that transform (such as flowers into fireworks), and the avatar coming and going (decision 41) go in the order of work? They are not in [plan.md](plan.md) yet, apart from the transitions between petals and lasers.
+- Where does the avatar coming and going (decision 41) go in the order of work? It is not in [plan.md](plan.md) yet. (A first music-led plan, and flowers that turn into fireworks, were built in session 13.)
 - After stage 1: is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Waiting until then is decision 43.)
 
 ## Experience
@@ -35,7 +41,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - How is the avatar summoned and dismissed (decision 41; crossing the arms is one suggestion, but it also lights the fire), and does it gather when the person is still? The balance between avatar and room effects needs judging in a real room, not only on a monitor.
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?
-- How does the person choose between the three modes (decision 37)?
+- How does the person choose between the three modes (decision 37)? (For now, the M key switches between music-led and free. Choreographed does not exist.)
 - Is pointing precise enough to pick out one effect and manipulate it? If not, gestures conduct everything in the room (the user leans this way for many gestures). To be tested with real tracking.
 - How much should the avatar exaggerate or polish a person's movement before it stops feeling like them?
 

@@ -3,12 +3,12 @@
 Status: **agreed by the user** (decisions 21, 28 and 44). Coding started on 2026-12-23, with step 1.1.
 
 1. **You and your effects on a monitor.** Built in small steps:
-   1. Five-surface view and simulated room, "I Feel Love" with beat detection, and laser shapes moved with the mouse. Spirograph figures first, with fans of beams to follow (decision 46). *Done, 2026-12-24, apart from the beams. The user felt in control and found the pulse on the beat.*
+   1. Five-surface view and simulated room, "I Feel Love" with beat detection, and laser shapes moved with the mouse. Spirograph figures first, with fans of beams to follow (decision 46). *Done, 2026-12-24. The beams were added in session 13 and he has not tried them. The user felt in control and found the pulse on the beat.*
    2. Webcam tracking: the hands shape the lasers, and a crude avatar of laser lines moves with the user. *Done, 2026-12-24: a stick figure that follows him, hands shaping the lasers ("feels great"), and the avatar, which was then made livelier, with its own colours and flowing hair (decisions 49 and 50; "looks great").*
    3. Petals: a petal avatar, and the transitions between petals and lasers, following the music. *Done, 2026-12-24 (decisions 51 to 61): the avatar turns to petals and back, the laser figure bursts into petals on the word "love", and the hands stir them as wind. The user says it is great.* Track analysis: [i-feel-love.md](tracks/i-feel-love.md).
-   4. *Next.* Painting: the hand plants flowers on the screen, slow or fast. The mouse can do the same, for testing.
-2. **Better tracking.** Replace the webcam with one depth camera. Works in the dark, with real depth, truer pointing and a more detailed avatar. Movements can be recorded and replayed.
-3. **A small complete experience.** About ten tracks, the reach-out menu, the fire effect with a track of its own, fuller worlds, and the calm state.
+   4. Painting: the hand plants flowers on the screen, slow or fast. The mouse can do the same, for testing. *Built in session 13, along with several things from later stages, but not yet tried by the user. He tries it next.*
+2. **Better tracking.** Replace the webcam with one depth camera. Works in the dark, with real depth, truer pointing and a more detailed avatar. Movements can be recorded and replayed (this already works with the webcam, session 13).
+3. **A small complete experience.** About ten tracks, the reach-out menu, the fire effect with a track of its own (a first version of the fire exists, session 13), fuller worlds, and the calm state.
 4. **The real room.** Projection, starting with a trial, then more surfaces and tracking devices as needed.
 
 Before stage 2, research depth cameras and prices properly. Suggested spending order: one tracking device, more if testing shows gaps, then projectors and a more powerful computer.

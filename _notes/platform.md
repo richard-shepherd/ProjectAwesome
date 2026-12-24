@@ -33,6 +33,8 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
 - **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points can be drawn this way, and with its `OPEN_LINES` keyword, lines with ends that fade along their length. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and ran at 53 frames per second with seven figures. Mending the ribbons made it slower still (26 ms of processor time a frame). The shader takes 0.5 ms, and runs at 211 frames per second. The avatar and its trail lowered a 1600x900 test from 347 to 278, on the NVIDIA card and without the webcam. The livelier avatar (decision 49) runs at about 220 in a similar test, and at about 155 with its hair, whose simulation takes 1.3 ms a frame.
 - **Petals:** `AvatarPetals` in the core moves about 2,500 petals on the processor and puts them in order, furthest first. The `Petal` shader draws them. At 1920x1080, with a made-up dancer and no webcam, it ran at 155 frames per second with about 3,300 petals, much the same as the avatar of light, and at 105 with 6,000. With 2,500, and changing between light and petals (session 11), it averaged 177 with petals only, 120 while they gathered and 112 while they left, and no frame took more than 17 ms. With the wind and 1,500 more petals (session 12), it averaged 94 while they gathered, 143 while they were stirred and 93 while they left, with no frame over 22 ms. The loose petals move on a second core beside the avatar's. In Unity's Mono, `System.Numerics` vectors are slow, so the air uses plain numbers. If much larger numbers are wanted, for example to fill the room, moving them on the graphics card is the next thing to try. The surfaces have no depth buffer, so petals cover each other only because of that order, and the laser lines are always added on top. Not measured with the webcam running.
+- **Room effects (session 13):** flowers, fireworks, stars, beams, fireflies and fire are each a short list of numbers from the core, or none at all. The shaders work out every stem, petal, spark and flame from it, so the processor does very little. `ListDrawing` hands over the lists. At 1280x720, with a made-up dancer and no webcam, the averages were 91 frames per second with a garden, 86 with fireworks as well, 88 with the avatar on fire, 110 in the last chorus with everything bursting, and 130 with the dancers and beams. No frame took more than 22 ms.
+- **The walls as one sheet:** `WallMap` unfolds the walls and ceiling, and the `Flower` shader folds them back in the same way, so the two must agree. On the ceiling everything runs towards the middle, because otherwise flowers tear at the corners.
 - **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
 - **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
 - **Input:** the older `Input` class, which the project settings allow.
@@ -42,7 +44,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - On a fresh copy of the repo, run `tools/get-mediapipe.ps1` first (it is already done on the user's laptop).
 - To run it: open the project from the Hub and press Play (an empty scene is fine). To set the Hub up again, locate the editor on the Installs page, then add `D:\code\ProjectAwesome\unity` on the Projects page.
 - To make it bigger: choose Play Maximized in the Game tab's dropdown before pressing Play, or double-click the Game tab. Unity's toolbar stays visible. True full screen needs a built app, which does not exist yet.
-- To build an app: the project has no scene and no build script, and a build needs both. In the temporary copy, a short editor script made an empty scene and called `BuildPipeline.BuildPlayer`, which worked. The app finds the music through `settings.json`, so the song need not be copied.
+- To build the app: choose Project Awesome > Build the app in Unity's menu, or run the editor with `-batchmode -executeMethod ProjectAwesome.Editor.BuildApp.Build` (add `-buildTo <exe>` for another place). It goes to `unity/Build/ProjectAwesome.exe`, which is not in the repo, and starts with a double-click. The app finds the music through `settings.json`, so the song need not be copied.
 - The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
 - To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
 - To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not. For the hands, the added script switched off `Webcam` and filled in its `Pose` with made-up points. Taking the `_webcam.Begin(settings)` call out of the copy's `App.cs` is simpler, and the camera is then never opened. Do not save pictures from the real webcam.
@@ -70,6 +72,18 @@ The hands (Claude's first attempt; the user says it feels great):
 | Only one in sight | The figure follows it, and keeps its size |
 | Any movement, once the figure has turned to petals | Wind: each hand pushes the air where it points |
 
+Added in session 13, and not yet tried by the user:
+
+| Hands | What they do |
+|---|---|
+| Sweep low, while painting | Plants flowers along the foot of the walls: slowly for large ones, quickly for a scatter of small ones |
+| Sweep up, while painting | Flowers near the hand climb after it, and over the ceiling if it is quick |
+| Throw one up quickly, while there are fireworks | A firework, which bursts on a half beat where the hand went. An easy throw makes a willow, a hard one a ball or ring |
+| Hold one out calmly | Fireflies gather round it. A quick movement scatters them |
+| Cross the arms and hold them for about a second | Sets the avatar on fire, or puts it out |
+
+For these, a hand hanging at the person's side does nothing. They also have a more generous aim of their own (`HandPoint.Brush`), so that an easy reach covers the wall from floor to ceiling. The figure and the wind are aimed as before.
+
 The mouse takes over whenever it is used, and hands control back after 1.5 s. The numbers to tune are at the top of `HandBody.cs` and `SpirographController`.
 
 | Mouse and keyboard | What it does |
@@ -78,11 +92,17 @@ The mouse takes over whenever it is used, and hands control back after 1.5 s. Th
 | Hold left, sideways | Spin |
 | Hold left, up or down | More or fewer loops |
 | Wheel | Size, standing in for how far apart the hands are |
-| Space / Backspace | Leave a copy hanging (not while the figure is petals) / clear the copies |
+| Space / Backspace | Leave a copy hanging (not while the figure is petals) / clear the copies and the flowers |
 | Hold right / Home | Look around / face front |
 | Tab / G / H | Room or flat view / wall guides / help text |
 | Left, Right / P | Skip 10 s / pause |
 | `[` / `]` | Visuals later / earlier, by 10 ms |
 | A | Avatar on or off |
 | S | Change the avatar between light and petals, until the music next does |
+| F / K / B / V / L / D | Painting / fireworks / beams / stars / fireflies / dancers on or off, until the music next changes them |
+| E | Turn the flowers into fireworks, on the next beat |
+| X | Set the avatar on fire, or put it out |
+| M | Let the music lead, or free mode |
+| R / Y | Record movements / play the latest recording, from the same place in the song |
+| F11 / Esc | In the built app: full screen or a window / leave full screen, then quit |
 | C | Webcam picture with stick figure, stick figure only, or neither |

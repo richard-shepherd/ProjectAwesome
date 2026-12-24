@@ -595,7 +595,7 @@ He tried these changes: "it's great". The transition landing on the right key be
 
 Asked, not answered: whether the wind is now right, the new petal colours, the figure coming back at the end of each chorus, and how smoothly it runs with the webcam on.
 
-### Where things stand
+### Where things stand at the end of session 12
 
 - Petals, step 1.3, are done. Everything is committed, and the user does the pushing.
 - Next: step 1.4 of [plan.md](plan.md), painting. Claude offered to write an outline for him to agree to, as with the avatar and the petals, and asked whether he already has a picture of it in mind. He has not answered yet.
@@ -603,3 +603,42 @@ Asked, not answered: whether the wind is now right, the new petal colours, the f
 - Where painting would start in the code: `BodyInput.Left` and `Right` say where each hand points, and the mouse is a right hand. `Room.TryHit` turns a direction into a place on a wall or the ceiling. Hands already shape the laser figure, or make wind once it has burst, so the outline must say when they paint instead.
 - To bear in mind: the busiest moment, petals gathering, leaves room for only a little more work each frame (below).
 - Without the webcam, it averaged 94 frames a second while petals gathered, 143 while they were stirred and 93 while they left. Not measured with it.
+
+## Session 13: 2026-12-24
+
+- Claude outlined painting. Before answering, the user said he would be away until about 8pm, and asked for "a whole bunch of cool features", at Claude's discretion, based on our conversations and on ideas of its own.
+- So everything below is **Claude's choice, and he has seen none of it**. It should not be treated as agreed. Every effect has a key, and the song's plan is a few lines in the track file, so anything can be dropped easily.
+- Tested with a made-up person, in pictures, through the whole song. The webcam was not used, so how it feels is unknown.
+
+What was built, and where the idea came from:
+
+- **Painting** (step 1.4, and his example in decision 26). Low sweeps plant, upward sweeps make flowers climb and cross the ceiling. They sway, lean towards a hand, and bend in the wind of a sweep.
+- **Fireworks**, thrown upwards by hand (decision 38). They leave at once and burst on a half beat (decision 14).
+- **Flowers that explode into fireworks**: his own example in decision 38.
+- **Fans of beams** (decision 46), which open and turn with the hands and pass over the person's head.
+- **Stars** beyond the walls and **fireflies**, for his thought that it will be good to have other things going on. The fireflies gather round a calm hand, which is a small start on the calm state (decision 11).
+- **Backing dancers** on every wall, which repeat his moves one to four beats later. Claude's idea, for decision 33.
+- **The avatar on fire**, lit by crossing the arms, with flames building at the chest first (decisions 10 and 12). The song does not use it, because fire is to have a track of its own (decision 44).
+- **Free mode** (decision 37), **recording and playback** in time with the song, and **the full-screen app**.
+
+How they come in on "I Feel Love":
+
+| Time | What happens |
+|---|---|
+| From the start | Stars, faster in fuller music |
+| 1:54 | Beams |
+| 2:06 | Beams and backing dancers, until 2:37 |
+| 3:17 | The laser figure stays away and the hands paint. A few flowers come up by themselves, with fireflies |
+| 3:42 | Everything planted surges upwards, on the exact beat. Fireworks can be thrown |
+| 4:13 | The laser figure returns, among the flowers |
+| 5:02 | On "love", the flowers burst into fireworks from the front outwards, as the laser figure bursts into petals. More can be thrown |
+| 5:28 | New flowers come up all round the room, with fireflies |
+
+- This differs from decision 51 in one way: the laser figure returns at 4:13, and not at 3:17. The choruses were left as they were, apart from the stars and what happens at 5:02.
+- Problems found and put right: flowers were smeared near the corners of the ceiling, the eruption was so bright that it went white, flowers hid the avatar (those behind it are now dimmer), and turning the hands like a wheel counted as painting in free mode.
+
+### Where things stand
+
+- Everything is committed, and the user does the pushing.
+- Next: he tries it. What to ask is at the top of [open-questions.md](open-questions.md). Suggest one thing at a time, starting with painting: play from about 3:15, or press F at any time.
+- Not measured: the frame rate with the webcam running, and at full screen on his monitor.

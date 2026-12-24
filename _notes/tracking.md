@@ -66,7 +66,8 @@ Tested with a made-up person, and tried by the user on 2026-12-24, at each stage
 - Needs a lit room.
 - Depth is estimated from a flat image, so left/right and up/down should be better than towards/away.
 - The person must face the camera and stand far enough back for their arms to stay in view.
-- Painting uses the hand's position in the picture, not true pointing at a wall.
+- Painting uses the hand's position in the picture, not true pointing at a wall. The hand must be held out from the body, so that an arm hanging down paints nothing (`HandPoint.Reach`).
+- Movements can be recorded with R and played back with Y (`Recording`, session 13). Only the points of the body are kept, never pictures. The plain text files are in `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Project Awesome\recordings`, outside the repo.
 - The camera's own delay is unknown until measured. The rest is given above.
 
 ## Principle
