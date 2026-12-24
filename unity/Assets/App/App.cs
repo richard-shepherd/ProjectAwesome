@@ -42,7 +42,7 @@ namespace ProjectAwesome.App
                 _webcam = gameObject.AddComponent<Webcam>();
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
-                _avatar = new AvatarEffect(_webcam.Pose);
+                _avatar = new AvatarEffect(_webcam.Pose, _lasers.Petals, _lasers.Air);
                 _hands = new HandBody(_webcam.Pose);
                 _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
             }
@@ -60,7 +60,7 @@ namespace ProjectAwesome.App
             _frameTime = Mathf.Lerp(_frameTime, Time.unscaledDeltaTime, 0.05f);
             Keys();
             _state = _music.Tick(dt);
-            _lasers.Tick(_body.Read(dt), _state, dt);
+            _lasers.Tick(_body.Read(dt), _state, _avatar.Change.Wish.Body, dt);
             _avatar.Tick(_state, dt);
         }
 
@@ -106,7 +106,8 @@ namespace ProjectAwesome.App
             GUI.Label(new Rect(16, 40, 420, 400),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
-                "Turn them like a steering wheel: spin, and more or fewer loops\n\n" +
+                "Turn them like a steering wheel: spin, and more or fewer loops\n" +
+                "Once the figure has turned to petals: each hand, or the mouse, is wind\n\n" +
                 "Mouse: the figure follows    Wheel: size\n" +
                 "Hold left: sideways for spin, up or down for loops\n" +
                 "Space: leave a copy hanging    Backspace: clear them\n" +

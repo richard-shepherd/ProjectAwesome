@@ -569,7 +569,20 @@ Claude's choices, to be judged by the user:
 - Choruses 2 and 3 keep their blue petals, which now build up in blue. He only asked for the first to change.
 - The petals no longer turn green between warm and blue sections. The light avatar still does for a moment in places.
 
+The user tried the new colours: "it looks so much better now", and the petals turning into the avatar feel right. He would prefer natural petal colours in the other transitions too (decision 59). Claude reminded him what the wind was, and he asked whether the laser figure could break up into petals first (decision 58). He said to go ahead with both. Both are built, and **he has not tried them yet**.
+
+Claude's choices, to be judged by the user:
+
+- Petals blossom along the figure's lines, follow it for a moment, and then come loose, as the line gives way in pieces. The figure is gone well before the avatar has gathered. In verse 3 it crumbles slowly, over about 30 seconds, while the hands turn from shaping it to stirring the petals.
+- Figures left hanging break up too. The space bar does nothing while the figure is petals.
+- The wind starts and stops with the figure, so hands do not stir the few loose petals in the verses.
+- Each hand is separate. The wind is where the hand points, as with the figure, and not at the avatar's hands (decision 41).
+- The avatar's own loose petals are carried by the wind too.
+- The other colours were moved to suit: verse 2 has a violet avatar and a green figure, verse 3 a gold avatar and a blue-violet figure, and the ending a blue avatar and an orange figure. The avatar no longer turns green anywhere, in light or petals, and a test checks it.
+
+Tested with a made-up person swaying, sweeping, circling and dancing. The webcam was not used, so how the wind feels is unknown.
+
 ### Where things stand
 
-- Next: he tries the new colours. Then part 3 of the petals, the hands as wind. Where it starts in the code is at the end of session 11.
-- Not measured: the frame rate of the petals with the webcam running.
+- All three parts of the petals are built. Next: he tries the wind and the new colours. What to ask is at the top of [open-questions.md](open-questions.md). After that, step 1.4 of [plan.md](plan.md), painting.
+- At the busiest moment, while petals gather, it ran at 83 frames a second without the webcam. Not measured with it.

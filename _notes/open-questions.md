@@ -4,10 +4,10 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The new colours (decisions 56 and 57), once he has tried them: do they work, and should the petals in choruses 2 and 3 be blossom colours as well, instead of blue?
+- The wind (decision 58), once he has tried it: is it strong enough, or too strong? Does it feel like his hands moving the air? Are there enough petals to stir? Does he miss the laser figure during the choruses? Does it run smoothly with the webcam on?
+- Do the colours of the later choruses work (decision 59)?
 - What else could be going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)
 - The transitions (decision 55): he has tried them and says they are great. Not answered: is the slow gathering in verse 3 (4:13 to 5:00) too slow? Should S hold until the next change in the music, as now, or for good?
-- Should the light avatar be allowed to turn green for a moment between warm and blue sections? (The petals no longer do. See sessions 11 and 12 in [discussion.md](discussion.md).)
 - The petal avatar (decisions 51 to 54): is the head right now? He has tried it and says it is very good, but has not said whether shedding petals by moving, and gathering them by being still, feels right, whether enough petals fly, and far enough, or whether the warm colours suit it.
 - The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?

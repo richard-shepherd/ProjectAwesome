@@ -138,14 +138,25 @@ public class MusicTests
     }
 
     [Fact]
-    public void The_first_petals_are_blossom()
+    public void Petals_have_natural_colours()
     {
         var t = new TrackTimeline(Load());
-        for (float s = 84; s < 124; s += 0.1f)
+        // From pink, through red, to gold, all the time that petals are expected.
+        for (float s = 49.6f; s < 350; s += 0.1f)
         {
-            // Pink, through red, to orange.
-            Assert.True(Apart(t.At(s).PetalHue, 0.95f) < 0.06f);
-            Assert.True(Apart(t.At(s).PetalAccentHue, 0.04f) < 0.06f);
+            Assert.True(Apart(t.At(s).PetalHue, 0.95f) < 0.08f, $"at {s}");
+            Assert.True(Apart(t.At(s).PetalAccentHue, 0.04f) < 0.11f, $"at {s}");
+        }
+    }
+
+    [Fact]
+    public void The_avatar_is_never_green()
+    {
+        var t = new TrackTimeline(Load());
+        for (float s = 0; s < 372; s += 0.05f)
+        {
+            Assert.True(t.At(s).AvatarHue is < 0.2f or > 0.45f, $"at {s}");
+            Assert.True(t.At(s).PetalHue is < 0.2f or > 0.45f, $"at {s}");
         }
     }
 

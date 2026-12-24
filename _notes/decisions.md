@@ -325,7 +325,7 @@ The avatar changes between light and petals by itself, at the points in the song
 
 ## 56. Transitions happen in the colours of what is coming (2026-12-24)
 
-**Working direction**, to be judged by trying it. The effects of a transition use the colour scheme it leads to, not the one it leaves. It was raised for the change to petals, and the user expects it to apply to other transitions too.
+**Working direction.** The user has tried it with petals, and says it looks so much better and feels right. The effects of a transition use the colour scheme it leads to, not the one it leaves. It was raised for the change to petals, and the user expects it to apply to other transitions too.
 
 **Reason:** the user's, after trying the transitions (decision 55). The build-up is great, but red and orange petals gathering into a blue avatar felt wrong.
 
@@ -334,3 +334,15 @@ The avatar changes between light and petals by itself, at the points in the song
 The first change to petals on "I Feel Love" goes to pink, red and orange instead of blue, and the other colours are re-ordered to suit.
 
 **Reason:** the user's choice, because those colours suit blossom better.
+
+## 58. The laser figure breaks up into petals, and the hands become wind (2026-12-24)
+
+When petals take over, the laser figure breaks up into petals, which scatter into the room. The hands then stir them as wind: a sweep makes a gust that can travel round the side walls, circling makes a whirlpool, gentle movement lets them drift, and still hands leave them floating. When the light returns, the petals blow away and the figure comes back. Fills in the third part of decision 51.
+
+**Reason:** the user agreed to Claude's outline of the wind. The breaking up was his idea ("that would be cool!"), and it also supplies the petals to stir.
+
+## 59. Natural petal colours throughout (2026-12-24)
+
+All the petal transitions use colours that petals have, and not blue. Extends decision 57. Agreed for "I Feel Love": chorus 2 soft pink and white, like cherry blossom, and chorus 3 rose red with gold.
+
+**Reason:** the user prefers it, though he says it is not terribly important.

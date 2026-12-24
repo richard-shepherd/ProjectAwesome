@@ -18,6 +18,17 @@ namespace ProjectAwesome.Core
         public float Turned;
         /// <summary>How fast the hands are moving, in any direction: 0 still, 1 fast. A source may leave it at 0.</summary>
         public float Speed;
+        /// <summary>Each hand by itself. The mouse is a right hand.</summary>
+        public HandPoint Left, Right;
+    }
+
+    /// <summary>Where one hand points.</summary>
+    public struct HandPoint
+    {
+        /// <summary>Unit direction from the person.</summary>
+        public Vector3 Pointing;
+        /// <summary>From 0 when it cannot be seen to 1.</summary>
+        public float Sure;
     }
 
     public interface IBodySource

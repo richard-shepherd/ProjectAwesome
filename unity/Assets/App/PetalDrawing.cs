@@ -14,6 +14,7 @@ namespace ProjectAwesome.App
 
         private readonly Material _material = new Material(Resources.Load<Shader>("Petal"));
         private readonly MaterialPropertyBlock _block = new MaterialPropertyBlock();
+        private readonly PetalOrder _order = new PetalOrder();
         private readonly Petal[] _ordered;
         private readonly GraphicsBuffer _buffer;
 
@@ -25,9 +26,9 @@ namespace ProjectAwesome.App
 
         public void Dispose() => _buffer.Dispose();
 
-        public void Draw(AvatarPetals petals, Vector3 centre, Color main, Color accent, float flow)
+        public void Draw(Petal[] first, Petal[] second, Vector3 centre, Color main, Color accent, float flow)
         {
-            petals.CopyTo(_ordered);
+            _order.Fill(first, second, _ordered);
             _buffer.SetData(_ordered);
             _block.SetBuffer(PetalsId, _buffer);
             _block.SetVector(CentreId, centre);

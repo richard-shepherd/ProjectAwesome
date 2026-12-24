@@ -45,6 +45,8 @@ namespace ProjectAwesome.Core
             float speed = Math.Max(Track(ref _left, BodyPart.LeftWrist, dt), Track(ref _right, BodyPart.RightWrist, dt));
             _input.Speed += (Math.Min(1, speed / FastHands) - _input.Speed) * Maths.Follow(dt, SpeedSeconds);
 
+            _input.Left = Point(_left);
+            _input.Right = Point(_right);
             float total = _left.Weight + _right.Weight;
             if (total <= 0) { _hasAngle = false; return _input; }
             _input.Pointing = Direction((_left.Place * _left.Weight + _right.Place * _right.Weight) / total);
@@ -83,6 +85,10 @@ namespace ProjectAwesome.Core
             hand.Weight = Math.Clamp(hand.Weight + (hand.Seen ? dt : -dt) / FadeSeconds, 0, 1);
             return speed;
         }
+
+        /// <summary>A hand that has just been lost stays where it was, and must not count as moving.</summary>
+        private static HandPoint Point(in Hand hand) =>
+            hand.Seen ? new HandPoint { Pointing = Direction(hand.Place), Sure = hand.Weight } : default;
 
         private static Vector3 Direction(Vector2 place)
         {

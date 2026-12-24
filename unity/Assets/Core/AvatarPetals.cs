@@ -56,10 +56,11 @@ namespace ProjectAwesome.Core
         // Leaving and arriving. The petals keep to a ring round the person, so that they pass from wall to wall.
         /// <summary>How far in front of the person's eyes the avatar stands.</summary>
         public const float EyeDistance = 2.6f;
-        private const float EyeHeight = 1.6f, RingInner = 2.1f, RingOuter = 3.2f, RingBottom = 0.25f, RingTop = 3.2f, NearestToPerson = 1.6f;
+        private const float RingInner = 2.1f, RingOuter = 3.2f, RingBottom = 0.25f, RingTop = 3.2f, NearestToPerson = 1.6f;
         private const float GentleWind = 0.9f, SuddenWind = 2.6f, WindSeconds = 0.7f, GentleBurst = 0.25f, SuddenBurst = 3.2f;
         private const float ShortestAway = 2.2f, LongestAway = 4.8f;
         private const float GentleArrival = 2.6f, SuddenArrival = 1.3f, ArrivalPull = 5;
+        private const float AirPush = 1.6f; // how hard the air pushes, for each metre a second
         private const float LivelyShare = 0.2f; // how much a lively part leaves sooner, and a lively person gathers later
 
         private enum Zone { Limb, Torso, Head, Hair, Stray }
@@ -162,9 +163,7 @@ namespace ProjectAwesome.Core
         private readonly Petal[] _petals;
         private readonly LimbNow[] _limbs = new LimbNow[2 * Limbs.Length + 1]; // the neck comes last
         private readonly Vector2[] _headings = new Vector2[2 * Limbs.Length + 1];
-        private readonly int[] _shelves = new int[Shelves + 1];
-        private const int Shelves = 768;
-        private const float Nearest = 1.4f, Furthest = 4.4f; // from the person's eyes
+        private readonly PetalOrder _order = new PetalOrder();
         private uint _random = 2463534242;
         private bool _begun, _started;
         private float _settled, _phase, _air, _energy;
@@ -269,6 +268,8 @@ namespace ProjectAwesome.Core
         // How far down the body each left limb starts, for the order of gathering. The last is where the feet end.
         private static readonly float[] LimbDown = { 0.2f, 0.32f, 0.45f, 0.5f, 0.7f, 0.92f, 1 };
 
+        /// <summary>The air that hands stir. Without any, the petals only sway.</summary>
+        public AirField Air;
         public int Count => _natures.Length;
         /// <summary>The share of the body's petals that are in the air, 0 to 1. Those that always drift round it do not count.</summary>
         public float InTheAir { get; private set; }
@@ -623,11 +624,12 @@ namespace ProjectAwesome.Core
             f.Place += f.Speed * dt;
         }
 
-        /// <summary>Swaying air, and a petal's own slight weight.</summary>
+        /// <summary>Swaying air, any gust the hands have made, and a petal's own slight weight.</summary>
         private Vector3 Wind(in Nature nature, Vector3 p)
         {
             double phase = 2 * Math.PI * nature.Seed;
-            return new Vector3(
+            var gust = Air != null && Air.Moving ? Air.At(p + new Vector3(0, 0, EyeDistance)) * AirPush : Vector3.Zero;
+            return gust + new Vector3(
                 Flutter * (float)Math.Sin(2 * _mood.Flow + phase + 2 * p.Y),
                 0.6f * Flutter * (float)Math.Sin(3 * _mood.Flow + 2.3 * phase) - (nature.Zone == Zone.Stray ? 0 : Fall),
                 0.5f * Flutter * (float)Math.Cos(2 * _mood.Flow + 1.7 * phase));
@@ -795,23 +797,11 @@ namespace ProjectAwesome.Core
 
         // ---- Handing them over to be drawn ----
 
-        /// <summary>
-        /// Copies the petals in drawing order, furthest first, so that nearer ones cover them. Sorting into shelves by
-        /// distance is close enough, and those on one shelf keep the same order every frame, so they do not flicker.
-        /// </summary>
-        public void CopyTo(Petal[] ordered)
-        {
-            Array.Clear(_shelves, 0, _shelves.Length);
-            for (int i = 0; i < _petals.Length; i++) _shelves[Shelf(_petals[i].Place) + 1]++;
-            for (int i = 0; i < Shelves; i++) _shelves[i + 1] += _shelves[i];
-            for (int i = 0; i < _petals.Length; i++) ordered[_shelves[Shelf(_petals[i].Place)]++] = _petals[i];
-        }
+        /// <summary>All of them, in no useful order.</summary>
+        public Petal[] Petals => _petals;
 
-        private static int Shelf(Vector3 place)
-        {
-            float distance = Vector3.Distance(place, new Vector3(0, EyeHeight, -EyeDistance));
-            return Math.Clamp((int)((Furthest - distance) / (Furthest - Nearest) * Shelves), 0, Shelves - 1);
-        }
+        /// <summary>Copies them in drawing order.</summary>
+        public void CopyTo(Petal[] ordered) => _order.Fill(_petals, Array.Empty<Petal>(), ordered);
 
         /// <summary>From 0 to 1. System.Random is too slow for this many, and this repeats exactly in tests.</summary>
         private float Random()

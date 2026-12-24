@@ -169,6 +169,46 @@ namespace ProjectAwesome.Core
         }
     }
 
+    /// <summary>A figure as it is drawn: the points of its line, and fainter copies of it receding behind the wall.</summary>
+    public sealed class FigureLine
+    {
+        public const int Copies = 5;
+        private const float CopySpacing = 0.45f, CopyDelay = 0.09f;
+
+        public readonly Vector3[] Points = new Vector3[Spirograph.LinePoints];
+        private readonly FigurePlacement[] _copies = new FigurePlacement[Copies];
+
+        public SpirographState State { get; private set; }
+        /// <summary>The beat, stronger in fuller music.</summary>
+        public float Pulse { get; private set; }
+        /// <summary>How far back the copies go, and how strong they are.</summary>
+        public float Reach { get; private set; }
+
+        public void Set(in SpirographState s, Room room, in MusicState music)
+        {
+            State = s;
+            Spirograph.FillLine(s, Points);
+            Pulse = music.Pulse * (0.4f + 0.6f * music.Intensity);
+            // Livelier movement and fuller music both send the copies further back.
+            Reach = 0.35f + 0.65f * Math.Max(music.Intensity, s.Energy);
+            for (int i = 0; i < Copies; i++)
+                _copies[i] = new FigurePlacement(s, room, Beyond(i), 1 + 0.10f * Pulse, s.Angle - s.Spin * CopyDelay * i);
+        }
+
+        /// <summary>How far away a copy is. 1 is at the wall.</summary>
+        public float Beyond(int copy) => 1.05f + CopySpacing * copy * Reach;
+        public FigurePlacement Copy(int copy) => _copies[copy];
+
+        /// <summary>A place in the room on one copy's line.</summary>
+        /// <param name="along">From 0 to 1, all the way round.</param>
+        public Vector3 At(int copy, float along)
+        {
+            float x = along * Points.Length;
+            int i = (int)x % Points.Length;
+            return _copies[copy].Place(Vector3.Lerp(Points[i], Points[(i + 1) % Points.Length], x - (int)x));
+        }
+    }
+
     /// <summary>Where a figure sits in the room. Its points are measured from Centre, along its own three axes.</summary>
     public readonly struct FigurePlacement
     {

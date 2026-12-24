@@ -16,7 +16,7 @@ namespace ProjectAwesome.App
         private const float Distance = AvatarPetals.EyeDistance, CopySpacing = 0.22f; // metres from the eye
         private const float GlowHalfWidth = 0.046f, BrightnessBesideFigure = 0.68f;
         private const float InnerGlowHalfWidth = 0.2f, InnerGlow = 0.16f;
-        private const float PetalBrightness = 1.55f, PetalSaturation = 0.84f;
+        private const float PetalBrightness = 1.55f, PetalSaturation = 0.84f, PaleSaturation = 0.5f, PaleAccentSaturation = 0.1f;
 
         private sealed class Copy
         {
@@ -34,17 +34,22 @@ namespace ProjectAwesome.App
         private readonly Copy[] _copies = new Copy[Copies];
         private readonly Copy _glow = new Copy();
         private readonly AvatarPetals _petals = new AvatarPetals();
+        private readonly LoosePetals _loose;
         private readonly PetalDrawing _petalDrawing;
         private AvatarMood _mood;
         private readonly AvatarChange _change = new AvatarChange();
         private readonly AvatarShape _lit = new AvatarShape();
         private readonly float[] _lightShares = new float[AvatarShape.JointCount];
 
-        public AvatarEffect(BodyPose pose)
+        /// <param name="loose">Other petals in the room, drawn together with the avatar's so that nearer ones cover those behind.</param>
+        /// <param name="air">What carries the avatar's own petals while they are off the body.</param>
+        public AvatarEffect(BodyPose pose, LoosePetals loose, AirField air)
         {
+            _loose = loose;
+            _petals.Air = air;
             _body = new AvatarBody(pose, Copies);
             for (int i = 0; i < Copies; i++) _copies[i] = new Copy();
-            _petalDrawing = new PetalDrawing(_petals.Count);
+            _petalDrawing = new PetalDrawing(_petals.Count + LoosePetals.Count);
         }
 
         public bool Wanted { get => _body.Wanted; set => _body.Wanted = value; }
@@ -69,7 +74,8 @@ namespace ProjectAwesome.App
             if (_hair.Mane != mane) _hair.Mane = mane;
             _hair.Update(_body[0], _mood.Flow, dt);
             _petals.Update(_body[0], _hair, _mood, wish, dt);
-            if (_petals.Visible) DrawPetals(music);
+            _loose.Finish();
+            if (_petals.Visible || _loose.Visible) DrawPetals(music);
 
             // Light shows wherever petals do not cover it.
             for (int i = 0; i < _lightShares.Length; i++) _lightShares[i] = _petals.Light((ProjectAwesome.Core.Joint)i);
@@ -81,7 +87,9 @@ namespace ProjectAwesome.App
         private void DrawPetals(in MusicState music)
         {
             float brightness = PetalBrightness * (0.75f + 0.25f * music.Intensity) * (1 + 0.12f * _mood.Pulse);
-            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.PetalHue) * brightness, Soft(music.PetalAccentHue) * brightness, _mood.Flow);
+            Color main = Soft(music.PetalHue, Mathf.Lerp(PetalSaturation, PaleSaturation, music.PetalPale), music.PetalPale),
+                accent = Soft(music.PetalAccentHue, Mathf.Lerp(PetalSaturation, PaleAccentSaturation, music.PetalPale), music.PetalPale);
+            _petalDrawing.Draw(_petals.Petals, _loose.Petals, new Vector3(0, 0, Distance), main * brightness, accent * brightness, _mood.Flow);
         }
 
         private void DrawLight(in MusicState music)
@@ -126,10 +134,11 @@ namespace ProjectAwesome.App
         }
 
         /// <summary>The tint of a petal. Its brightest part stays at 1, because petals are lit and do not glow.</summary>
-        private static Color Soft(float hue)
+        private static Color Soft(float hue, float saturation, float pale)
         {
-            var c = Even(hue, PetalSaturation);
-            return c / Mathf.Max(1, c.maxColorComponent);
+            var c = Even(hue, saturation);
+            // Evening out would turn white petals grey, so pale ones are brought up to 1 as well.
+            return c / Mathf.Lerp(Mathf.Max(1, c.maxColorComponent), c.maxColorComponent, pale);
         }
     }
 }

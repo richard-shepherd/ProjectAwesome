@@ -4,11 +4,14 @@ using UnityEngine;
 
 namespace ProjectAwesome.App
 {
-    /// <summary>One figure under the person's control, plus any they have left hanging in the room.</summary>
+    /// <summary>
+    /// One figure under the person's control, plus any they have left hanging in the room. As petals take over, all of
+    /// them break up into petals, which the hands then stir as wind.
+    /// </summary>
     public sealed class LaserEffect : System.IDisposable
     {
         private const int MaxHanging = 6;
-        private const float FadeSeconds = 1.5f;
+        private const float FadeSeconds = 1.5f, BrokenAt = 0.7f; // gone well before the avatar has gathered
 
         private sealed class Hanging
         {
@@ -23,15 +26,24 @@ namespace ProjectAwesome.App
         private readonly SpirographController _controller = new SpirographController();
         private readonly SpirographRenderer _live;
         private readonly List<Hanging> _hanging = new List<Hanging>();
+        private readonly List<FigureLine> _lines = new List<FigureLine>();
+        private readonly float[] _light = new float[Spirograph.LinePoints];
+        private readonly GraphicsBuffer _lightBuffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, Spirograph.LinePoints, 4);
+        private float _broken = -1;
         private readonly Stack<SpirographRenderer> _spare = new Stack<SpirographRenderer>();
 
         public LaserEffect(Room room) { _room = room; _live = new SpirographRenderer(_material); }
 
         public SpirographState Live => _controller.State;
+        /// <summary>What the figures break up into.</summary>
+        public LoosePetals Petals { get; } = new LoosePetals();
+        /// <summary>The air those petals and the avatar's are carried by.</summary>
+        public AirField Air { get; } = new AirField();
 
         /// <summary>Leaves a copy of the live figure where it is. The oldest fades once there are too many.</summary>
         public void Hang()
         {
+            if (_broken > 0.5f) return; // there is nothing to see
             _hanging.Add(new Hanging { State = _controller.State, Renderer = _spare.Count > 0 ? _spare.Pop() : new SpirographRenderer(_material) });
             int staying = 0;
             for (int i = _hanging.Count - 1; i >= 0; i--)
@@ -45,14 +57,28 @@ namespace ProjectAwesome.App
 
         public void Dispose()
         {
+            Petals.Finish();
             _live.Dispose();
+            _lightBuffer.Dispose();
             foreach (var h in _hanging) h.Renderer.Dispose();
             foreach (var r in _spare) r.Dispose();
         }
 
-        public void Tick(in BodyInput body, in MusicState music, float dt)
+        /// <param name="petals">How far petals have taken over from light, 0 to 1.</param>
+        public void Tick(in BodyInput body, in MusicState music, float petals, float dt)
         {
-            _live.Draw(_controller.Update(body, music, dt), _room, music, 1);
+            Petals.Finish();
+            float broken = Mathf.Clamp01(petals / BrokenAt);
+            if (broken != _broken)
+            {
+                _broken = broken;
+                LoosePetals.FillLight(broken, _light);
+                _lightBuffer.SetData(_light);
+            }
+            bool shows = broken < 1;
+            _live.Draw(_controller.Update(body, music, dt), _room, music, 1, _lightBuffer, shows);
+            _lines.Clear();
+            _lines.Add(_live.Line);
             for (int i = _hanging.Count - 1; i >= 0; i--)
             {
                 var h = _hanging[i];
@@ -65,8 +91,12 @@ namespace ProjectAwesome.App
                 }
                 h.State.Energy *= Mathf.Exp(-dt / 2);
                 SpirographController.Animate(ref h.State, music, dt);
-                h.Renderer.Draw(h.State, _room, music, 0.7f * h.Fade);
+                h.Renderer.Draw(h.State, _room, music, 0.7f * h.Fade, _lightBuffer, shows);
+                if (!h.Leaving) _lines.Add(h.Renderer.Line);
             }
+            // The hands let go of the figure and take hold of the air by the same amount.
+            Air.Update(body, broken, dt);
+            Petals.Begin(_lines, broken, Air, _controller.State.Energy, dt);
         }
     }
 }

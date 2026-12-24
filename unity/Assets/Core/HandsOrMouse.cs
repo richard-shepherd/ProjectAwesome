@@ -32,11 +32,14 @@ namespace ProjectAwesome.Core
             _sinceMouse = _mouseUsed() ? 0 : _sinceMouse + dt;
 
             bool byHand = _sinceMouse >= MouseKeepsSeconds && (_hands.Hands > 0 || ByHand);
-            if (byHand != ByHand && _started) { _glide = 1; _from = _last; }
+            bool changed = byHand != ByHand && _started;
+            if (changed) { _glide = 1; _from = _last; }
             ByHand = byHand;
             _started = true;
 
             var now = byHand ? hands : mouse;
+            // Letting go of the hands for a moment stops the change from looking like a sweep.
+            if (changed) now.Left = now.Right = default;
             // Glide across when control changes, instead of jumping.
             _glide = Math.Max(0, _glide - dt / GlideSeconds);
             if (_glide > 0)

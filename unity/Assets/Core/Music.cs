@@ -52,6 +52,8 @@ namespace ProjectAwesome.Core
         /// become, from the first loose petal until the last has gone, so these may only change while few are about.
         /// </summary>
         public float petalHue, petalAccent;
+        /// <summary>From 0 for petals in full colour to 1 for pale ones, whose second colour is nearly white.</summary>
+        public float petalPale;
     }
 
     /// <summary>What the music is doing at one moment.</summary>
@@ -66,6 +68,8 @@ namespace ProjectAwesome.Core
         public float AvatarHue, AvatarAccentHue;
         /// <summary>The main and second colours of the petals, on the avatar and in the air.</summary>
         public float PetalHue, PetalAccentHue;
+        /// <summary>How pale they are, 0 to 1.</summary>
+        public float PetalPale;
         public Section Section;
         /// <summary>How much of the avatar should be petals now, and how much it is heading for.</summary>
         public float Petals, PetalGoal;
@@ -118,6 +122,7 @@ namespace ProjectAwesome.Core
                 AvatarAccentHue = Maths.Wrap(avatarHue + Maths.Lerp(before.avatarAccent, now.avatarAccent, blend)),
                 PetalHue = Maths.Wrap(petalHue),
                 PetalAccentHue = Maths.Wrap(petalHue + Maths.Lerp(before.petalAccent, now.petalAccent, blend)),
+                PetalPale = Maths.Lerp(before.petalPale, now.petalPale, blend),
                 Section = now,
                 Petals = petals,
                 PetalGoal = petalGoal,

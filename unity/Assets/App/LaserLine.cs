@@ -44,11 +44,11 @@ namespace ProjectAwesome.App
         /// <summary>The second colour, for open lines only. How much of it shows is set at each point.</summary>
         public static void SetAccent(MaterialPropertyBlock block, Color color) => block.SetVector(AccentId, color);
 
-        /// <param name="light">The strength and colour at each point. Needed for open lines only.</param>
-        public static void Draw(Material material, MaterialPropertyBlock block, GraphicsBuffer points, int count, GraphicsBuffer light = null)
+        /// <param name="light">The strength at each point, and for open lines, the colour as well.</param>
+        public static void Draw(Material material, MaterialPropertyBlock block, GraphicsBuffer points, int count, GraphicsBuffer light)
         {
             block.SetBuffer(LineId, points);
-            if (light != null) block.SetBuffer(LightId, light);
+            block.SetBuffer(LightId, light);
             block.SetInteger(CountId, count);
             var p = new RenderParams(material)
             {

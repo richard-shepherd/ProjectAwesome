@@ -24,6 +24,8 @@ Shader "ProjectAwesome/LaserLine"
             #ifdef OPEN_LINES
             StructuredBuffer<float2> _Light;  // strength, or at the last point of a line, -1 minus it; and how much of _Accent
             float4 _Accent;    // the second colour, like _Color
+            #else
+            StructuredBuffer<float> _Light;  // strength
             #endif
             int _Count;
             float3 _Centre, _Right, _Up, _Forward;
@@ -99,6 +101,8 @@ Shader "ProjectAwesome/LaserLine"
                 // At an end there is no neighbour to share with, so the glow is drawn all the way round it.
                 if (isLast(segment + _Count - 1)) { reachBefore = _Shape.w; borders.xy = 0; }
                 if (isLast(segment + 1)) { reachAfter = _Shape.w; fade.z = 1; }
+                #else
+                fade.xy = float2(_Light[segment % (uint)_Count], _Light[(segment + 1) % (uint)_Count]);
                 #endif
 
                 float2 q = atEnd ? b + d * reachAfter : a - d * reachBefore;
@@ -112,8 +116,9 @@ Shader "ProjectAwesome/LaserLine"
                 #ifdef OPEN_LINES
                 o.tint = float2(_Light[segment % (uint)_Count].y, _Light[(segment + 1) % (uint)_Count].y);
                 // Nothing joins one line to the next, and nothing is drawn where it could not be seen.
-                if (isLast(segment) || max(fade.x, fade.y) <= 0) o.pos = float4(0, 0, 0, 1);
+                if (isLast(segment)) o.pos = float4(0, 0, 0, 1);
                 #endif
+                if (max(fade.x, fade.y) <= 0) o.pos = float4(0, 0, 0, 1);
                 return o;
             }
 
