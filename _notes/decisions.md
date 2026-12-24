@@ -281,3 +281,9 @@ The user agreed to Claude's outline for a first attempt, to be judged by trying 
 The avatar should be more alive, with a more complex and dynamic design. It can still be stylized. Its colours flow and change as the main effect's do, but are not always the same as them. How to judge the two palettes is left to Claude. Changes decision 48, where the avatar shared the figure's colours.
 
 **Reason:** the user's choice after trying the first avatar. It should flatter (decision 33).
+
+## 50. Flowing hair, and no star in the chest (2026-12-24)
+
+The avatar's hair hangs down and flows round the head and shoulders, with a little upward lift at the roots so that it does not look limp. It flows when the head and body move, and can windmill as in headbanging. This replaces the flame-like crown. The star in the chest is removed.
+
+**Reason:** the user's choice after seeing the livelier avatar (decision 49).

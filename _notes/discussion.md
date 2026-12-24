@@ -479,10 +479,16 @@ Claude's suggestion (not agreed): start with making it more alive. It is closest
 
 - The user reported that he has also tried it standing up, further from the webcam: "really good". It worked much better than sitting down, and really felt like he was in control. He did not say how the avatar's legs looked.
 - He chose "more alive" from the options in session 8, with a more complex and dynamic design. It can stay stylized: complex does not have to mean realistic, and it aims to flatter. He also asked for the avatar to have colours of its own (decision 49).
-- Built and tested with a made-up person, standing, dancing and sitting. The webcam was not used, and **the user has not tried it yet**. How it works is in [tracking.md](tracking.md).
+- Built and tested with a made-up person, standing, dancing and sitting. The webcam was not used. How it works is in [tracking.md](tracking.md).
 
 Claude's choices, to be judged by the user:
 
 - The body is woven from strands of light with a soft glow inside, a crown like a flame, and a small star in the chest that beats with the music.
 - Each part responds by itself. Still parts are tight and shimmer; moving parts open up, brighten, turn towards a second colour and leave echoes. Ribbons stream from the hands and feet.
 - Colours, set for each section in the track file: gold in the verses, cyan and blue in the choruses, rose in the introduction and magenta in the instrumental. They were chosen to stay well away from the figure's colour, and to be warm or bright rather than green. A test checks this for the whole song.
+
+The user tried it, and commented on the look: "good, and much better than the original". He asked for two changes (decision 50), both done:
+
+- The star is gone.
+- The crown is replaced by long hair, which lifts a little and then falls round the head and shoulders. It is a simulation, so it swings, streams and windmills according to how the head moves. Tested with a made-up person standing, swaying and circling the head. He has not tried the hair yet.
+- He has not said whether the avatar responds by the right amount, or whether it draws attention from the figure.

@@ -195,10 +195,12 @@ public class AvatarTests
         var p = new Person { Sitting = sitting };
         var streamers = new AvatarStreamers();
         for (int i = 0; i < 120; i++) { p.RightHandLift = MathF.Sin(i * 0.15f); p.Run(Dt); streamers.Update(p.Avatar[0], Dt); }
+        var hair = new AvatarHair();
+        hair.Update(p.Avatar[0], 1, Dt);
         var lines = new AvatarLines();
-        lines.FillBody(p.Avatar[0], p.Avatar[2], streamers, new AvatarMood { Energy = 0.5f, Pulse = 1, Flow = 1 });
+        lines.FillBody(p.Avatar[0], hair, streamers, new AvatarMood { Energy = 0.5f, Pulse = 1, Flow = 1 });
         Assert.Equal(AvatarLines.MaxPoints, lines.Count);
-        Check(lines, 52);
+        Check(lines, 64);
         lines.FillEcho(p.Avatar[1], default);
         Assert.InRange(lines.Count, 1, AvatarLines.MaxPoints);
         Check(lines, 7);
@@ -229,11 +231,12 @@ public class AvatarTests
     {
         var p = new Person();
         var streamers = new AvatarStreamers();
+        var hair = new AvatarHair();
         var lines = new AvatarLines();
         float Brightest()
         {
             // The hands' ribbons come after everything else but the feet's, and all are the same length.
-            lines.FillBody(p.Avatar[0], p.Avatar[2], streamers, default);
+            lines.FillBody(p.Avatar[0], hair, streamers, default);
             return lines.Light.Skip(lines.Count - 12 * AvatarStreamers.Length).Max(l => l.X < 0 ? -1 - l.X : l.X);
         }
         void Run(int frames, bool moving)
@@ -257,7 +260,7 @@ public class AvatarTests
     public void Lines_survive_a_body_with_every_part_in_one_place()
     {
         var lines = new AvatarLines();
-        lines.FillBody(new AvatarShape(), new AvatarShape(), new AvatarStreamers(), default);
+        lines.FillBody(new AvatarShape(), new AvatarHair(), new AvatarStreamers(), default);
         Assert.All(lines.Points, p => Assert.True(float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z)));
     }
 }

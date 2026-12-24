@@ -82,11 +82,13 @@ namespace ProjectAwesome.Core
         private const int Steps = 14; // points between one control point and the next
         private const int MaxControls = 9, MaxChain = (MaxControls - 1) * Steps + 1;
         private const int ArmStrands = 5, SashStrands = 4, SideStrands = 2, SpineStrands = 3, HandRibbons = 4, FootRibbons = 2;
-        private const int HeadPoints = 48, HeadOrbits = 3, HeadHoops = 3, HeartPoints = 140, CrownWisps = 13, WispPoints = 24;
+        private const int HeadPoints = 48, HeadOrbits = 3, HeadHoops = 3;
+        private const int HairSteps = 3, HairPoints = (AvatarHair.Nodes - 1) * HairSteps + 1;
         public const int MaxPoints = ArmStrands * (8 * Steps + 1) + 2 * SashStrands * (7 * Steps + 1) + 2 * SideStrands * (4 * Steps + 1)
-            + SpineStrands * (3 * Steps + 1) + (HeadOrbits + HeadHoops) * HeadPoints + CrownWisps * WispPoints + HeartPoints
+            + SpineStrands * (3 * Steps + 1) + (HeadOrbits + HeadHoops) * HeadPoints + AvatarHair.Strands * HairPoints
             + 2 * (HandRibbons + FootRibbons) * AvatarStreamers.Length;
-        private const float HeadHalfWidth = 0.098f, HeadHalfHeight = 0.135f, Fullness = 1.35f; // metres, and how full the braids are
+        internal const float HeadHalfWidth = 0.098f, HeadHalfHeight = 0.135f; // metres
+        private const float Fullness = 1.35f; // how full the braids are
 
         /// <summary>In metres, as in AvatarShape, with depth away from the person. The lines follow one another.</summary>
         public readonly Vector3[] Points = new Vector3[MaxPoints];
@@ -112,14 +114,11 @@ namespace ProjectAwesome.Core
         private readonly Control[] _chain = new Control[MaxChain];
         private readonly Vector2[] _across = new Vector2[MaxChain];
         private int _controlCount;
-        private Vector2 _headDrift;
         private AvatarMood _mood;
 
         /// <summary>The avatar itself, in full.</summary>
-        /// <param name="earlier">One of the shapes trailing after it.</param>
-        public void FillBody(AvatarShape s, AvatarShape earlier, AvatarStreamers streamers, in AvatarMood mood)
+        public void FillBody(AvatarShape s, AvatarHair hair, AvatarStreamers streamers, in AvatarMood mood)
         {
-            _headDrift = earlier.Places[(int)Joint.Head] - s.Places[(int)Joint.Head];
             Count = 0;
             _mood = mood;
             Arms(s);
@@ -134,8 +133,7 @@ namespace ProjectAwesome.Core
             Spine(s);
             Braid(SpineStrands, 1.5f, 5);
             Head(s);
-            Crown(s);
-            Heart(s);
+            Hair(s, hair);
             Streamers(streamers);
         }
 
@@ -306,11 +304,12 @@ namespace ProjectAwesome.Core
             return count;
         }
 
-        private static (Vector2 head, Vector2 up, Vector2 across) HeadAxes(AvatarShape s)
+        internal static (Vector2 head, Vector2 up, Vector2 across) HeadAxes(AvatarShape s)
         {
             var head = s.Places[(int)Joint.Head];
             var up = head - Middle(s);
-            up = up.LengthSquared() > 1e-4f ? Vector2.Normalize(up) : Vector2.UnitY;
+            // Someone bowing may bring their head level with their shoulders or below, which must not turn it upside down.
+            up = Vector2.Normalize(new Vector2(up.X, Math.Max(up.Y, 0.08f)));
             return (head, up, new Vector2(up.Y, -up.X));
         }
 
@@ -348,41 +347,30 @@ namespace ProjectAwesome.Core
             }
         }
 
-        /// <summary>Wisps of light that rise from the head like a flame or a mane. They grow and stream out as the person moves.</summary>
-        private void Crown(AvatarShape s)
+        /// <summary>A smooth line through each strand, with a slow wave in it, brighter where it is flying.</summary>
+        private void Hair(AvatarShape s, AvatarHair hair)
         {
-            var (head, up, across) = HeadAxes(s);
-            float strength = s.Strengths[(int)Joint.Head], energy = Math.Max(s.Energies[(int)Joint.Head], 0.7f * _mood.Energy);
-            for (int k = 0; k < CrownWisps; k++)
+            float strength = s.Strengths[(int)Joint.Head];
+            const int last = AvatarHair.Nodes - 1;
+            for (int k = 0; k < AvatarHair.Strands; k++)
             {
-                float side = 2 * k / (CrownWisps - 1f) - 1; // -1 to 1 across the head
-                var root = Spirograph.Circle(Math.PI * (0.5 - 0.36 * side));
-                Vector2 from = head + across * (HeadHalfWidth * root.X) + up * (HeadHalfHeight * root.Y);
-                // The middle ones are longest, and each breathes in its own time.
-                float length = (0.10f + 0.17f * energy) * (1.15f - 0.35f * side * side) * (1 + 0.18f * (float)Math.Sin(_mood.Flow + 2.4f * k) + 0.25f * _mood.Pulse);
-                for (int i = 0; i < WispPoints; i++)
+                float row = AvatarHair.IsBehind(k) ? 0.5f : 0.85f;
+                for (int i = 0; i < HairPoints; i++)
                 {
-                    float t = i / (WispPoints - 1f);
-                    float sway = (0.012f + 0.03f * energy) * t * (float)Math.Sin(4 * t - 2 * _mood.Flow + 1.3f * k);
-                    // Further along, a wisp is where the head was a little earlier.
-                    // They leave the head sideways, then all sweep up and lean together, like a flame.
-                    var place = from + across * (0.045f * side * (float)Math.Sin(2.6f * t) + sway) + up * (length * t) + _headDrift * (t * t);
-                    Put(new Vector3(place, 0.05f * t), strength * (0.75f + 0.6f * energy) * (1 - t) * Math.Min(1, 5 * t + 0.3f), 0.2f + 0.8f * t, i == WispPoints - 1);
+                    int node = Math.Min(i / HairSteps, last - 1);
+                    float t = i / (float)HairSteps - node, along = i / (HairPoints - 1f);
+                    Vector3 b = hair.Place(k, node), c = hair.Place(k, node + 1);
+                    Vector3 a = node > 0 ? hair.Place(k, node - 1) : 2 * b - c, d = node + 1 < last ? hair.Place(k, node + 2) : 2 * c - b;
+                    var place = 0.5f * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * (t * t) + (3 * (b - c) + d - a) * (t * t * t));
+                    var across = c - a;
+                    float length = (float)Math.Sqrt(across.X * across.X + across.Y * across.Y);
+                    float wave = 0.016f * along * (float)Math.Sin(9 * along - 2 * _mood.Flow + 1.1f * k);
+                    if (length > 1e-4f) place += new Vector3(-across.Y, across.X, 0) * (wave / length);
+                    float lively = Maths.Lerp(hair.Liveliness(k, node), hair.Liveliness(k, node + 1), t);
+                    float shimmer = 1 + 0.25f * (float)Math.Sin(6 * along - 3 * _mood.Flow + 1.9f * k);
+                    float fade = Math.Min(1, 4 * (1 - along));
+                    Put(place, strength * row * fade * shimmer * (0.6f + 0.6f * lively + 0.15f * _mood.Pulse), 0.15f + 0.7f * along + 0.2f * lively, i == HairPoints - 1);
                 }
-            }
-        }
-
-        /// <summary>A small figure of its own in the chest, which beats with the music.</summary>
-        private void Heart(AvatarShape s)
-        {
-            Vector2 middle = Middle(s), centre = Vector2.Lerp(middle, Hips(s), 0.24f);
-            float size = 0.046f * (1 + 0.45f * _mood.Pulse + 0.5f * _mood.Energy);
-            for (int i = 0; i < HeartPoints; i++)
-            {
-                float t = i / (HeartPoints - 1f), angle = 2 * (float)Math.PI * t;
-                Vector2 a = Spirograph.Circle(3 * angle + _mood.Flow), b = Spirograph.Circle(-5 * angle + _mood.Flow);
-                float strength = s.Strengths[(int)Joint.LeftShoulder] * (0.55f + 0.5f * _mood.Pulse) * Math.Min(1, 8 * Math.Min(t, 1 - t));
-                Put(new Vector3(centre + (a * 0.62f + b * 0.38f) * size, 0), strength, 0.9f, i == HeartPoints - 1);
             }
         }
 

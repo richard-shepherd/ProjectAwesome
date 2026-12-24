@@ -48,6 +48,8 @@ Tested with a made-up person, then tried by the user on 2026-12-24: "already rea
 - The camera's height and tilt are unknown, so crouching and rising are measured from the usual height over the last 10 s or so. A long crouch will slowly come back up.
 - Points are smoothed by 0.05 s. Each echo in the trail follows the one before by 0.05 s where the person is still, up to 0.12 s where they move fast.
 - Each part has an energy from 0 to 1, taken from its speed: 0 below 0.25 m/s, so that wobble in the tracking does not count, and 1 at 2.4 m/s. It rises in 0.07 s and falls in 0.7 s. It sets how wide, bright and rippling the strands are there, and how strongly the echoes show. If the avatar seems restless or sluggish with the real webcam, tune these first (`AvatarBody`).
+- `AvatarHair` simulates 26 strands with weight and momentum, which fall against the head and shoulders. Length, gravity, lift and drag are at the top of the file. Gravity is about half the real thing, so that ordinary movement makes it fly. Anything that pushes one part of a strand must push back on its neighbours: an early version did not, and its tips whipped about for ever with the head still.
+- The head's tilt is limited, so that bowing below the shoulders does not turn the head upside down.
 - `AvatarStreamers` remembers where the hands and feet have been for 1.2 s, for the ribbons.
 - Keep raw tracking data available for recording (see smoothing, below).
 

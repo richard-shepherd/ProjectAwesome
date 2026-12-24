@@ -28,6 +28,7 @@ namespace ProjectAwesome.App
         private readonly Material _material = LaserLine.NewMaterial(open: true);
         private readonly AvatarBody _body;
         private readonly AvatarStreamers _streamers = new AvatarStreamers();
+        private readonly AvatarHair _hair = new AvatarHair();
         private readonly AvatarLines _lines = new AvatarLines();
         private readonly Copy[] _copies = new Copy[Copies];
         private readonly Copy _glow = new Copy();
@@ -52,6 +53,7 @@ namespace ProjectAwesome.App
             _body.Update(dt);
             _mood.Update(music, _body.Energy, dt);
             _streamers.Update(_body[0], dt);
+            _hair.Update(_body[0], _mood.Flow, dt);
 
             float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
@@ -66,7 +68,7 @@ namespace ProjectAwesome.App
             if (!_body[0].Visible) return;
             _lines.FillGlow(_body[0], _mood);
             Draw(_glow, Distance, InnerGlowHalfWidth, main * InnerGlow, accent * InnerGlow, music, 0, 1);
-            _lines.FillBody(_body[0], _body[2], _streamers, _mood);
+            _lines.FillBody(_body[0], _hair, _streamers, _mood);
             Draw(_copies[0], Distance, GlowHalfWidth, main, accent, music, runners, Runners);
         }
 
