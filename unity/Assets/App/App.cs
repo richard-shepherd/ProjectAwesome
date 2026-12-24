@@ -8,7 +8,8 @@ namespace ProjectAwesome.App
     {
         private RoomView _view;
         private MusicPlayer _music;
-        private IBodySource _body;
+        private HandBody _hands;
+        private HandsOrMouse _body;
         private LaserEffect _lasers;
         private Webcam _webcam;
         private MusicState _state;
@@ -34,13 +35,14 @@ namespace ProjectAwesome.App
                 var room = new Room(settings.roomWidth, settings.roomDepth, settings.roomHeight, settings.eyeHeight);
                 _view = gameObject.AddComponent<RoomView>();
                 _view.Build(room, settings.pixelsPerMetre);
-                _body = new MouseBody(_view);
                 _lasers = new LaserEffect(room);
                 _music = gameObject.AddComponent<MusicPlayer>();
                 _music.Load(settings.LoadTrack(), settings.musicFolder);
                 _webcam = gameObject.AddComponent<Webcam>();
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
+                _hands = new HandBody(_webcam.Pose);
+                _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
             }
             catch (System.Exception e)
             {
@@ -60,6 +62,12 @@ namespace ProjectAwesome.App
         }
 
         private void OnDestroy() => _lasers?.Dispose();
+
+        private string Control()
+        {
+            if (!_body.ByHand) return "mouse";
+            return _hands.Hands == 2 ? "both hands" : _hands.Hands == 1 ? "one hand" : "hands out of sight";
+        }
 
         private void Keys()
         {
@@ -86,11 +94,12 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 420, 350),
-                "Move: the figure follows, and quick movement opens it up\n" +
-                "Hold left and move sideways: spin it\n" +
-                "Hold left and move up or down: more or fewer loops\n" +
-                "Wheel: size\n" +
+            GUI.Label(new Rect(16, 40, 420, 380),
+                "Hands: the figure follows, and quick movement opens it up\n" +
+                "Hands apart or together: size\n" +
+                "Turn them like a steering wheel: spin, and more or fewer loops\n\n" +
+                "Mouse: the figure follows    Wheel: size\n" +
+                "Hold left: sideways for spin, up or down for loops\n" +
                 "Space: leave a copy hanging    Backspace: clear them\n" +
                 "Hold right: look around    Home: face front\n" +
                 "Tab: room or flat view    G: wall guides\n" +
@@ -100,6 +109,7 @@ namespace ProjectAwesome.App
                 "H: hide this\n\n" +
                 $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +
+                $"Control: {Control()}\n" +
                 $"Loops {s.Loops:0.0}  size {s.Size:0.00} m  spin {s.Spin:0.0}  energy {s.Energy:0.00}");
         }
     }

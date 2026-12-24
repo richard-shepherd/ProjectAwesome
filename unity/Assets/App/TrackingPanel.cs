@@ -8,7 +8,7 @@ namespace ProjectAwesome.App
     {
         private enum Show { Picture, FigureOnly, Nothing }
 
-        private const float HeightOfScreen = 0.55f, Sure = 0.5f;
+        private const float HeightOfScreen = 0.3f, Sure = 0.5f;
         private static readonly Color Left = new Color(0.3f, 0.8f, 1), Right = new Color(1, 0.6f, 0.2f), Middle = Color.white;
 
         private Show _show;
@@ -28,7 +28,7 @@ namespace ProjectAwesome.App
             var picture = Webcam.Picture;
             float aspect = picture != null ? (float)picture.width / picture.height : 16 / 9f;
             float height = Screen.height / scale * HeightOfScreen, width = height * aspect;
-            var area = new Rect(Screen.width / scale - width - 16, Screen.height / scale - height - 40, width, height);
+            var area = new Rect(Screen.width / scale - width - 16, Screen.height / scale - height - 60, width, height);
 
             if (_show == Show.Picture && picture != null)
             {
@@ -37,7 +37,7 @@ namespace ProjectAwesome.App
                 GUI.color = Color.white;
             }
             if (Webcam.Pose.Found) DrawFigure(area);
-            GUI.Label(new Rect(area.x, area.yMax + 2, width, 24),
+            GUI.Label(new Rect(area.x, area.yMax + 2, width, 56),
                 $"{Webcam.Status}   {Webcam.PicturesPerSecond:0} pictures and {Webcam.ResultsPerSecond:0} poses a second, " +
                 $"{Webcam.WorkMs:0} ms each, {Webcam.DelayMs:0} ms delay{(Webcam.Pose.Found ? "" : "   Nobody found")}");
         }

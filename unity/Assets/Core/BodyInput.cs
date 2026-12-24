@@ -3,8 +3,8 @@ using System.Numerics;
 namespace ProjectAwesome.Core
 {
     /// <summary>
-    /// What the person is doing, whichever device it came from. The mouse fills this in now, and webcam,
-    /// depth camera and recordings will do the same later, so effects never know which is in use.
+    /// What the person is doing, whichever device it came from. The mouse and the webcam fill this in now, and
+    /// a depth camera and recordings will do the same later, so effects never know which is in use.
     /// </summary>
     public struct BodyInput
     {
@@ -14,6 +14,10 @@ namespace ProjectAwesome.Core
         public float Spread;
         /// <summary>True while the person is holding the effect to reshape it, instead of moving it.</summary>
         public bool Holding;
+        /// <summary>How far the hands have turned about each other since the last reading, in radians. Anticlockwise is positive.</summary>
+        public float Turned;
+        /// <summary>How fast the hands are moving, in any direction: 0 still, 1 fast. A source may leave it at 0.</summary>
+        public float Speed;
     }
 
     public interface IBodySource

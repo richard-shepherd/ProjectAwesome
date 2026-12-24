@@ -117,6 +117,7 @@ namespace ProjectAwesome.App
                         _hasWaiting = false;
                         width = _width; height = _height;
                         pose.Time = _waitingTime;
+                        pose.Aspect = (float)width / height;
                         if (picture == null || picture.Length != width * height)
                         {
                             if (pin.IsAllocated) pin.Free();

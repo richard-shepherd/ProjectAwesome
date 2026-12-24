@@ -27,11 +27,16 @@ Leaning towards the plugin, with Unity's sample as the fallback. To be settled b
 - That webcam gave only 15 pictures a second, though it offers 30 at 1280 x 720. Probably it slows down in low light: at that size its uncompressed format offers 10, so a slow USB connection does not explain it. Not confirmed. More light is the first thing to try.
 - MediaPipe smooths the points itself between pictures, so they are not truly raw.
 
-## What step 1.2 needs from the code (Claude's notes, 2026-12-24)
+## How the hands control the lasers (2026-12-24)
 
-- (Body points and confidence now exist in `BodyPose`, but `BodyInput` does not use them yet.) `BodyInput` in `unity/Assets/Core/BodyInput.cs` holds only one pointing direction, how far apart the hands are, and whether the person is holding the effect. Two hands and the avatar need more: body points, with the tracker's confidence in each.
-- The mouse and keyboard should go on working beside the webcam, for testing.
-- With the mouse, holding the button switches between moving a figure and reshaping it. What does that job with two hands is not settled.
+- `HandBody` in the core turns the wrists into a `BodyInput`. `HandsOrMouse` lets the mouse work beside it.
+- Everything is measured from the shoulders in shoulder widths, in the picture and not in estimated depth. So distance from the camera should not matter, and hips and legs can be out of sight.
+- A lost hand fades out of control instead of jumping. If both are lost, the figure stays where it was left.
+- Light smoothing only (0.04 s, and 0.06 s more in the figure), because the user saw very little jitter.
+- Pointing is limited at the sides so that the figure stays on one monitor. This must change for the real room.
+
+## Still needed from the code for step 1.2
+
 - The `LaserLine` shader draws closed loops only. An avatar of laser lines needs open lines, so the shader needs a small extension.
 - Keep raw tracking data available for recording (see smoothing, below).
 

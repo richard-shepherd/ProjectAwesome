@@ -86,6 +86,7 @@ namespace ProjectAwesome.Core
         private const float FollowSeconds = 0.06f, SizeSeconds = 0.12f, LoopsSeconds = 0.1f;
         private const float EnergyRise = 0.08f, EnergyFall = 1.2f, FullEnergySpeed = 3f;
         private const float RestSpin = 0.25f, SpinSettleSeconds = 5f, SpinPerTurn = 5f, MaxSpin = 9f, SwirlPerTurn = 0.35f;
+        private const float TurnRise = 0.08f, TurnFall = 0.6f, SlowTurn = 0.5f, SureTurn = 2f, LoopsPerWinding = 3f;
         private const float LoopsPerTurn = 9f, MinSize = 0.25f, MaxSize = 1.5f;
 
         private SpirographState _s;
@@ -109,7 +110,7 @@ namespace ProjectAwesome.Core
             _pointing = body.Pointing;
             float speed = (float)Math.Sqrt(turn * turn + lift * lift) / dt;
 
-            float energy = Math.Min(1, speed / FullEnergySpeed);
+            float energy = Math.Min(1, Math.Max(speed / FullEnergySpeed, body.Speed));
             _s.Energy += (energy - _s.Energy) * Maths.Follow(dt, energy > _s.Energy ? EnergyRise : EnergyFall);
 
             if (body.Holding)
@@ -125,11 +126,23 @@ namespace ProjectAwesome.Core
                 float rest = _s.Spin < 0 ? -RestSpin : RestSpin;
                 _s.Spin += (rest - _s.Spin) * Maths.Follow(dt, SpinSettleSeconds);
             }
+            Wind(body.Turned, dt);
             _s.Spin = Math.Clamp(_s.Spin, -MaxSpin, MaxSpin);
             _s.Loops += (_loopsTarget - _s.Loops) * Maths.Follow(dt, LoopsSeconds);
             _s.Size += (SizeFor(body.Spread) - _s.Size) * Maths.Follow(dt, SizeSeconds);
             Animate(ref _s, music, dt);
             return _s;
+        }
+
+        /// <summary>Turning the hands about each other spins the figure, and winds loops on (clockwise) or off.</summary>
+        private void Wind(float turned, float dt)
+        {
+            _loopsTarget = Math.Clamp(_loopsTarget - turned * LoopsPerWinding, Spirograph.MinLoops, Spirograph.MaxLoops);
+            float rate = turned / dt;
+            float grip = Maths.Smooth((Math.Abs(rate) - SlowTurn) / (SureTurn - SlowTurn));
+            // The spin catches up with the hands at once, but lets go of them slowly, so a flick carries on.
+            bool slowing = rate * _s.Spin > 0 && Math.Abs(rate) < Math.Abs(_s.Spin);
+            _s.Spin += (rate - _s.Spin) * grip * Maths.Follow(dt, slowing ? TurnFall : TurnRise);
         }
 
         /// <summary>Keeps a figure alive that nobody is controlling.</summary>

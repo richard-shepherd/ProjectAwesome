@@ -437,4 +437,7 @@ Claude's view (not agreed):
 - The user chose webcam tracking, starting with the MediaPipe plugin, and asked for the external webcam to be used (decision 47).
 - Claude suggested three parts, with the user trying each: a stick figure that follows him, the hands shaping the lasers, then a crude avatar of laser lines. He said to start.
 - The first part is written and tested. Results in [tracking.md](tracking.md).
-- Next: the user tries the stick figure, at the distance and in the light he will use.
+- He tried the stick figure sitting down with the laptop on his lap. It works, with very little jitter on the hand and arms. He asked for the hands to shape the lasers next.
+- That is written and tested, on a simulated person and briefly with the live webcam. How the hands map to the figure is Claude's first attempt, in [platform.md](platform.md).
+- Next: he tries it. Then the third part, a crude avatar of laser lines.
+- Still to hear: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.

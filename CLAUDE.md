@@ -8,7 +8,7 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). Its first part, a stick figure that follows him, is written and tested, and waits for him to try it. The hands do not shape the lasers yet. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). The first part, a stick figure that follows him, works for him. The second, his hands shaping the lasers, is written and tested, and waits for him to try it. The third is a crude avatar of laser lines. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 

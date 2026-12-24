@@ -4,7 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- Does the stick figure follow the user well enough, at the distance and in the light he will use?
+- Do the hand controls feel right (listed in [platform.md](platform.md))? Do they still work standing further back? So far the user has tried the tracking sitting down, with the laptop on his lap.
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
 ## Setting
@@ -31,7 +31,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ### To settle by trying them out
 
-- How should the controls for the spirograph figures map to two real hands? (With the mouse the user felt in control, but found it a bit unnatural, and expects body gestures to be better. The controls are in [platform.md](platform.md).)
+- How should the controls for the spirograph figures map to two real hands? (Claude's first attempt is written, see [platform.md](platform.md). With the mouse the user felt in control, but found it a bit unnatural, and expects body gestures to be better.)
+- What gesture leaves a copy of a figure hanging? (Only the space bar does so far.)
 - Do the colours and brightness suit each section of "I Feel Love", and is it anything like the planetarium show? (Asked, not yet answered.)
 - How long do figures left hanging stay? (For now, until there are more than six.)
 - Which gestures, and what does each do? (Starter set in [discussion.md](discussion.md).)
@@ -53,7 +54,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Which tracking devices, how many, where to place them, and is the latency good enough?
 - Which depth camera to buy for stage 2, and at what price?
-- Is the MediaPipe plugin good enough to keep, or should Unity's own version be tried? (It passed Claude's tests, see [tracking.md](tracking.md). The user has yet to try it.)
+- Is the MediaPipe plugin good enough to keep, or should Unity's own version be tried? (The user finds it works, with very little jitter in the hands and arms. Not yet tried standing back. See [tracking.md](tracking.md).)
 - If someone else walks in, how does the system decide who the performer is?
 - Are simple hand shapes enough, or are precise fingers essential?
 - How reliably can facing direction be detected, especially facing away from the sensor?

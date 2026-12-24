@@ -42,6 +42,8 @@ namespace ProjectAwesome.Core
         public bool Found;
         /// <summary>When the picture reached us, in seconds.</summary>
         public double Time;
+        /// <summary>The picture's width divided by its height.</summary>
+        public float Aspect = 1;
 
         public BodyPoint this[BodyPart part] => Points[(int)part];
 
@@ -58,6 +60,7 @@ namespace ProjectAwesome.Core
         {
             Found = other.Found;
             Time = other.Time;
+            Aspect = other.Aspect;
             other.Points.CopyTo(Points, 0);
         }
     }

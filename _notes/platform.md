@@ -50,7 +50,18 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 ## Controls
 
-| Control | What it does |
+The hands (Claude's first attempt, to be tuned by trying it):
+
+| Hands | What they do |
+|---|---|
+| Move both | The figure follows the point midway between them; quick movement opens up its loops |
+| Apart or together | Size |
+| Turn them like a steering wheel | Spin, and more loops (clockwise) or fewer. A flick keeps spinning |
+| Only one in sight | The figure follows it, and keeps its size |
+
+The mouse takes over whenever it is used, and hands control back after 1.5 s. The numbers to tune are at the top of `HandBody.cs` and `SpirographController`.
+
+| Mouse and keyboard | What it does |
 |---|---|
 | Move the mouse | The figure follows; quick movement opens up its loops |
 | Hold left, sideways | Spin |
