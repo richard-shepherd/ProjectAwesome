@@ -474,3 +474,8 @@ Claude's suggestion (not agreed): start with making it more alive. It is closest
 - Not known: whether he tried it sitting or standing further back.
 - Not tried, as far as we know: the laptop closed, and unplugging the external webcam.
 - Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+
+## Session 9: 2026-12-24
+
+- The user reported that he has also tried it standing up, further from the webcam: "really good". It worked much better than sitting down, and really felt like he was in control. He did not say how the avatar's legs looked.
+- He has not yet answered what to change first about the avatar (the options are in session 8). Claude asked again.

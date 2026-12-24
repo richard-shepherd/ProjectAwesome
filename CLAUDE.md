@@ -8,7 +8,7 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). All three parts are built and he has tried them: a stick figure follows him, and his hands shape the lasers, which he says feels great and much better than the mouse. The third, a crude avatar of laser lines that moves with him, he calls already really good, with definitely more to do. Next: ask him what to change first (he was offered four options at the end of session 8 and has not answered), and do that before starting petals (step 1.3). See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). All three parts are built and he has tried them: a stick figure follows him, and his hands shape the lasers, which he says feels great and much better than the mouse. The third, a crude avatar of laser lines that moves with him, he calls already really good, with definitely more to do. Standing up, further from the webcam, works much better than sitting down, and he really feels in control. Next: ask him what to change first (he was offered four options at the end of session 8 and has not answered), and do that before starting petals (step 1.3). See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 

@@ -36,6 +36,7 @@ The plugin is in use, and works well so far. Unity's sample remains the fallback
 - Pointing is limited at the sides so that the figure stays on one monitor. This must change for the real room.
 
 - The user tried it on 2026-12-24: "It works and feels great - already so much better than the mouse."
+- He has also tried it standing up, further from the webcam: much better than sitting down, and "it really felt like I was in control". (Claude's view: judge changes standing back from now on.)
 
 ## How the avatar follows the body (2026-12-24)
 

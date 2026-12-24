@@ -6,7 +6,6 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - The avatar of laser lines (decision 48): what more does the user want from it, and what first: how it looks, how it moves, how alive it is, or how it relates to the figure? (He says there is definitely more to do. Asked at the end of session 8, not yet answered. The options and Claude's suggestion are in [discussion.md](discussion.md).)
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
-- Do the hand controls also work standing further back? As far as we know the user has only tried them sitting down. The same goes for the avatar, whose legs only show from there.
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
 ## Setting
@@ -56,7 +55,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Which tracking devices, how many, where to place them, and is the latency good enough?
 - Which depth camera to buy for stage 2, and at what price?
-- Is the MediaPipe plugin good enough to keep, or should Unity's own version be tried? (It is in use, and the user is happy with it so far. Not yet tried standing back. See [tracking.md](tracking.md).)
+- Is the MediaPipe plugin good enough to keep, or should Unity's own version be tried? (It is in use, and the user is happy with it so far. It works much better standing back than sitting down. See [tracking.md](tracking.md).)
 - If someone else walks in, how does the system decide who the performer is?
 - Are simple hand shapes enough, or are precise fingers essential?
 - How reliably can facing direction be detected, especially facing away from the sensor?
