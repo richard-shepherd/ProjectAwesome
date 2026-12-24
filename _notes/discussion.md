@@ -516,5 +516,6 @@ His response to the hair: "looks great". He is sure we will spend a lot of time 
   - The drawn eyes, brows, nose and mouth are gone. Only a very faint shade at the eyes and light down the nose remain, hard to make out from a distance.
   - The waist and hips are nearly straight and the shoulders a little broader, because the body shape looked female as well.
   - The mane is about shoulder length, still loose and swept to one side.
+- He suggested that we may want male and female versions of each avatar. This is for later, not now, and is not decided. It is in [open-questions.md](open-questions.md). (Claude's view, not agreed: it fits with the later stage when each avatar is refined. For the petal avatar, the differences so far are a few numbers for the body shape, the hair length and how clear the face is.)
 - He has not said whether moving to shed petals and being still to gather them feels right.
 - Next: his reaction, then the transitions. What to ask him is at the top of [open-questions.md](open-questions.md).

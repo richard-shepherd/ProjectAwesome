@@ -25,6 +25,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Besides the music (decision 35), what can make one avatar change into another: a gesture, the menu, a change of world?
 - How do music-led transformations (decision 35) fit with the avatar being the person's choice (decision 23)?
+- For later, not now: should each avatar have male and female versions? (The user's idea, 2026-12-24: "we may want to".) The petal avatar is unisex for now (decision 53). If so, how does the person choose, and does a unisex version stay as well?
 - For the "seeing yourself" avatar, how to get a good image in a dark room?
 - How is the avatar summoned and dismissed (decision 41; crossing the arms is one suggestion, but it also lights the fire), and does it gather when the person is still? The balance between avatar and room effects needs judging in a real room, not only on a monitor.
 - Where does the avatar appear? Everywhere, or where the person is facing (user likes this, undecided)?

@@ -13,7 +13,7 @@ Status: **agreed by the user** (decisions 21, 28 and 44). Coding started on 2026
 
 Before stage 2, research depth cameras and prices properly. Suggested spending order: one tracking device, more if testing shows gaps, then projectors and a more powerful computer.
 
-Each world's avatar gets a lot of refinement at a later stage, to make it "extra awesome" (the user, 2026-12-24). Until then, good is enough. Which stage is not settled.
+Each world's avatar gets a lot of refinement at a later stage, to make it "extra awesome" (the user, 2026-12-24). Until then, good is enough. Which stage is not settled. Male and female versions of each one are a possibility to consider then (see [open-questions.md](open-questions.md)).
 
 Later: dancing animals, more people, larger venues. Much later: the body as a musical instrument.
 
