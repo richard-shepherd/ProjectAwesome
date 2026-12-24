@@ -48,7 +48,9 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not. For the hands, the added script switched off `Webcam` and filled in its `Pose` with made-up points. Taking the `_webcam.Begin(settings)` call out of the copy's `App.cs` is simpler, and the camera is then never opened. Do not save pictures from the real webcam.
 - What worked well for the avatar (session 9), with the added script not kept: a made-up dancer who fills in `Webcam.Pose` every frame, before `App` runs, and changes between standing still, swaying, dancing, circling the head and sitting with the legs unseen. It skips to different sections with `MusicPlayer.Skip`, mutes the sound with `AudioListener.volume`, saves a few pictures, then turns off vertical sync to measure the frame rate. Once the copy has been built, building it again takes about 15 s, so changes can be judged by eye quickly. The tests can run at the same time.
 - In session 11 the added script read a list of steps from a file (skip to a time, how to dance, wait, save a picture, measure the frame rate). Different tests then needed no new build, and two could run side by side. Copy `Resources` as well as the scripts, or the copy keeps an old shader and draws nothing.
-- In session 12, three copies of the app ran side by side, one for each change in the song, and all the pictures took 50 s.
+- In session 12, three copies of the app ran side by side, one for each change in the song, and all the pictures took 50 s. Measure the frame rate with one copy running alone. Colours and timings can be tried without a new build, by replacing the track file in the built app's `a_Data/StreamingAssets/tracks`. To catch a short event such as the burst, the added script waited for it and then saved pictures at 0, 0.15, 0.35, 0.7 and 2 s.
+- New scripts need the `.meta` files that Unity makes for them. Copy those back from the temporary copy, and commit them.
+- The core tests take about 25 s in all, mostly `ChangeTests`, `PetalTests` and `WindTests`. After one build, running those classes separately at the same time (`--no-build --filter`) takes under 10 s.
 - The same method served for the petals (session 10). Enlarging the head about four times showed faults that the whole picture hid. Judge by eye at both sizes, in warm and cool sections, and both still and dancing.
 - Python on the laptop has no image library, so the raw pictures were turned into PNG files with its own `zlib`.
 - The project leaves out Unity's modules for screenshots and PNG files, so an added script must use `ReadPixels`, save the raw bytes and convert them outside Unity.
@@ -72,11 +74,11 @@ The mouse takes over whenever it is used, and hands control back after 1.5 s. Th
 
 | Mouse and keyboard | What it does |
 |---|---|
-| Move the mouse | The figure follows; quick movement opens up its loops |
+| Move the mouse | The figure follows; quick movement opens up its loops. Once it has turned to petals, the mouse is wind |
 | Hold left, sideways | Spin |
 | Hold left, up or down | More or fewer loops |
 | Wheel | Size, standing in for how far apart the hands are |
-| Space / Backspace | Leave a copy hanging / clear the copies |
+| Space / Backspace | Leave a copy hanging (not while the figure is petals) / clear the copies |
 | Hold right / Home | Look around / face front |
 | Tab / G / H | Room or flat view / wall guides / help text |
 | Left, Right / P | Skip 10 s / pause |

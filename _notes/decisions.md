@@ -299,6 +299,8 @@ The user agreed to Claude's outline, to be judged by trying it:
 - On "I Feel Love": lasers at first, with a few stray petals from verse 1; petals at 1:35; lasers at 1:54; petals at 2:51; blown away at 3:17; gathering slowly from 4:13, fullest at 5:01; scattering for good at 5:27. A few big changes, not one with every phrase.
 - Order: the petal avatar with a key to switch; then the transitions, first on the key and then with the music; then the hands as wind. He tries each part.
 
+**Since refined:** all of it is built. Colours are now in decisions 56, 57 and 59, the change of the laser figure in 58, and the timing in 60: petals start to gather about 5.5 s before the first "love" of choruses 1 and 2.
+
 ## 52. Fewer petals, and hair and a face that are not dog-like (2026-12-24)
 
 The petal avatar should have fewer petals, because it looked too solid and tightly packed. Its hair looked like a spaniel's ears, and its face was a bit dog-like too, so both should change.

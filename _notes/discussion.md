@@ -559,17 +559,17 @@ Noticed, and left alone: between the gold or orange sections and the blue ones, 
 - **The first showing to someone else.** His daughter had a go, was "fairly blown away", and kept saying how awesome it was.
 - **Being in it is what makes the difference.** Watching is fine and fairly cool, but nothing amazing for the moment, especially on a monitor. This supports decision 26. (Claude's view, not agreed: judge changes by how they feel to do, not by how they look to a watcher, and let new people have a go straight away.)
 - An aside from him: the build-up shows that it will be good to have other things going on, maybe in addition to the things the person controls. In [open-questions.md](open-questions.md).
-- His main point was colour: decisions 56 and 57. Both are done, and **he has not seen them yet**.
+- His main point was colour: decisions 56 and 57. Both were done at once, and he tried them later in the session (below).
 - Tested with a made-up person, swaying, through all three changes to petals and back. The webcam was not used.
 
 Claude's choices, to be judged by the user:
 
 - Petals have colours of their own, which they wear from the first loose one until the last has blown away. When they leave, they keep their colours, and the light they uncover is already in its new ones.
 - Verse 1 and the break after chorus 1 now have a blue avatar and a gold figure, and chorus 1 a pink avatar and a blue figure. The gold figure wanders into lime green at times.
-- Choruses 2 and 3 keep their blue petals, which now build up in blue. He only asked for the first to change.
-- The petals no longer turn green between warm and blue sections. The light avatar still does for a moment in places.
+- Choruses 2 and 3 kept their blue petals at this point. (Changed later in the session, decision 59.)
+- The petals no longer turn green between warm and blue sections. The light avatar still did for a moment in places. (Also changed later.)
 
-The user tried the new colours: "it looks so much better now", and the petals turning into the avatar feel right. He would prefer natural petal colours in the other transitions too (decision 59). Claude reminded him what the wind was, and he asked whether the laser figure could break up into petals first (decision 58). He said to go ahead with both. Both are built, and **he has not tried them yet**.
+The user tried the new colours: "it looks so much better now", and the petals turning into the avatar feel right. He would prefer natural petal colours in the other transitions too (decision 59). Claude reminded him what the wind was, and he asked whether the laser figure could break up into petals first (decision 58). He said to go ahead with both. Both were built, and he tried them later in the session (below).
 
 Claude's choices, to be judged by the user:
 
@@ -582,7 +582,7 @@ Claude's choices, to be judged by the user:
 - The avatar's own loose petals are carried by the wind too.
 - The other colours were moved to suit: verse 2 has a violet avatar and a green figure, verse 3 a gold avatar and a blue-violet figure, and the ending a blue avatar and an orange figure. The avatar no longer turns green anywhere, in light or petals, and a test checks it.
 
-Tested with a made-up person swaying, sweeping, circling and dancing. The webcam was not used, so how the wind feels is unknown.
+Tested with a made-up person swaying, sweeping, circling and dancing. The webcam was not used.
 
 The user tried the wind and the burst:
 
@@ -598,5 +598,8 @@ Asked, not answered: whether the wind is now right, the new petal colours, the f
 ### Where things stand
 
 - Petals, step 1.3, are done. Everything is committed, and the user does the pushing.
-- Next: step 1.4 of [plan.md](plan.md), painting. Start with an outline for him to agree to, as with the avatar and the petals.
+- Next: step 1.4 of [plan.md](plan.md), painting. Claude offered to write an outline for him to agree to, as with the avatar and the petals, and asked whether he already has a picture of it in mind. He has not answered yet.
+- Read before writing it: decision 26 (with his own example of painting flowers) and decisions 36, 38 and 41 in [decisions.md](decisions.md); "Painting and creative control" in session 1, above; and the questions about painting in [open-questions.md](open-questions.md).
+- Where painting would start in the code: `BodyInput.Left` and `Right` say where each hand points, and the mouse is a right hand. `Room.TryHit` turns a direction into a place on a wall or the ceiling. Hands already shape the laser figure, or make wind once it has burst, so the outline must say when they paint instead.
+- To bear in mind: the busiest moment, petals gathering, leaves room for only a little more work each frame (below).
 - Without the webcam, it averaged 94 frames a second while petals gathered, 143 while they were stirred and 93 while they left. Not measured with it.
