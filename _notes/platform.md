@@ -38,19 +38,20 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 ## Running Unity (from the first run, 2026-12-23)
 
+- On a fresh copy of the repo, run `tools/get-mediapipe.ps1` first (it is already done on the user's laptop).
 - To run it: open the project from the Hub and press Play (an empty scene is fine). To set the Hub up again, locate the editor on the Installs page, then add `D:\code\ProjectAwesome\unity` on the Projects page.
 - To make it bigger: choose Play Maximized in the Game tab's dropdown before pressing Play, or double-click the Game tab. Unity's toolbar stays visible. True full screen needs a built app, which does not exist yet.
 - To build an app: the project has no scene and no build script, and a build needs both. In the temporary copy, a short editor script made an empty scene and called `BuildPipeline.BuildPlayer`, which worked. The app finds the music through `settings.json`, so the song need not be copied.
 - The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
 - To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
-- To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not.
+- To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not. For the hands, the added script switched off `Webcam` and filled in its `Pose` with made-up points. Do not save pictures from the real webcam.
 - Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.
-- To compile without Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders.
-- The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. A built copy used the NVIDIA card. The editor itself has not been checked.
+- To compile without Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders. Used before the MediaPipe plugin was added; it would now need the plugin's scripts and libraries as well.
+- The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. A built copy used the NVIDIA card. So did the editor, when run in batch mode. The editor's own window has not been checked.
 
 ## Controls
 
-The hands (Claude's first attempt, to be tuned by trying it):
+The hands (Claude's first attempt; the user says it feels great):
 
 | Hands | What they do |
 |---|---|

@@ -8,13 +8,13 @@ Claude writes the code and the user directs.
 
 The user gave the instruction to start coding on 2026-12-23. Follow the order in [_notes/plan.md](_notes/plan.md), one step at a time, and let the user try each step before moving on.
 
-**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). The first part, a stick figure that follows him, works for him. The second, his hands shaping the lasers, is written and tested, and waits for him to try it. The third is a crude avatar of laser lines. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
+**Where things stand (2026-12-24):** step 1.1 is done, and the user chose webcam tracking next (step 1.2). Two of its three parts are done: a stick figure follows him, and his hands shape the lasers, which he says feels great and much better than the mouse. Next is the third part, a crude avatar of laser lines that moves with him, not yet started. See the end of [_notes/discussion.md](_notes/discussion.md). Keep this paragraph current.
 
 ## Code
 
 - `unity/`: the Unity project (6000.3.31f1, built-in render pipeline). Everything is created from code when Play is pressed, so no scene setup is needed.
   - `Assets/Core/`: room geometry, music timeline, body input and effect logic. Plain C#, and must not reference Unity.
-  - `Assets/App/`: the Unity layer (cameras, drawing, sound, mouse and keyboard).
+  - `Assets/App/`: the Unity layer (cameras, drawing, sound, webcam tracking, mouse and keyboard).
   - `Assets/StreamingAssets/`: `settings.json` (music folder, room size, webcam) and `tracks/` (one analysis file per song).
 - `tools/get-mediapipe.ps1`: fetches the body tracking plugin and its models, which are not in the repo. The project does not compile without them.
 - `tests/Core.Tests/`: run with `dotnet test tests/Core.Tests`.

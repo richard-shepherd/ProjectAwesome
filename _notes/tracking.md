@@ -5,7 +5,7 @@ Researched by web search on 2026-12-22. The MediaPipe plugin was installed and t
 ## Webcam tracking is feasible
 
 - Google MediaPipe Pose estimates 33 body points in 3D from an ordinary camera, tracks one person by default, and can optionally output a body outline (mask). https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
-- The development laptop has an integrated webcam.
+- The user has two webcams, the laptop's own and an external one. We use the external one (decision 47).
 
 Two ways to use it in Unity:
 
@@ -14,7 +14,7 @@ Two ways to use it in Unity:
 | Community MediaPipe plugin, v0.16.3 was the newest seen. https://github.com/homuler/MediaPipeUnityPlugin | Offers more MediaPipe features, including Holistic (body, hands and face) | Windows support described as experimental; ready-made version uses the CPU only, though that leaves the graphics card free for effects |
 | Unity's own BlazePose sample, for Unity 6. https://huggingface.co/unity/inference-engine-blaze-pose | Published by Unity, runs inside Unity | Body points only as far as confirmed; no hands, outline or webcam sample confirmed |
 
-Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial in step 1.2.
+The plugin is in use, and works well so far. Unity's sample remains the fallback, and has not been tried.
 
 ## The plugin in our project (tested 2026-12-24)
 
@@ -35,9 +35,14 @@ Leaning towards the plugin, with Unity's sample as the fallback. To be settled b
 - Light smoothing only (0.04 s, and 0.06 s more in the figure), because the user saw very little jitter.
 - Pointing is limited at the sides so that the figure stays on one monitor. This must change for the real room.
 
-## Still needed from the code for step 1.2
+- The user tried it on 2026-12-24: "It works and feels great - already so much better than the mouse."
 
-- The `LaserLine` shader draws closed loops only. An avatar of laser lines needs open lines, so the shader needs a small extension.
+## For the avatar of laser lines, the rest of step 1.2 (Claude's notes)
+
+- The `LaserLine` shader draws closed loops only. An avatar needs open lines, so the shader needs a small extension.
+- `BodyPose.Bones` lists the lines of the stick figure. `TrackingPanel` fades those with low confidence, which the avatar will need to do too.
+- `BodyPoint.Metres` is measured from the hips, so it may be poor when they are out of sight, as when sitting. `HandBody` avoids this by using `Picture`, measured from the shoulders.
+- Poses arrive about 15 times a second, so the avatar's points need smoothing between them, as `HandBody` does for the hands.
 - Keep raw tracking data available for recording (see smoothing, below).
 
 ## Limits of the webcam stage
@@ -46,7 +51,7 @@ Leaning towards the plugin, with Unity's sample as the fallback. To be settled b
 - Depth is estimated from a flat image, so left/right and up/down should be better than towards/away.
 - The person must face the camera and stand far enough back for their arms to stay in view.
 - Painting uses the hand's position in the picture, not true pointing at a wall.
-- Delay is unknown until measured.
+- The camera's own delay is unknown until measured. The rest is given above.
 
 ## Principle
 

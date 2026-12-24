@@ -439,5 +439,11 @@ Claude's view (not agreed):
 - The first part is written and tested. Results in [tracking.md](tracking.md).
 - He tried the stick figure sitting down with the laptop on his lap. It works, with very little jitter on the hand and arms. He asked for the hands to shape the lasers next.
 - That is written and tested, on a simulated person and briefly with the live webcam. How the hands map to the figure is Claude's first attempt, in [platform.md](platform.md).
-- Next: he tries it. Then the third part, a crude avatar of laser lines.
-- Still to hear: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+- He tried it: "It works and feels great - already so much better than the mouse." He stopped there because it was late, and would like to carry on tomorrow in a new session.
+
+### Where things stand at the end of session 7
+
+- Two of the three parts of step 1.2 are done. Everything is committed, and the user does the pushing.
+- Next: the third part, a crude avatar of laser lines. Notes for it are in [tracking.md](tracking.md), and what needs settling is at the top of [open-questions.md](open-questions.md).
+- Not tried yet: standing further back, the laptop closed, and unplugging the external webcam.
+- Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.

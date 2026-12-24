@@ -146,7 +146,7 @@ The starter set in [discussion.md](discussion.md) is generally good, but the use
 
 ## 28. Webcam tracking in stage 1 (2026-12-22)
 
-Stage 1 includes simple, crude body tracking from the laptop's webcam, with painting onto the monitor. This was the user's idea. A depth camera replaces the webcam in stage 2.
+(The webcam is now the external one, see decision 47.) Stage 1 includes simple, crude body tracking from the laptop's webcam, with painting onto the monitor. This was the user's idea. A depth camera replaces the webcam in stage 2.
 
 **Reason:** it makes even the first version feel more like the real thing, and tests the experience before any hardware is bought.
 
