@@ -174,12 +174,39 @@ public class ChangeTests
         s.Run(12, each: Step);
         Assert.InRange(began - formed, 0.1f, 0.75f);
         Assert.InRange(beat - Math.Floor(beat), 0, 0.05);
-        Assert.InRange(over - began, 0.2f, 0.5f);
+        Assert.InRange(over - began, 0.1f, 0.25f); // rapidly
         // From the start of the change, in all.
         Assert.InRange(began - 1, energy > 0 ? 1.5f : 4, energy > 0 ? 5 : 9.5f);
         s.Want(0);
         s.Run(8, each: Step);
         Assert.Equal(0, figure.Share);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(0.5f)]
+    [InlineData(1)]
+    public void The_avatar_is_whole_in_time_for_a_burst_the_music_asks_for(float energy)
+    {
+        const float notice = 5.55f; // as for the choruses of "I Feel Love"
+        var s = new Stander { Energy = energy };
+        var figure = new FigureBreak();
+        float formed = 0, began = 0, over = 0, left = notice;
+        void Step()
+        {
+            left -= Dt;
+            s.Music.BurstIn = left;
+            figure.Update(s.Change.Wish, s.Petals.Formed, s.Music, Dt);
+            if (formed == 0 && s.Petals.Formed >= 0.98f) formed = left;
+            if (began == 0 && figure.Share > 0) began = left;
+            if (over == 0 && figure.Share >= 1) over = left;
+        }
+        s.Music.BurstIn = left;
+        s.Want(1);
+        s.Run(8, each: Step);
+        Assert.InRange(began, -0.03f, 0.001f);
+        Assert.InRange(began - over, 0.1f, 0.25f);
+        Assert.True(formed > 0.1f, $"formed {formed} s before the burst");
     }
 
     [Fact]

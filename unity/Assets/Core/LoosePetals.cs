@@ -14,10 +14,10 @@ namespace ProjectAwesome.Core
     {
         // To be tuned by eye. Metres and seconds.
         public const int Count = 1500;
-        private const float ShortestHeld = 0.05f, LongestHeld = 0.3f, BlossomSeconds = 0.1f, GentleBurst = 1, SuddenBurst = 4;
+        private const float ShortestHeld = 0.03f, LongestHeld = 0.16f, BlossomSeconds = 0.07f, GentleBurst = 1, SuddenBurst = 4;
         private const float RingInner = 2.0f, RingOuter = 3.2f, RingBottom = 0.3f, RingTop = 3.1f;
         private const float FrontShare = 0.75f, FrontHalfAngle = 1.05f; // most stay where the person faces
-        private const float HomePull = 0.45f, FastestHome = 0.5f, DepthPull = 0.9f, Flutter = 0.16f;
+        private const float HomePull = 0.45f, FastestHome = 0.5f, DepthPull = 0.9f, EdgePush = 9, Flutter = 0.16f;
         private const float QuickToFollow = 0.12f, SlowToFollow = 0.45f, FastestStart = 2.5f;
         private const float GentleWind = 0.9f, SuddenWind = 2.6f, WindSeconds = 0.7f, ShortestAway = 1.8f, LongestAway = 4.2f, FadeSeconds = 1.4f;
         private const float LongestStep = 1 / 30f, EyeDistance = AvatarPetals.EyeDistance;
@@ -206,8 +206,8 @@ namespace ProjectAwesome.Core
                 Flutter * MathF.Sin(1.3f * _time + phase + 2 * p.Place.Y),
                 gust.Y + 0.7f * Flutter * MathF.Sin(1.9f * _time + 2.3f * phase),
                 0.5f * Flutter * MathF.Cos(1.1f * _time + 1.7f * phase));
-            wanted += outwards * (DepthPull * (p.HomeOut - r));
-            wanted.Y += 3 * (Math.Max(0, RingBottom - p.Place.Y) - Math.Max(0, p.Place.Y - RingTop));
+            wanted += outwards * (DepthPull * (p.HomeOut - r) + EdgePush * (Math.Max(0, RingInner - r) - Math.Max(0, r - RingOuter)));
+            wanted.Y += EdgePush * (Math.Max(0, RingBottom - p.Place.Y) - Math.Max(0, p.Place.Y - RingTop));
 
             if (p.Stage == Stage.Leaving)
             {

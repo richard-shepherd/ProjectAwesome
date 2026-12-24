@@ -30,6 +30,11 @@ namespace ProjectAwesome.Core
         public float body;
         /// <summary>The share of the other petals that drift about the room, from 0 to 1.</summary>
         public float air;
+        /// <summary>
+        /// When the laser figure bursts into petals, in seconds. The avatar hurries, if it must, to be whole by then.
+        /// With 0, the figure goes as soon as the avatar is whole.
+        /// </summary>
+        public float burst;
     }
 
     [Serializable]
@@ -75,6 +80,8 @@ namespace ProjectAwesome.Core
         public float Petals, PetalGoal;
         /// <summary>The share of the other petals that should be drifting about the room.</summary>
         public float PetalAir;
+        /// <summary>Seconds until the laser figure should burst into petals, less than 0 afterwards. Null when the music does not say.</summary>
+        public float? BurstIn;
     }
 
     public sealed class TrackTimeline
@@ -94,6 +101,9 @@ namespace ProjectAwesome.Core
             for (int i = 1; i < _cues.Length; i++)
                 if (_cues[i].at < _cues[i - 1].at + _cues[i - 1].over || _cues[i].at <= _cues[i - 1].at)
                     throw new ArgumentException("Petal cues must be in time order, each ending before the next begins.");
+            for (int i = 0; i < _cues.Length; i++)
+                if (_cues[i].burst != 0 && (_cues[i].burst < _cues[i].at + _cues[i].over || (i + 1 < _cues.Length && _cues[i].burst >= _cues[i + 1].at)))
+                    throw new ArgumentException("A burst must come after its petals have been called, and before the next cue.");
             _track = track;
         }
 
@@ -110,7 +120,7 @@ namespace ProjectAwesome.Core
             float wander = AvatarWander * (float)Math.Sin(time * 0.23f);
             float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + wander;
             float petalHue = Maths.LerpHue(before.petalHue, now.petalHue, blend) + wander;
-            var (petals, petalGoal, air) = PetalsAt(time);
+            var (petals, petalGoal, air, burstIn) = PetalsAt(time);
             return new MusicState
             {
                 Time = time,
@@ -126,19 +136,21 @@ namespace ProjectAwesome.Core
                 Section = now,
                 Petals = petals,
                 PetalGoal = petalGoal,
-                PetalAir = air
+                PetalAir = air,
+                BurstIn = burstIn
             };
         }
 
-        private (float body, float goal, float air) PetalsAt(float time)
+        private (float body, float goal, float air, float? burstIn) PetalsAt(float time)
         {
             int i = -1;
             while (i + 1 < _cues.Length && time >= _cues[i + 1].at) i++;
-            if (i < 0) return (0, 0, 0);
+            if (i < 0) return (0, 0, 0, null);
             var now = _cues[i];
             float t = now.over > 0 ? Math.Min(1, (time - now.at) / now.over) : 1;
             float bodyBefore = i > 0 ? _cues[i - 1].body : 0, airBefore = i > 0 ? _cues[i - 1].air : 0;
-            return (Maths.Lerp(bodyBefore, now.body, t), now.body, Maths.Lerp(airBefore, now.air, t));
+            return (Maths.Lerp(bodyBefore, now.body, t), now.body, Maths.Lerp(airBefore, now.air, t),
+                now.burst > 0 ? now.burst - time : (float?)null);
         }
     }
 

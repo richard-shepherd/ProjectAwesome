@@ -584,7 +584,16 @@ Claude's choices, to be judged by the user:
 
 Tested with a made-up person swaying, sweeping, circling and dancing. The webcam was not used, so how the wind feels is unknown.
 
+The user tried the wind and the burst:
+
+- The wind was a bit weak: he had to move his arms and body a lot. It is now stronger. The same small movement of one hand carries petals about 1.06 m instead of 0.56 m.
+- The burst after the avatar has formed is a lot better than the earlier transition, but should come a bit earlier, on the word "love", and rapidly (decision 60). Done: at 1:35.76, 2:52.48 and 5:01.95. How the words were found is in [i-feel-love.md](tracks/i-feel-love.md).
+- To be whole in time, the avatar starts to gather about 5.5 s before the burst, which is 2.4 s earlier than before, and hurries if the person is calm. The build-up of loose petals starts 2 s earlier. A lively person's avatar is whole sooner, and then waits for the word.
+- With the S key, the figure still bursts on the next beat after the avatar is whole.
+
+He has not tried these changes yet. He did not mention the new petal colours, the figure coming back at the end of each chorus, or how smoothly it runs.
+
 ### Where things stand
 
-- All three parts of the petals are built. Next: he tries the wind and the new colours. What to ask is at the top of [open-questions.md](open-questions.md). After that, step 1.4 of [plan.md](plan.md), painting.
-- At the busiest moment, while petals gather, it ran at 83 frames a second without the webcam. Not measured with it.
+- All three parts of the petals are built. Next: he tries the stronger wind and the new timing. After that, step 1.4 of [plan.md](plan.md), painting.
+- Without the webcam, it averaged 94 frames a second while petals gathered, 143 while they were stirred and 93 while they left. Not measured with it.

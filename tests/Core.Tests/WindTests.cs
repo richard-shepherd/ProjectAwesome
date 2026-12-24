@@ -67,7 +67,7 @@ public class WindTests
         var line = Enumerable.Range(0, 3).SelectMany(c => Enumerable.Range(0, 900).Select(i => s.Figures[0].At(c, i / 900f))).ToArray();
         // All of it at once, so that everything is seen in the first moment.
         s.Share = 0.999f;
-        s.Run(0.04f, shareEachSecond: 1);
+        s.Run(0.02f, shareEachSecond: 1);
         Assert.True(s.Seen.Count() > 1000);
         Assert.All(s.Seen.Take(200), p => Assert.True(line.Min(q => Vector3.Distance(q, FromPerson(p))) < 0.02f));
         s.Run(3, shareEachSecond: 1);
@@ -88,6 +88,20 @@ public class WindTests
         s.Run(0.7f, _ => RightHand(0.6f));
         Assert.True(atOnce > 0.08f, $"moved {atOnce} at once");
         Assert.True(Moved() > atOnce + 0.08f, $"moved {atOnce} at once and {Moved()} later");
+    }
+
+    [Fact]
+    public void A_small_easy_sweep_is_enough()
+    {
+        var s = new Scene();
+        s.Run(8, shareEachSecond: 1);
+        var before = s.Places;
+        // Half a shoulder width in half a second: moving only the forearm.
+        s.Run(0.5f, t => RightHand(-0.17f + 0.35f * Maths.Smooth(2 * t)));
+        s.Run(1.5f, _ => RightHand(0.18f));
+        float moved = before.Where(b => MathF.Abs(Angle(b.Value)) < 0.25f && MathF.Abs(b.Value.Y - 1.6f) < 0.3f)
+            .Average(b => (Angle(s.Places[b.Key]) - Angle(b.Value)) * AirField.Radius);
+        Assert.True(moved > 0.95f, $"moved only {moved} m");
     }
 
     [Fact]

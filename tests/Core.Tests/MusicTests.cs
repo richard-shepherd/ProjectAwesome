@@ -129,12 +129,28 @@ public class MusicTests
                 // They wander a little, as all the avatar's colours do.
                 Assert.True(Apart(now.PetalHue, formed.PetalHue) < 0.075f, $"another colour at {s}");
                 Assert.True(Apart(now.PetalAccentHue, formed.PetalAccentHue) < 0.075f, $"another second colour at {s}");
-                // A quick change starts about two seconds before the figure takes its new colour.
-                bool figureChanging = track.petals[i].over == 0 && s < track.petals[i].at + 3.5f;
-                if (now.PetalGoal < 1 || figureChanging) continue;
-                Assert.True(Apart(now.PetalHue, now.Hue) - 0.08f > 0.15f, $"too close to the figure at {s}");
+                if (now.PetalGoal < 1) continue;
+                // A quick change starts before the chorus, while the figure still has the colour of the verse.
+                bool early = track.petals[i].over == 0 && s < track.petals[i].burst + 0.4f;
+                Assert.True(Apart(now.PetalHue, now.Hue) - 0.08f > (early ? 0.05f : 0.15f), $"too close to the figure at {s}");
             }
         }
+    }
+
+    [Fact]
+    public void The_figure_bursts_on_the_word_love()
+    {
+        var track = Load();
+        var bursts = track.petals.Where(p => p.burst > 0).Select(p => p.burst).ToArray();
+        // Measured from the voice: each word of "I feel love" takes a beat, and these are where "love" begins.
+        Assert.Equal(new[] { 95.76f, 172.48f, 301.95f }, bursts);
+        var t = new TrackTimeline(track);
+        foreach (float b in bursts)
+        {
+            Assert.True(Math.Abs(t.At(b).Beat - Math.Round(t.At(b).Beat)) < 0.03);
+            Assert.Equal(1, t.At(b - 1).BurstIn!.Value, 2);
+        }
+        Assert.Null(t.At(60).BurstIn);
     }
 
     [Fact]

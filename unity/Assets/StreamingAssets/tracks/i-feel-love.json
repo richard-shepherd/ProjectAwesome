@@ -21,13 +21,13 @@
   ],
   "petals": [
     { "at": 49.6,  "over": 8,    "body": 0, "air": 0.04 },
-    { "at": 84.0,  "over": 8,    "body": 0, "air": 0.30 },
-    { "at": 92.6,  "over": 0,    "body": 1, "air": 0.30 },
+    { "at": 82.0,  "over": 8,    "body": 0, "air": 0.30 },
+    { "at": 90.2,  "over": 0,    "body": 1, "air": 0.30, "burst": 95.76 },
     { "at": 114.4, "over": 0,    "body": 0, "air": 0.04 },
-    { "at": 161.0, "over": 8,    "body": 0, "air": 0.30 },
-    { "at": 169.3, "over": 0,    "body": 1, "air": 0.30 },
+    { "at": 158.8, "over": 8,    "body": 0, "air": 0.30 },
+    { "at": 166.9, "over": 0,    "body": 1, "air": 0.30, "burst": 172.48 },
     { "at": 197.2, "over": 0,    "body": 0, "air": 0.02 },
-    { "at": 253.5, "over": 45,   "body": 1, "air": 0.20 },
+    { "at": 253.5, "over": 46.5, "body": 1, "air": 0.20, "burst": 301.95 },
     { "at": 327.5, "over": 0,    "body": 0, "air": 0.05 },
     { "at": 340.0, "over": 10,   "body": 0, "air": 0.00 }
   ]

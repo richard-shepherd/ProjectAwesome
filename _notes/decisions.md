@@ -346,3 +346,9 @@ When petals take over, the avatar gathers fully first. A split second later, the
 All the petal transitions use colours that petals have, and not blue. Extends decision 57. Agreed for "I Feel Love": chorus 2 soft pink and white, like cherry blossom, and chorus 3 rose red with gold.
 
 **Reason:** the user prefers it, though he says it is not terribly important.
+
+## 60. The burst comes on the word "love" (2026-12-24)
+
+In the choruses of "I Feel Love", the laser figure bursts into petals on the word "love" of the first "I feel love", and rapidly. Refines decision 58.
+
+**Reason:** the user's choice after trying it. Bursting after the avatar has formed was a lot better, but came too late.

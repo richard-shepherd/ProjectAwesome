@@ -4,8 +4,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The burst of the laser figure (decision 58), once he has tried it: is the pause right, and does it come too late in chorus 1 for someone calm? Should the figure also wait for the avatar when the light returns?
-- The wind (decision 58), once he has tried it: is it strong enough, or too strong? Does it feel like his hands moving the air? Are there enough petals to stir? Does he miss the laser figure during the choruses? Does it run smoothly with the webcam on?
+- The burst on "love" (decision 60), once he has tried it: does it land on the word? Should the figure also wait for the avatar when the light returns, at the end of each chorus?
+- The wind (decision 58), now stronger: is it right? Are there enough petals to stir? Does it run smoothly with the webcam on?
 - Do the colours of the later choruses work (decision 59)?
 - What else could be going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)
 - The transitions (decision 55): he has tried them and says they are great. Not answered: is the slow gathering in verse 3 (4:13 to 5:00) too slow? Should S hold until the next change in the music, as now, or for good?

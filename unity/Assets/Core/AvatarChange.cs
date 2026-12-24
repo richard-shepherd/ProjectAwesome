@@ -11,6 +11,8 @@ namespace ProjectAwesome.Core
         public float Air;
         /// <summary>Whether petals are arriving. If not, they are leaving. It says which go next when Body is in between.</summary>
         public bool Gathering;
+        /// <summary>Seconds until all of them should have arrived, when the music says so.</summary>
+        public float? Due;
 
         /// <summary>The whole avatar in petals.</summary>
         public static PetalWish Full => new PetalWish { Body = 1, Gathering = true };
@@ -24,6 +26,7 @@ namespace ProjectAwesome.Core
     {
         // To be tuned by trying it. How long a whole change takes at the least.
         private const float GentleSeconds = 4.5f, SuddenSeconds = 1.1f, AirSeconds = 3;
+        private const float LandingSeconds = 2.2f; // how long before they are due the last ones set off
 
         private PetalWish _wish;
         private float _goal;
@@ -52,6 +55,9 @@ namespace ProjectAwesome.Core
             float body = ByHand ? (_toPetals ? 1 : 0) : music.Petals;
             // When the music asks for a change all at once, the person sets the pace.
             float step = dt * Maths.Lerp(1 / GentleSeconds, 1 / SuddenSeconds, Math.Clamp(energy, 0, 1));
+            _wish.Due = ByHand || _goal < 1 || !(music.BurstIn > 0) ? null : music.BurstIn;
+            if (_wish.Due is float due && body > _wish.Body)
+                step = Math.Max(step, dt * (1 - _wish.Body) / Math.Max(due - LandingSeconds, 0.3f));
             if (body != _wish.Body) _wish.Gathering = body > _wish.Body;
             _wish.Body += Math.Clamp(body - _wish.Body, -step, step);
             _wish.Air += Math.Clamp(music.PetalAir - _wish.Air, -dt / AirSeconds, dt / AirSeconds);

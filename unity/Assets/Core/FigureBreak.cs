@@ -4,13 +4,13 @@ namespace ProjectAwesome.Core
 {
     /// <summary>
     /// Decides how much of the laser figure has broken up into petals. It stays whole until the avatar has fully
-    /// gathered, and a moment later bursts all at once, on a beat. It comes back as the avatar's petals leave.
+    /// gathered, and a moment later bursts all at once: at the moment the music gives, or otherwise on a beat. It comes back as the avatar's petals leave.
     /// </summary>
     public sealed class FigureBreak
     {
         // To be tuned by trying it, in seconds.
-        private const float ShortestPause = 0.15f, LongestPause = 0.7f, BurstSeconds = 0.35f;
-        private const float FormedAt = 0.98f, WholeAgainAt = 0.3f; // shares of the avatar that are petals
+        private const float ShortestPause = 0.15f, LongestPause = 0.7f, BurstSeconds = 0.2f;
+        private const float FormedAt = 0.98f, NearlyFormed = 0.9f, WholeAgainAt = 0.3f; // shares of the avatar that are petals
 
         private float _pause;
         private double _beat;
@@ -32,7 +32,8 @@ namespace ProjectAwesome.Core
                 Share = Math.Min(Share, Math.Clamp(wish.Body / (1 - WholeAgainAt), 0, 1));
                 return;
             }
-            if (!_bursting)
+            if (!_bursting && music.BurstIn is float due) _bursting = due <= 0 && formed >= NearlyFormed;
+            else if (!_bursting)
             {
                 _pause = formed >= FormedAt ? _pause + dt : 0;
                 // Without a beat, as when the music is paused, it goes by itself.

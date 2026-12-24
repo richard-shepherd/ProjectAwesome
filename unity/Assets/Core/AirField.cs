@@ -11,9 +11,9 @@ namespace ProjectAwesome.Core
     public sealed class AirField
     {
         // To be tuned by trying it. Metres and seconds.
-        private const float HandReach = 0.38f, HandGain = 0.6f, FastestAir = 4.5f, HandSeconds = 0.05f, SpeedSeconds = 0.07f;
-        private const float StillHand = 0.25f, MovingHand = 1.2f; // as it would be at the wall
-        private const float FadeSeconds = 1.8f, FurthestTurn = 0.6f; // radians in one frame; further is a jump and not a movement
+        private const float HandReach = 0.52f, HandGain = 1.05f, FastestAir = 6, HandSeconds = 0.035f, SpeedSeconds = 0.07f;
+        private const float StillHand = 0.18f, MovingHand = 0.7f; // as it would be at the wall
+        private const float FadeSeconds = 2.2f, FurthestTurn = 0.6f; // radians in one frame; further is a jump and not a movement
         private const float LongestStep = 1 / 30f, Calm = 0.02f;
 
         /// <summary>How far from the person the layer is, for turning angles into metres.</summary>

@@ -60,6 +60,7 @@ namespace ProjectAwesome.Core
         private const float GentleWind = 0.9f, SuddenWind = 2.6f, WindSeconds = 0.7f, GentleBurst = 0.25f, SuddenBurst = 3.2f;
         private const float ShortestAway = 2.2f, LongestAway = 4.8f;
         private const float GentleArrival = 2.6f, SuddenArrival = 1.3f, ArrivalPull = 5;
+        private const float ArrivalShare = 0.4f; // of the time left, when they are due at a certain moment
         private const float AirPush = 1.6f; // how hard the air pushes, for each metre a second
         private const float LivelyShare = 0.2f; // how much a lively part leaves sooner, and a lively person gathers later
 
@@ -461,6 +462,11 @@ namespace ProjectAwesome.Core
             flight.Swept = 0;
             flight.Away = Maths.Lerp(0.7f, 0.15f, lively) * Random();
             flight.Return = Maths.Lerp(GentleArrival, SuddenArrival, lively) * (0.8f + 0.4f * Random());
+            if (_wish.Due is float due)
+            {
+                flight.Away = Math.Min(flight.Away, 0.1f * due);
+                flight.Return = Math.Clamp(ArrivalShare * due, 0.4f, flight.Return);
+            }
             flight.Home = home.Place;
         }
 
