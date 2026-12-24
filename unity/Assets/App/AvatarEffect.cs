@@ -7,7 +7,7 @@ namespace ProjectAwesome.App
     /// <summary>
     /// The person as a figure standing just beyond the front wall and facing them like a mirror image. It is either woven
     /// from strands of light, which flare and trail echoes and ribbons where they move, or made of petals, which fly off
-    /// and return. The music turns it from one into the other, and so can the person. It has colours of its own, and is dimmer than the figure they are shaping, which is in front.
+    /// and return. It can also be made of sand or of water. The music turns it from one into the other, and so can the person. It has colours of its own, and is dimmer than the figure they are shaping, which is in front.
     /// </summary>
     public sealed class AvatarEffect : IDisposable
     {
@@ -44,8 +44,11 @@ namespace ProjectAwesome.App
         private readonly Material _fireMaterial = new Material(Resources.Load<Shader>("Fire"));
         private readonly MaterialPropertyBlock _fireBlock = new MaterialPropertyBlock();
         private readonly GraphicsBuffer _fireHistory = new GraphicsBuffer(GraphicsBuffer.Target.Structured, AvatarFire.Samples * AvatarShape.JointCount, 16);
-        private float _time;
+        private float _time, _hairStrength;
         private readonly Dancers _dancers;
+        private readonly AvatarMatter _matter = new AvatarMatter();
+        private readonly MatterDrawing _matterDrawing = new MatterDrawing();
+        private const float LinesInMatter = 0.04f, HairOnMatter = 0.10f; // the light that is left where sand or water covers it
         private readonly float[] _lightShares = new float[AvatarShape.JointCount];
 
         /// <param name="loose">Other petals in the room, drawn together with the avatar's so that nearer ones cover those behind.</param>
@@ -68,6 +71,14 @@ namespace ProjectAwesome.App
 
         /// <summary>Flames, which the person lights and puts out by crossing their arms.</summary>
         public AvatarFire Fire => _fire;
+        /// <summary>The sand or water it is made of.</summary>
+        public AvatarMatter Matter => _matter;
+        /// <summary>What the music wants it to be made of, and how brightly a breaking wave lights it. All from 0 to 1.</summary>
+        public float Sand { get; set; }
+        public float Water { get; set; }
+        public float Bloom { get; set; }
+        /// <summary>How far the person is under water, 0 to 1.</summary>
+        public float Under { get; set; }
         /// <summary>The body as it is now.</summary>
         public AvatarShape Shape => _body[0];
         /// <summary>How lively the person is, 0 to 1.</summary>
@@ -79,6 +90,7 @@ namespace ProjectAwesome.App
         public void Dispose()
         {
             _fireHistory.Dispose();
+            _matterDrawing.Dispose();
             _dancers.Dispose();
             foreach (var c in _copies) c.Dispose();
             _glow.Dispose();
@@ -100,8 +112,13 @@ namespace ProjectAwesome.App
             _loose.Finish();
             if (_petals.Visible || _loose.Visible) DrawPetals(music);
 
-            // Light shows wherever petals do not cover it.
-            for (int i = 0; i < _lightShares.Length; i++) _lightShares[i] = _petals.Light((ProjectAwesome.Core.Joint)i);
+            _matter.Update(_body[0], Sand, Water, _mood.Energy, dt);
+            _matterDrawing.Draw(_matter, _body[0], _hair, music, _mood.Pulse, Bloom, Under, _time);
+            // Light shows wherever petals, sand or water do not cover it.
+            for (int i = 0; i < _lightShares.Length; i++)
+                _lightShares[i] = _petals.Light((ProjectAwesome.Core.Joint)i) * Mathf.Lerp(1, LinesInMatter, _matter.Cover(_body[0].Places[i].Y));
+            float head = _petals.Light(ProjectAwesome.Core.Joint.Head) * _body[0].Strengths[(int)ProjectAwesome.Core.Joint.Head];
+            _hairStrength = head * Mathf.Lerp(1, HairOnMatter, _matter.Cover(_body[0].Places[(int)ProjectAwesome.Core.Joint.Head].Y));
             _lit.CopyFrom(_body[0], _lightShares);
             _streamers.Update(_lit, dt);
             DrawLight(music, dancers, dt);
@@ -158,7 +175,7 @@ namespace ProjectAwesome.App
             }
             _lines.FillGlow(_lit, _mood);
             Draw(_glow, Distance, InnerGlowHalfWidth, main * InnerGlow, accent * InnerGlow, music, 0, 1);
-            _lines.FillBody(_lit, _hair, _streamers, _mood);
+            _lines.FillBody(_lit, _hair, _streamers, _mood, _hairStrength);
             Draw(_copies[0], Distance, GlowHalfWidth, main, accent, music, runners, Runners);
             _dancers.Remember(_lines, dt);
             if (dancers > 0) _dancers.Draw(music, main, accent, dancers);

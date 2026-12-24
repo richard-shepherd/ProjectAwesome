@@ -1,7 +1,6 @@
 # The Vengeful One: the introduction, the first riff at 0:28.235, and the metal version of free mode.
 press help
-press song
-ready
+song the-vengeful-one
 dance sway
 at 9
 until 11.4

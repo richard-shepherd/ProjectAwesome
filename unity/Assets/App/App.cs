@@ -22,6 +22,13 @@ namespace ProjectAwesome.App
         private bool _heldPetals;
         private Settings _settings;
         private Room _shape;
+        private string[] _songs;
+        private SongMenu _menu;
+        private SongMenuView _menuView;
+        /// <summary>The song that has been chosen, while the one before it fades out.</summary>
+        private string _chosen;
+        private float _curtain;
+        private const float FadeOutSeconds = 0.8f, FadeInSeconds = 1.4f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Begin()
@@ -50,6 +57,9 @@ namespace ProjectAwesome.App
                 _webcam.Begin(settings);
                 gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
                 _avatar = new AvatarEffect(_webcam.Pose, _lasers.Petals, _lasers.Air);
+                _songs = Settings.Tracks();
+                _menu = new SongMenu(_webcam.Pose, _songs.Length);
+                _menuView = new SongMenuView(room, _menu, System.Array.ConvertAll(_songs, Settings.LoadTrack), transform);
                 _performance = new Performance(_webcam.Pose, _music, settings.track);
                 _hands = new HandBody(_webcam.Pose);
                 _body = new HandsOrMouse(_hands, new MouseBody(_view), () => MouseBody.InUse);
@@ -69,6 +79,7 @@ namespace ProjectAwesome.App
             Keys();
             _webcam.Held = _performance.Playing;
             _performance.Tick(dt);
+            FadeBetweenSongs(dt);
             _state = _music.Tick(dt);
             if (_room.Plan.Free)
             {
@@ -78,11 +89,18 @@ namespace ProjectAwesome.App
                 _state.BurstIn = null;
             }
             var body = _body.Read(dt);
+            int picked = _menu.Update(body, _body.ByHand, dt);
+            if (picked >= 0 && _songs[picked] != _settings.track) _chosen = _songs[picked];
+            // While the hands choose a song, they do nothing else.
+            if (_menu.Open) body.Left = body.Right = default;
             // The flowers bend in the wind of a sweep, but painting should not blow them about.
             _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
             _room.Tick(body, _state, _lasers.Air, _avatar, dt);
             _avatar.Fire.Follow(_room.Plan.Fire.Goal > 0);
             _avatar.Tick(_state, _room.Plan.Dancers.Level, dt);
+            var places = _avatar.Shape.Places;
+            var palms = (places[(int)ProjectAwesome.Core.Joint.LeftHand] + places[(int)ProjectAwesome.Core.Joint.RightHand]) / 2;
+            _menuView.Tick(System.Array.IndexOf(_songs, _settings.track), palms, _curtain, _state, dt);
         }
 
         private void OnDestroy()
@@ -91,6 +109,19 @@ namespace ProjectAwesome.App
             _lasers?.Dispose();
             _avatar?.Dispose();
             _room?.Dispose();
+            _menuView?.Dispose();
+        }
+
+        /// <summary>A song chosen from the menu comes in through darkness and silence.</summary>
+        private void FadeBetweenSongs(float dt)
+        {
+            if (_chosen != null)
+            {
+                _curtain = Mathf.Min(1, _curtain + dt / FadeOutSeconds);
+                if (_curtain >= 1) { ChangeTo(_chosen); _chosen = null; }
+            }
+            else if (_curtain > 0 && _music.Status == null) _curtain = Mathf.Max(0, _curtain - dt / FadeInSeconds);
+            _music.Volume = 1 - _curtain;
         }
 
         private string Control()
@@ -114,6 +145,11 @@ namespace ProjectAwesome.App
             Add(_room.Plan.Flames, "flames");
             Add(_room.Plan.Embers, "embers");
             Add(_room.Plan.Wings, "wings");
+            Add(_room.Plan.Sea, "the sea");
+            Add(_room.Plan.Fish, "fish");
+            Add(_room.Plan.Gulls, "gulls");
+            Add(_room.Plan.Surf, "a wave to ride");
+            Add(_room.Plan.Motes, "drifting sand");
             return $"{(list == "" ? "nothing more" : list)}    {_room.Flowers} flowers";
         }
 
@@ -137,6 +173,15 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.O)) _room.Plan.Embers.Toggle();
             if (Input.GetKeyDown(KeyCode.W)) _room.Plan.Wings.Toggle();
             if (Input.GetKeyDown(KeyCode.N)) NextSong();
+            if (Input.GetKeyDown(KeyCode.Return)) _menu.Toggle();
+            if (Input.GetKeyDown(KeyCode.Alpha1)) _room.Plan.Sea.Toggle();
+            if (Input.GetKeyDown(KeyCode.Alpha2)) { NeedSea(); Dive(); }
+            if (Input.GetKeyDown(KeyCode.Alpha3)) { NeedSea(); _room.Plan.Surf.Toggle(); }
+            if (Input.GetKeyDown(KeyCode.Alpha4)) _room.Plan.Fish.Toggle();
+            if (Input.GetKeyDown(KeyCode.Alpha5)) _room.Plan.Gulls.Toggle();
+            if (Input.GetKeyDown(KeyCode.Alpha6)) _room.Plan.Motes.Toggle();
+            if (Input.GetKeyDown(KeyCode.Alpha7)) _avatar.Matter.Next();
+            if (Input.GetKeyDown(KeyCode.Alpha8)) { NeedSea(); _room.Wave(_avatar); }
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
             if (Input.GetKeyDown(KeyCode.X)) _avatar.Fire.Toggle();
@@ -154,13 +199,22 @@ namespace ProjectAwesome.App
             if (Input.GetMouseButton(1)) _view.Look(Input.GetAxisRaw("Mouse X") * 3, -Input.GetAxisRaw("Mouse Y") * 3);
         }
 
+        private void NeedSea() { if (!_room.Plan.Sea.On) _room.Plan.Sea.Toggle(); }
+
+        /// <summary>Under the water, or back up until it is chest high.</summary>
+        private void Dive() => _room.Plan.Tide.Choose(_room.Plan.Tide.Goal > Tide.MiddleTide ? 0.4f : 1);
+
         private void NextSong()
         {
-            string before = _settings.track;
+            string next = _settings.NextTrack();
+            if (next != _settings.track) ChangeTo(next);
+        }
+
+        private void ChangeTo(string song)
+        {
             try
             {
-                _settings.NextTrack();
-                if (_settings.track == before) return;
+                _settings.track = song;
                 var track = _settings.LoadTrack();
                 var room = new RoomEffects(_shape, track);
                 room.Plan.Free = _room.Plan.Free;
@@ -206,7 +260,7 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 560, 720),
+            GUI.Label(new Rect(16, 40, 640, 800),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
                 "Turn them like a steering wheel: spin, and more or fewer loops\n" +
@@ -214,6 +268,7 @@ namespace ProjectAwesome.App
                 "Painting: sweep low to plant flowers, and sweep up to make them climb\n" +
                 "Fireworks: throw a hand up quickly\n" +
                 "Lightning: hold it between your hands, and sweep one down quickly to strike\n" +
+                "The sea: raise your hands to lift the water, sweep to send waves round the room, and lean to steer the board\n" +
                 "Cracks: sweep over the walls    Flames: raise your hands, or sweep to the side\n\n" +
                 "Mouse: the figure follows    Wheel: size\n" +
                 "Hold left: sideways for spin, up or down for loops\n" +
@@ -229,7 +284,10 @@ namespace ProjectAwesome.App
                 "    (on or off, until the music next changes them)\n" +
                 "E: turn the flowers into fireworks\n" +
                 "J: lightning    T: cracks    I: flames    O: embers    W: wings    Q: shatter the walls\n" +
+                "1: the sea    2: dive or surface    3: a wave to ride    4: fish    5: gulls    6: drifting sand    8: a great wave\n" +
+                "7: the avatar in light, sand or water\n" +
                 "N: next song\n" +
+                "To choose one: palms together in front of your chest until the ring closes, or Enter. Then point at it, and wait\n" +
                 "M: let the music lead, or be free to do everything at any time\n" +
                 "R: record your movements    Y: play the latest back, in time with the song\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
@@ -238,7 +296,7 @@ namespace ProjectAwesome.App
                 $"{_music.Title}: {_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +
                 $"Control: {Control()}\n" +
-                $"Avatar: {(_avatar.Change.Petals ? "petals" : "light")}, {(_avatar.Change.ByHand ? "chosen by you" : "chosen by the music")}\n" +
+                $"Avatar: {(_avatar.Change.Petals ? "petals" : _avatar.Matter.Name ?? "light")}, {(_avatar.Change.ByHand || _avatar.Matter.ByHand ? "chosen by you" : "chosen by the music")}\n" +
                 $"In the room: {InTheRoom()}\n" +
                 (_room.Plan.Free ? "Free: hands low to paint, up to shape the lasers, thrown up for fireworks\n" : "The music leads\n") +
                 $"Loops {s.Loops:0.0}  size {s.Size:0.00} m  spin {s.Spin:0.0}  energy {s.Energy:0.00}");

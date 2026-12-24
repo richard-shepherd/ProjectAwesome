@@ -1,0 +1,25 @@
+# The Sea: riding the wave, which curls over on "sea" at 1:55.46, and what is left when the drums stop.
+press help
+song the-sea
+at 108
+dance lean
+until 112
+shot forming
+until 116
+shot thrown
+until 121
+shot ride1
+until 122.2
+shot ride2
+dance wide
+until 128
+shot ride3
+look 80 0
+shot side
+look 0 -50
+shot up
+ahead
+until 161.3
+shot drums_stop
+until 166
+shot calm

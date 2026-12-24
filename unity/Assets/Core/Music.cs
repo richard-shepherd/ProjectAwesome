@@ -22,6 +22,8 @@ namespace ProjectAwesome.Core
         public Moment[] moments;
         /// <summary>What free mode offers with this track, as one scene. Without it, painting, fireworks and the laser figure.</summary>
         public SceneCue[] free;
+        /// <summary>The picture that stands for it when choosing a song: "flower", "flame" or "wave".</summary>
+        public string emblem;
     }
 
     /// <summary>From this moment, move towards these amounts of petals.</summary>
@@ -65,6 +67,8 @@ namespace ProjectAwesome.Core
         public float petalHue, petalAccent;
         /// <summary>From 0 for petals in full colour to 1 for pale ones, whose second colour is nearly white.</summary>
         public float petalPale;
+        /// <summary>The time of day at the start, for a track with the sea. It moves steadily towards that of the next section.</summary>
+        public float hour;
     }
 
     /// <summary>What the music is doing at one moment.</summary>
@@ -92,6 +96,8 @@ namespace ProjectAwesome.Core
         public float BeatSeconds;
         /// <summary>What the room offers now. Null when the track does not say.</summary>
         public SceneCue Scene;
+        /// <summary>The time of day over the sea, from 0 to 24.</summary>
+        public float Hour;
     }
 
     public sealed class TrackTimeline
@@ -134,6 +140,8 @@ namespace ProjectAwesome.Core
             float wander = AvatarWander * (float)Math.Sin(time * 0.23f);
             float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + wander;
             float petalHue = Maths.LerpHue(before.petalHue, now.petalHue, blend) + wander;
+            var next = i + 1 < _track.sections.Length ? _track.sections[i + 1] : now;
+            float through = next.start > now.start ? Math.Clamp((time - now.start) / (next.start - now.start), 0, 1) : 0;
             var (petals, petalGoal, air, burstIn) = PetalsAt(time);
             return new MusicState
             {
@@ -153,7 +161,8 @@ namespace ProjectAwesome.Core
                 PetalAir = air,
                 BurstIn = burstIn,
                 BeatSeconds = 60 / _track.bpm,
-                Scene = SceneAt(time)
+                Scene = SceneAt(time),
+                Hour = Maths.Lerp(now.hour, next.hour, through)
             };
         }
 

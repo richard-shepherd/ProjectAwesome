@@ -1,7 +1,6 @@
 # The Vengeful One: the bridge, the walls breaking at 3:20.118, the room frozen, and the band back at 3:21.529.
 press help
-press song
-ready
+song the-vengeful-one
 at 169
 dance sway
 until 170.2

@@ -4,7 +4,15 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The second song and the metal effects, built in session 14. He has tried them: "great fun". He has notes, likely for a future session, so start by asking for them. None of the points below is answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
+- The third song, "The Sea", and choosing a song by movement, built in session 15. He has not tried them yet. How the song uses its effects is in [the-sea.md](tracks/the-sea.md).
+  - Choosing a song: is palms together easy to do, and does it ever open by accident? Does pointing pick the right song, and is a second or so the right wait?
+  - Do the waves break on "sea" (0:57.85, 1:55.46, 3:25.07)? Measured, but not checked by ear.
+  - Is one day from dawn to night the right story for it?
+  - Is it mellow enough? The great waves are sudden, and surfing is fast.
+  - Lifting the water: does it follow his hands closely enough? Does leaning steer the board well?
+  - The avatars of sand and of water: do they suit him, and do they flatter? They are solid bodies, unlike the avatar of light.
+  - Does the moving wave, or being under water, make anyone feel unsteady? It fills every wall, so this matters more with projection.
+- The second song and the metal effects, built in session 14. He has tried them: "great fun". He has notes, likely for a future session, so ask for them. None of the points below is answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
   - Do the big changes land where they should? The walls breaking at 1:10.59 matters most. The word "one" (1:20.12) was found by measuring, and has not been checked by ear.
   - For each effect: keep, change or drop? Lightning, cracks, shattering walls, flames, embers, wings, and the frozen room.
   - Lightning: is a quick downward sweep easy, and does it strike when he only lowers his arms?

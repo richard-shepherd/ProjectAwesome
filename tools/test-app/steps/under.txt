@@ -1,0 +1,32 @@
+# The Sea: under water, and back up into the second verse.
+press help
+song the-sea
+at 63
+dance hold
+wait 5
+shot fish_called
+look 0 -45
+shot looking_up
+ahead
+dance throw
+wait 2
+shot quick
+look 100 0
+shot side
+ahead
+until 83.9
+shot surface1
+until 84.6
+shot surface2
+dance lift
+until 88
+shot lift1
+until 88.6
+shot lift2
+dance wide
+until 92
+shot sweep
+zoom 38 8
+dance sway
+until 95
+shot water_avatar

@@ -1,7 +1,6 @@
 # The Vengeful One: frame rates. Run it alone.
 press help
-press song
-ready
+song the-vengeful-one
 at 47
 dance throw
 fps 5 lightning

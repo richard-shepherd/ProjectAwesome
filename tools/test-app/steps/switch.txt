@@ -4,8 +4,7 @@ dance sway
 at 100
 wait 1
 shot love_before
-press song
-ready
+song the-vengeful-one
 at 88
 press record
 dance lift
@@ -15,8 +14,7 @@ press play
 wait 1
 shot metal_playback
 wait 2.5 # until it has finished by itself
-press song
-ready
+song i-feel-love
 at 100
 dance sway
 wait 2
@@ -27,6 +25,8 @@ press flames
 press lightning
 wait 1.2
 shot love_by_hand
+press song
+ready
 press song
 ready
 wait 1

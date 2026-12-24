@@ -19,6 +19,8 @@ namespace ProjectAwesome.App
         public string Title => _track.title;
         /// <summary>Added to the time used for visuals, to line them up with what is heard.</summary>
         public float VisualOffset { get; set; }
+        /// <summary>From 0 for silence to 1, for fading between songs.</summary>
+        public float Volume { set { if (_source != null) _source.volume = value; } }
         public string Status { get; private set; } = "Loading music...";
         public bool Paused => _source.clip != null && !_playing;
 

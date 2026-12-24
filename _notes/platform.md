@@ -35,6 +35,8 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - **Petals:** `AvatarPetals` in the core moves about 2,500 petals on the processor and puts them in order, furthest first. The `Petal` shader draws them. At 1920x1080, with a made-up dancer and no webcam, it ran at 155 frames per second with about 3,300 petals, much the same as the avatar of light, and at 105 with 6,000. With 2,500, and changing between light and petals (session 11), it averaged 177 with petals only, 120 while they gathered and 112 while they left, and no frame took more than 17 ms. With the wind and 1,500 more petals (session 12), it averaged 94 while they gathered, 143 while they were stirred and 93 while they left, with no frame over 22 ms. The loose petals move on a second core beside the avatar's. In Unity's Mono, `System.Numerics` vectors are slow, so the air uses plain numbers. If much larger numbers are wanted, for example to fill the room, moving them on the graphics card is the next thing to try. The surfaces have no depth buffer, so petals cover each other only because of that order, and the laser lines are always added on top. Not measured with the webcam running.
 - **Room effects (session 13):** flowers, fireworks, stars, beams, fireflies and fire are each a short list of numbers from the core, or none at all. The shaders work out every stem, petal, spark and flame from it, so the processor does very little. `ListDrawing` hands over the lists. At 1280x720, with a made-up dancer and no webcam, the averages were 91 frames per second with a garden, 86 with fireworks as well, 88 with the avatar on fire, 110 in the last chorus with everything bursting, and 130 with the dancers and beams. No frame took more than 22 ms. Measured again with nothing else running (`run.sh fps`), it was faster: 110 with a garden, 122 with fireworks as well, 123 with the dancers and beams, and 133 in the last chorus, with no frame over 17 ms.
 - **Metal effects (session 14):** `MetalEffects` draws them, from logic in `Lightning`, `Cracks`, `WallFire`, `Wings` and `Embers`. The pieces of wall are the cells of a Voronoi pattern on the sphere of directions round the eye, not on the walls, so that cracks run past the corners and over the ceiling. The cracks are the edges of the same cells. Freezing the room slows the time that everything in it runs on (`SceneDirector.Pace`), except the avatar's. At 1280x720, with a made-up dancer and no webcam (`run.sh metal-fps`), it ran at 141 to 144 frames per second, with one frame of 27 ms in the last chorus and none over 17 ms elsewhere.
+- **The sea (session 15):** `SeaEffects` draws it, from logic in `Tide`, `Spray`, `Shoal`, `Surfing` and `Daylight`. The water against the walls is a line of 128 heights round the room that pull on each other, as in a real wave, so what the hands lift runs on by itself. The beach, the sky, the light under water and the wave to ride are worked out by the shaders for each pixel. The avatar of sand or water is one smooth body (`AvatarMatter`, `Matter`), and what falls off it is worked out from where the body was in the last two seconds (`Shed`). At 1280x720, with a made-up dancer and no webcam (`run.sh sea-fps`), it averaged 133 frames per second on the beach, 105 under water, 123 chest high, 101 surfing and 110 by night. One frame took 37 ms, just after the start; no other took more than 17 ms.
+- **Noise in shaders:** use whole numbers for the hash, as in `Water.cginc`. With fractions, neighbouring cells disagreed slightly about the corner they share, and the noise broke up into blocks. Anything that goes round the room must also join up behind the person.
 - **The walls as one sheet:** `WallMap` unfolds the walls and ceiling, and the `Flower` shader folds them back in the same way, so the two must agree. On the ceiling everything runs towards the middle, because otherwise flowers tear at the corners.
 - **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
 - **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
@@ -52,7 +54,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - To see it running without the user or the webcam: use the test app in `tools/test-app/`, described in [its readme](../tools/test-app/README.md). It found faults that compiling and the core tests could not. Do not save pictures from the real webcam.
 - Colours and timings can be tried without a new build, by replacing the track file in the test app (`%TEMP%\ProjectAwesomeTest\app\test_Data\StreamingAssets\tracks`). To catch a short event such as the burst, save pictures at 0, 0.15, 0.35, 0.7 and 2 s after it.
 - New scripts need the `.meta` files that Unity makes for them. `tools/test-app/metas.sh` copies them back from the test app. Commit them too.
-- There are 153 core tests, all passing at the end of session 14. They take about 25 s in all, mostly `ChangeTests`, `PetalTests` and `WindTests`. After one build, running those classes separately at the same time (`--no-build --filter`) takes under 10 s.
+- There are 187 core tests, all passing at the end of session 15. They take about 25 s in all, mostly `ChangeTests`, `PetalTests` and `WindTests`. After one build, running those classes separately at the same time (`--no-build --filter`) takes under 10 s.
 - Enlarging the head about four times (`zoom`) showed faults in the petal avatar that the whole picture hid. Judge by eye at both sizes, in warm and cool sections, and both still and dancing.
 - The project leaves out Unity's modules for screenshots and PNG files, so the test app saves raw pictures, and `png.py` converts them.
 - Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.
@@ -94,6 +96,26 @@ Added in session 14, for "The Vengeful One" (Claude's first attempt; the user ha
 | Raise or lower the arms, while there are wings | Each wing opens and folds with its arm |
 | Sweep, while there are embers | They swirl round the room that way |
 
+Added in session 15 (Claude's first attempt; the user has not tried them yet). To choose a song, at any time:
+
+| Hands | What they do |
+|---|---|
+| Palms together in front of the chest, held still for about a second | A ring closes between them, and the songs appear |
+| Point at a song for about a second | Its ring fills, and it plays. The song before fades out first |
+| Put both hands down, or palms together again | Closes the menu, and the song goes on |
+
+While the menu is open, the hands do nothing else. The numbers to tune are at the top of `SongMenu.cs`.
+
+For "The Sea":
+
+| Hands | What they do |
+|---|---|
+| Raise or lower one, while there is water against the walls | The water climbs after it, and falls back |
+| Sweep to the side | Sends a wave round the room, with spray, or bubbles under water. By night it glows |
+| Hold one out calmly, while there are fish or gulls | They gather and circle round it. A quick movement scatters them |
+| Lean, or tilt the arms, on the surfboard | Steers. A hand held out drags through the wave |
+| Any movement, on the beach | Sand blows after the hands |
+
 The mouse takes over whenever it is used, and hands control back after 1.5 s. The numbers to tune are at the top of `HandBody.cs` and `SpirographController`.
 
 | Mouse and keyboard | What it does |
@@ -112,6 +134,10 @@ The mouse takes over whenever it is used, and hands control back after 1.5 s. Th
 | F / K / B / V / L / D | Painting / fireworks / beams / stars / fireflies / dancers on or off, until the music next changes them |
 | E | Turn the flowers into fireworks, on the next beat |
 | N | Next song |
+| Enter | Open or close the menu of songs. The mouse can choose too |
+| 1 / 3 / 4 / 5 / 6 | The sea / a wave to ride / fish / gulls / drifting sand on or off, until the music next changes them |
+| 2 / 8 | Dive or surface / a great wave breaks |
+| 7 | Change the avatar between light, sand and water, until the music next does |
 | J / T / I / O / W | Lightning / cracks / flames / embers / wings on or off, until the music next changes them |
 | Q | Shatter the walls, on the next beat |
 | X | Set the avatar on fire, or put it out |

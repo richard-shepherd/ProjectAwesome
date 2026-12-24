@@ -1,0 +1,26 @@
+# Choosing a song by movement: palms together, point at the one on the right, and wait. Then closing it by putting the hands down.
+press help
+at 60
+dance sway
+wait 2
+dance palms
+wait 0.8
+shot ring
+wait 0.8
+shot open
+dance point
+wait 0.9
+shot pointing
+wait 1.4
+shot leaving
+wait 0.5
+ready
+wait 2
+shot arrived
+dance palms
+wait 1.6
+dance still
+wait 0.6
+shot open_again
+wait 2.5
+shot closed

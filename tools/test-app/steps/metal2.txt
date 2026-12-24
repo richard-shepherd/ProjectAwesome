@@ -1,7 +1,6 @@
 # The Vengeful One, part 2, with every kind of movement, to look for errors.
 press help
-press song
-ready
+song the-vengeful-one
 at 125
 dance sway
 until 145

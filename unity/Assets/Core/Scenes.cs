@@ -30,6 +30,17 @@ namespace ProjectAwesome.Core
         public float fire, wings;
         /// <summary>Whether everything in the room hangs still in the air. Only the avatar goes on moving.</summary>
         public float still;
+        /// <summary>The beach and the sky all round, at the hour the section says.</summary>
+        public float sea;
+        /// <summary>How high the water stands against the walls: 0 out, 0.6 at the chest, and 1 right over the person.</summary>
+        public float tide;
+        public float fish, gulls;
+        /// <summary>Whether a wave curls over the person, who rides it.</summary>
+        public float surf;
+        /// <summary>What drifts in the air or the water: sand by day, and specks that glow where they are stirred by night.</summary>
+        public float motes;
+        /// <summary>Whether the avatar is made of sand, or of water.</summary>
+        public float sand, water;
     }
 
     /// <summary>One exact moment in a track when something happens all at once.</summary>
@@ -38,7 +49,7 @@ namespace ProjectAwesome.Core
     {
         /// <summary>In seconds.</summary>
         public float at;
-        /// <summary>"seed", "surge", "erupt", "shatter", "strike" or "flare".</summary>
+        /// <summary>"seed", "surge", "erupt", "shatter", "strike", "flare", "break" (a great wave) or "splash" (a smaller one).</summary>
         public string what;
         /// <summary>For "seed", how many flowers come up, and for "strike", how many bolts.</summary>
         public int count;
@@ -65,6 +76,13 @@ namespace ProjectAwesome.Core
             ByHand = true;
         }
 
+        /// <summary>An exact amount, for something that is more than on or off.</summary>
+        public void Choose(float amount)
+        {
+            _chosen = amount;
+            ByHand = true;
+        }
+
         /// <summary>Gives it back to the music.</summary>
         public void Release() => ByHand = false;
 
@@ -87,6 +105,7 @@ namespace ProjectAwesome.Core
         public readonly Feature Paint = new Feature(), Fireworks = new Feature(), Beams = new Feature(), Stars = new Feature(), Flies = new Feature(), Figure = new Feature(), Dancers = new Feature();
         // These come on a hard beat, so they must be quick.
         public readonly Feature Lightning = new Feature(0.3f), Cracks = new Feature(0.3f), Flames = new Feature(0.5f), Embers = new Feature(), Wings = new Feature(0.3f), Fire = new Feature(0.3f), Still = new Feature(0.12f);
+        public readonly Feature Sea = new Feature(2), Tide = new Feature(0.01f), Fish = new Feature(1.5f), Gulls = new Feature(1.5f), Surf = new Feature(0.3f), Motes = new Feature(1.5f), Sand = new Feature(0.01f), Water = new Feature(0.01f);
         private readonly Feature[] _all;
         private readonly SceneCue _everything;
 
@@ -94,7 +113,7 @@ namespace ProjectAwesome.Core
         {
             _moments = track.moments ?? Array.Empty<Moment>();
             _everything = track.free != null && track.free.Length > 0 ? track.free[0] : Everything;
-            _all = new[] { Paint, Fireworks, Beams, Stars, Flies, Figure, Dancers, Lightning, Cracks, Flames, Embers, Wings, Fire, Still };
+            _all = new[] { Paint, Fireworks, Beams, Stars, Flies, Figure, Dancers, Lightning, Cracks, Flames, Embers, Wings, Fire, Still, Sea, Tide, Fish, Gulls, Surf, Motes, Sand, Water };
         }
 
         /// <summary>How fast time runs for what is in the room: 1 as usual, and nearly 0 while it is frozen.</summary>
@@ -137,6 +156,14 @@ namespace ProjectAwesome.Core
             Wings.Update(scene.wings, dt);
             Fire.Update(scene.fire, dt);
             Still.Update(scene.still, dt);
+            Sea.Update(scene.sea, dt);
+            Tide.Update(scene.tide, dt);
+            Fish.Update(scene.fish, dt);
+            Gulls.Update(scene.gulls, dt);
+            Surf.Update(scene.surf, dt);
+            Motes.Update(scene.motes, dt);
+            Sand.Update(scene.sand, dt);
+            Water.Update(scene.water, dt);
             // The hands cannot do both, so the figure makes way for painting.
             _sinceLow = low ? 0 : _sinceLow + dt;
             float figure = Free && Paint.On ? (_sinceLow < PaintSeconds ? 0 : 1) : Paint.ByHand ? (Paint.On ? 0 : 1) : scene.figure;

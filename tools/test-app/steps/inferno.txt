@@ -1,7 +1,6 @@
 # The Vengeful One: the avatar alight, the wings opening on "one" at 1:20.118, and hands raising the flames.
 press help
-press song
-ready
+song the-vengeful-one
 at 76
 dance sway
 until 80

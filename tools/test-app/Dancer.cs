@@ -51,6 +51,7 @@ namespace ProjectAwesome.App
                     case "at": _music.Go(Number(p, 1)); yield return null; break;
                     case "until": while (_music.Time < Number(p, 1)) yield return null; break;
                     case "ready": yield return null; while (_music.Status != null) yield return null; break;
+                    case "song": typeof(App).GetMethod("ChangeTo", Hidden).Invoke(_app, new object[] { p[1] }); yield return null; while (_music.Status != null) yield return null; break;
                     case "wait": yield return new WaitForSeconds(Number(p, 1)); break;
                     case "dance": _dance = p[1]; _since = Time.time; break;
                     case "press": Press(p[1]); break;
@@ -88,6 +89,15 @@ namespace ProjectAwesome.App
                 case "flames": room.Plan.Flames.Toggle(); break;
                 case "embers": room.Plan.Embers.Toggle(); break;
                 case "wings": room.Plan.Wings.Toggle(); break;
+                case "menu": Private<SongMenu>("_menu").Toggle(); break;
+                case "sea": room.Plan.Sea.Toggle(); break;
+                case "dive": typeof(App).GetMethod("Dive", Hidden).Invoke(_app, null); break;
+                case "surf": room.Plan.Surf.Toggle(); break;
+                case "fish": room.Plan.Fish.Toggle(); break;
+                case "gulls": room.Plan.Gulls.Toggle(); break;
+                case "motes": room.Plan.Motes.Toggle(); break;
+                case "matter": avatar.Matter.Next(); break;
+                case "wave": room.Wave(avatar); break;
                 case "shatter": room.Shatter(); break;
                 case "song": typeof(App).GetMethod("NextSong", Hidden).Invoke(_app, null); break;
                 case "record": performance.Record(); break;
@@ -200,6 +210,22 @@ namespace ProjectAwesome.App
                     float turn = 0.8f * Mathf.Sin(t);
                     left = new Vector2(-1.7f * Mathf.Cos(turn), -0.2f - 1.2f * Mathf.Sin(turn));
                     right = new Vector2(1.7f * Mathf.Cos(turn), -0.2f + 1.2f * Mathf.Sin(turn));
+                    break;
+                }
+                case "palms": // palms together in front of the chest
+                    sway = 0;
+                    left = new Vector2(-0.12f, -0.45f);
+                    right = new Vector2(0.12f, -0.45f);
+                    break;
+                case "point": // the right hand held out to the side, and the left one down
+                    sway = 0;
+                    right = new Vector2(0.8f, -0.4f);
+                    break;
+                case "lean": // from side to side, with the arms out, as on a surfboard
+                {
+                    sway = 0.45f * Mathf.Sin(1.3f * t);
+                    left = new Vector2(-1.4f, -0.3f - 0.7f * Mathf.Sin(1.3f * t));
+                    right = new Vector2(1.4f, -0.3f + 0.7f * Mathf.Sin(1.3f * t));
                     break;
                 }
                 case "close": // hands near each other, moving from side to side

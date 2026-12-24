@@ -1,0 +1,20 @@
+# The Sea: frame rates. Run it alone.
+press help
+song the-sea
+at 36
+dance wide
+fps 4 beach
+at 64
+dance throw
+fps 4 under_water
+at 92
+dance lift
+fps 4 chest_high
+at 122
+dance lean
+fps 4 surfing
+at 214
+dance throw
+fps 4 night
+press menu
+fps 2 menu

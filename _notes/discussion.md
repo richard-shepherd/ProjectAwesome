@@ -674,3 +674,31 @@ Also:
 - Next: ask for those notes, and for his detailed feedback on session 13, which is still to come as well. What to ask is at the top of [open-questions.md](open-questions.md).
 - Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.
+
+## Session 15: 2026-12-24
+
+- The user added a third song, "The Sea", "much more mellow", with a day at the beach as its theme. He suggested water, waves, surf and sand as effects, transformations or new avatars, and asked Claude to analyse the song and work out when the transitions should be.
+- He also asked for a way to pick the song by movement, as well as the N key, and left the design to Claude.
+- The analysis is in [the-sea.md](tracks/the-sea.md). He has not confirmed the timings by ear.
+- Everything below is **Claude's choice, and he has not seen it yet**. Tested with a made-up person, in pictures and by the core tests. The webcam was not used, so how it feels is unknown.
+
+The idea is one day, from before dawn to night, told by the song:
+
+- **The tide**: the walls are the glass sides of a box standing in the sea. The water climbs them after a raised hand, and a sweep sends a wave round the room.
+- **The great wave**: it breaks over the person on the word "sea", as the petals burst on "love". From then on they are under water, with fish that gather round a calm hand and flee a quick one. By night, whatever is stirred glows.
+- **The wave to ride**: it curls over the room, and leaning steers. The avatar stands on a surfboard.
+- **Avatars of sand and of water**: solid bodies, which pour off a moving arm. Sand rises from the feet and crumbles from the head. Water takes over from sand when the wave breaks.
+- **Gulls, drifting sand and spray** go on by themselves, and answer to the hands.
+
+Choosing a song by movement:
+
+- Palms together in front of the chest, held still for about a second, opens a menu. Pointing at a song for about a second chooses it. It was picked because it is calm, easy for anyone, hard to do by accident while dancing, and unlike crossing the arms, which lights the fire. The tests try clapping, crossed arms, and clasped hands held low, held high and swaying, and none of them opens it.
+- It is a first version of the reach-out menu in the plan.
+
+Problems found and put right: noise in the shaders broke up into blocks, fish shot past the hand and swung to and fro, the first bodies of sand were shapeless with hair over the face, and midday was too dull.
+
+### Where things stand at the end of session 15
+
+- Next: he tries the song and the menu. Then ask for his notes on them, and for those still to come on sessions 13 and 14. What to ask is at the top of [open-questions.md](open-questions.md).
+- Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
+- Not measured: the frame rate with the webcam running, and at full screen on his monitor.

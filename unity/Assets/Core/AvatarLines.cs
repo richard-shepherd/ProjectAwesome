@@ -117,7 +117,8 @@ namespace ProjectAwesome.Core
         private AvatarMood _mood;
 
         /// <summary>The avatar itself, in full.</summary>
-        public void FillBody(AvatarShape s, AvatarHair hair, AvatarStreamers streamers, in AvatarMood mood)
+        /// <param name="hairStrength">How strongly the hair shows, 0 to 1. It can outlast the rest.</param>
+        public void FillBody(AvatarShape s, AvatarHair hair, AvatarStreamers streamers, in AvatarMood mood, float hairStrength = -1)
         {
             Count = 0;
             _mood = mood;
@@ -133,7 +134,7 @@ namespace ProjectAwesome.Core
             Spine(s);
             Braid(SpineStrands, 1.5f, 5);
             Head(s);
-            Hair(s, hair);
+            Hair(hair, hairStrength < 0 ? s.Strengths[(int)Joint.Head] : hairStrength);
             Streamers(streamers);
         }
 
@@ -348,9 +349,8 @@ namespace ProjectAwesome.Core
         }
 
         /// <summary>A smooth line through each strand, with a slow wave in it, brighter where it is flying.</summary>
-        private void Hair(AvatarShape s, AvatarHair hair)
+        private void Hair(AvatarHair hair, float strength)
         {
-            float strength = s.Strengths[(int)Joint.Head];
             const int last = AvatarHair.Nodes - 1;
             for (int k = 0; k < AvatarHair.Strands; k++)
             {

@@ -30,6 +30,7 @@ namespace ProjectAwesome.App
         private float _time, _travel, _rush;
         private bool _eruptWanted;
         private readonly MetalEffects _metal;
+        private readonly SeaEffects _sea;
         private float _lively;
 
         public RoomEffects(Room room, Track track)
@@ -42,6 +43,7 @@ namespace ProjectAwesome.App
             _flies = new Fireflies(map);
             Plan = new SceneDirector(track);
             _metal = new MetalEffects(room);
+            _sea = new SeaEffects(room);
         }
 
         public SceneDirector Plan { get; }
@@ -53,6 +55,8 @@ namespace ProjectAwesome.App
         public void Erupt() => _eruptWanted = true;
         /// <summary>The walls shatter on the next beat.</summary>
         public void Shatter() => _metal.Shatter();
+        /// <summary>A great wave breaks over the person.</summary>
+        public void Wave(AvatarEffect figure) => _sea.Break(Plan, figure.Matter);
         public void Clear() { _garden.Wilt(); _metal.Clear(); }
 
         public void Dispose()
@@ -62,6 +66,7 @@ namespace ProjectAwesome.App
             _drawGlows.Dispose();
             _drawBeams.Dispose();
             _metal.Dispose();
+            _sea.Dispose();
         }
 
         /// <param name="figure">The avatar. Flowers and flames behind it are dimmer, so that it stays clear.</param>
@@ -71,7 +76,7 @@ namespace ProjectAwesome.App
             float avatar = figure.Middle, presence = figure.Presence, real = dt;
             _lively = figure.Energy;
             _hands.Update(body, dt);
-            Plan.Update(music, _hands.Low, dt, m => Reached(m, now));
+            Plan.Update(music, _hands.Low, dt, m => Reached(m, now, figure));
             // While the room is frozen, hardly any time passes in it.
             dt *= Plan.Pace;
             _time += dt;
@@ -85,6 +90,8 @@ namespace ProjectAwesome.App
             _flies.Update(_hands, music, Plan.Flies.Level, Plan.Paint.Level, dt);
             _fan.Update(body, real);
 
+            _sea.Tick(Plan, _hands, figure.Shape, music, _lively, dt);
+            (figure.Sand, figure.Water, figure.Bloom, figure.Under) = (Plan.Sand.Goal, Plan.Water.Goal, _sea.Bloom, _sea.Under);
             DrawStars(music, dt);
             if (Plan.Beams.Level > 0) DrawBeams(music);
             if (_garden.Count > 0)
@@ -106,8 +113,9 @@ namespace ProjectAwesome.App
             if (_flies.Visible) _drawGlows.Draw(_flies.Glows, Core.Fireflies.Count);
         }
 
-        private void Reached(Moment m, in MusicState music)
+        private void Reached(Moment m, in MusicState music, AvatarEffect figure)
         {
+            if (_sea.Reached(m, Plan, figure.Matter)) return;
             if (_metal.Reached(m, _hands, music, _lively)) return;
             switch (m.what)
             {
