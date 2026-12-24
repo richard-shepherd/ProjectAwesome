@@ -4,7 +4,9 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The petal avatar (decisions 51 to 53), once he has tried it: is the number of petals right, and does it look unisex, with the right amount of face? Not answered yet: does shedding petals by moving, and gathering them by being still, feel right, or should it be the other way round? Do enough petals fly, and far enough? Do the warm colours suit it?
+- The transitions (decision 55), once he has tried them: do they come at the right moments, and at the right speed for how he moves? Is the slow gathering in verse 3 (4:13 to 5:00) too slow? Should S hold until the next change in the music, as now, or for good?
+- Should the avatar be allowed to turn green for a moment between warm and blue sections? (See session 11 in [discussion.md](discussion.md).)
+- The petal avatar (decisions 51 to 54): is the head right now? He has tried it and says it is very good, but has not said whether shedding petals by moving, and gathering them by being still, feels right, whether enough petals fly, and far enough, or whether the warm colours suit it.
 - The avatar (decisions 49 and 50): the user says it looks great. Asked, not answered: does it respond by the right amount, does the hair windmill easily enough, and does the avatar draw attention away from the figure his hands shape? Not urgent, because each avatar will be refined later.
 - Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)

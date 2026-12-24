@@ -310,3 +310,15 @@ The petal avatar should have fewer petals, because it looked too solid and tight
 The face should be less defined, and the figure look more unisex. Refines decision 52.
 
 **Reason:** the user's choice after seeing the test pictures, where the face had a lot of definition and looked quite female.
+
+## 54. A lighter head on the petal avatar (2026-12-24)
+
+The face may be more solid than the body, but much less than it was. Refines decisions 52 and 53.
+
+**Reason:** the user's choice after trying it himself: the figure seemed top-heavy.
+
+## 55. The music changes the avatar, and the S key stays (2026-12-24)
+
+The avatar changes between light and petals by itself, at the points in the song agreed in decision 51. The S key still changes it by hand.
+
+**Reason:** the user asked for both. What S does when the music has its own plans was left to Claude: it holds until the next point where the music changes the avatar.

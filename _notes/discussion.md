@@ -527,3 +527,28 @@ His response to the hair: "looks great". He is sure we will spend a lot of time 
 - Where part 2 starts in the code: `AvatarEffect` only fades between the two for now (`_petalShare`). Each petal in `AvatarPetals` already has a flight of its own, and can be let go and brought back. The track file has nothing yet to say when petals are wanted.
 - Not tried: the petals with the real webcam running, for feel or for frame rate.
 - Still to hear from him, from earlier sessions: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+
+## Session 11: 2026-12-24
+
+- The user tried the petal avatar with the webcam: "It was very good!" The face was still too solid, and the figure top-heavy (decision 54). He asked for that to be put right, and for the transitions, both automatic with the music and on the S key (decision 55). He was away while Claude did it.
+- He did not mention the shedding and gathering, the colours or the number of petals on the body, so those stay as they are.
+- The head is thinned: 120 petals instead of 300, and 15 instead of 46 for each strand of hair. The face now has gaps, and is a little denser than the body.
+- Part 2, the transitions, is built, and **he has not seen it yet**. How it works is in [tracking.md](tracking.md).
+- Tested with a made-up person, standing, swaying and dancing. The webcam was not used.
+
+Claude's choices, to be judged by the user:
+
+- Petals come from the room and go back to it, not only on the front wall. They are swept to the right, round onto the side wall and a few across the ceiling.
+- Loose petals build up for about ten seconds before each quick change to petals, so that it can be felt coming.
+- Someone calm takes about 4.5 s to change, and someone lively about 1 s. Being lively also throws the petals out in a burst.
+- The figure of laser lines that the hands shape stays while the avatar is petals. Decision 51 has the wind replace it, which is part 3.
+
+Noticed, and left alone: between the gold or orange sections and the blue ones, the avatar's colour passes through green for about a second. With petals it is much more obvious, like leaves. The short way round the colour wheel goes through green, and the long way would pass through the figure's own colour.
+
+### Where things stand at the end of session 11
+
+- Decisions 54 and 55 were added. Parts 1 and 2 of the petals are built. Everything is committed, and the user does the pushing.
+- Next: he tries the transitions. What to ask is at the top of [open-questions.md](open-questions.md). Then part 3, the hands as wind.
+- Where part 3 starts in the code: `AvatarPetals.Wind` is the air that moves every loose petal. The laser figure is drawn by `LaserEffect`, which knows nothing about petals yet.
+- Not measured: the frame rate of the petals with the webcam running.
+- Still to hear from him, from earlier sessions: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.

@@ -34,7 +34,7 @@ When the petals and lasers change over is now agreed in decision 51 ([decisions.
 
 ## Used by the app
 
-`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). If this file and that one disagree, the JSON is what plays.
+`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). `petals` lists when the avatar changes: from the time `at`, over `over` seconds (0 leaves the pace to the person), towards `body` (how much of the avatar is petals) and `air` (the share of the other petals drifting about the room). The quick changes to petals start about two seconds before each chorus, so that the figure has formed as it gets going. If this file and that one disagree, the JSON is what plays.
 
 ## Method, for later tracks
 
