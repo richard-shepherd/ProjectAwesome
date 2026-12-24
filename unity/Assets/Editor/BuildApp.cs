@@ -22,14 +22,17 @@ namespace ProjectAwesome.Editor
             int given = Array.IndexOf(args, "-buildTo");
             string to = given >= 0 && given + 1 < args.Length ? args[given + 1] : Path.GetFullPath("Build/ProjectAwesome.exe");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            bool built = false;
             try
             {
                 EditorSceneManager.SaveScene(EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single), Scene);
                 var report = BuildPipeline.BuildPlayer(new[] { Scene }, to, BuildTarget.StandaloneWindows64, BuildOptions.None);
                 Debug.Log($"Build {report.summary.result}: {to}");
-                if (Application.isBatchMode) EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);
+                built = report.summary.result == BuildResult.Succeeded;
             }
             finally { AssetDatabase.DeleteAsset(Scene); }
+            // Last, because nothing after it is run.
+            if (Application.isBatchMode) EditorApplication.Exit(built ? 0 : 1);
         }
     }
 }
