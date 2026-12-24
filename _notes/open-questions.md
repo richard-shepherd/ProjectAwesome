@@ -9,8 +9,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
   - The same for "The Vengeful One", and for the session 13 additions to "I Feel Love".
   - What does "I Feel Love" have that the others lack? He says careful curation is part of it. What else?
   - How would he like to work on the two songs: one change at a time, trying each, as with "I Feel Love"? Which song first?
-- The third song, "The Sea", and choosing a song by movement, built in session 15. He has tried the song: the weakest of the three, "though with some good bits". He has not said which, and has not mentioned the menu. None of the points below is answered yet. How the song uses its effects is in [the-sea.md](tracks/the-sea.md).
-  - Choosing a song: is palms together easy to do, and does it ever open by accident? Does pointing pick the right song, and is a second or so the right wait?
+- The third song, "The Sea", and choosing a song by movement, built in session 15. He has tried the song: the weakest of the three, "though with some good bits". He has not said which. He likes opening the menu with palms together (decision 62). None of the points below is answered yet. How the song uses its effects is in [the-sea.md](tracks/the-sea.md).
+  - Choosing a song: does the menu ever open by accident? Does pointing pick the right song, and is a second or so the right wait?
   - Do the waves break on "sea" (0:57.85, 1:55.46, 3:25.07)? Measured, but not checked by ear.
   - Is one day from dawn to night the right story for it?
   - Is it mellow enough? The great waves are sudden, and surfing is fast.
@@ -85,10 +85,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - How should tracks be grouped once there are more than about ten: album, mood, world?
 - Is a phone wanted as a backup control?
-- How does the person open the menu without doing so by accident?
 - Streaming or live audio later?
 - Is "The Vengeful One" the track for the fire (decision 44)? It uses it now, but he has not said so.
-- How should he change song, besides the N key? (The reach-out menu is planned for stage 3, decision 19.)
 
 ## Technical (later)
 

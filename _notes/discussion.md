@@ -141,7 +141,7 @@ Claude's observations and suggestions (not agreed):
 | Crossing the arms in front of the head | Transforms the avatar, e.g. fire |
 | Sweeping both arms upwards | Something rises up the walls and over the ceiling, e.g. flowers |
 | Punching or throwing an arm out | A burst in that direction, e.g. fireworks |
-| Both hands on the head, held briefly | Opens the menu |
+| Both hands on the head, held briefly | Opens the menu (replaced by palms together, decision 62) |
 
 Speed and size of a movement would set the strength of its effect. The user particularly liked this; it led to decision 26.
 
@@ -703,7 +703,8 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
   - It is the weakest of the three, "though with some good bits". He did not say which bits.
   - "I Feel Love" is "definitely the best", and he thinks that is partly because "we curated it more carefully".
   - The two newer songs will need work. The things in them that don't quite work "will be very useful to help us refine which types of things do work".
-- He did not mention choosing a song by movement, or the timings, so it is not known whether he tried the menu.
+- He liked opening the menu with palms together, and prefers it to hands on the head, which was the gesture in session 1 (decision 62). He did not mention the rest of the menu, or the timings.
+- He asked what the project has cost: about $71 at API list prices, from the session logs, up to the end of this session's work. Starting new sessions from the notes is cheaper than carrying on with a long one. Claude offered to move the older sessions of this file into an archive, and he chose to keep it as it is.
 - Claude's observations, not discussed with him: the core of "I Feel Love" (the laser figure, the avatar, the petals, the burst on "love" and the wind) was built in small steps in sessions 6 to 12, and he tried most of them and corrected them before the next. That led to many of the decisions from 45 to 61. The two newer songs were each built whole in one session, from Claude's ideas, before he saw anything. The additions of session 13 to "I Feel Love" were made that way too, so they have not been curated either.
 - Next: with him, go through what works and what does not, starting with "The Sea", and look for what the good parts have in common. Then improve the two newer songs. Suggested by Claude, not agreed: do it as "I Feel Love" was done, with one change at a time, tried before the next. What to ask is at the top of [open-questions.md](open-questions.md).
 - Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.

@@ -360,3 +360,9 @@ In the choruses of "I Feel Love", the laser figure bursts into petals on the wor
 Analysing a song should try to find its key beats, meaning the exact moments a listener waits for, and not only its tempo and sections. Big transitions can then land on them. "Love" in "I feel love" is the first example. How to look for them is under Method in [i-feel-love.md](tracks/i-feel-love.md).
 
 **Reason:** the user's, after trying the burst on "love" (decision 60): landing on the right key beat makes a lot of difference.
+
+## 62. Palms together opens the menu of songs (2026-12-24)
+
+Holding the palms together in front of the chest opens the menu for choosing a song. It replaces both hands on the head, from the starter gestures of session 1 (decision 27). The N key stays.
+
+**Reason:** the user's, after trying it: he liked it, and it is better than hands on the head.
