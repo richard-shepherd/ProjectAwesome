@@ -39,7 +39,7 @@ The plugin is in use, and works well so far. Unity's sample remains the fallback
 
 ## How the avatar follows the body (2026-12-24)
 
-Tested with a made-up person only. The user has not tried it yet.
+Tested with a made-up person, then tried by the user on 2026-12-24: "already really good", with definitely more to do.
 
 - `Shoulders` in the core measures the body from the shoulders, for the hands and the avatar alike. `AvatarBody` turns the pose into a life-sized shape and `AvatarLines` into four lines: hand to hand, down each side, and the head. `AvatarEffect` draws them. The numbers to tune are at the top of each.
 - It uses places in the picture, not `BodyPoint.Metres`, which is measured from the hips and may be poor when they are out of sight. So the avatar is flat: an arm reaching forward only looks shorter.

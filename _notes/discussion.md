@@ -452,5 +452,7 @@ Claude's view (not agreed):
 
 - Claude outlined the avatar of laser lines, and the user agreed to it as described (decision 48).
 - It is built and tested with a made-up person, standing, dancing and sitting. The webcam was not used.
-- The user has not tried it yet. Claude is least sure whether the avatar and the figure compete for attention on one monitor, which is why the A key turns it off.
-- Next: he tries it. Petals (step 1.3) wait until he has. The questions still to hear from him at the end of session 7 are still open.
+- He tried it: definitely more to do, but "already really good".
+- **He feels more in control of the effects with the avatar there than without it.** This goes against his earlier worry (session 3, behind decision 41) that effects would seem to come from the avatar and not from him. He is not sure it would hold in a real room with projection.
+- Claude's view (not agreed): the avatar shows him his own movement next to the effect it causes, so the link is easy to see. On a monitor nothing else does that, because he is outside the picture. In a room his own body may do the job. So this supports the avatar during stage 1, and decision 41 stays as it is until a projection trial.
+- Next: what more he wants from the avatar. Petals (step 1.3) after that. The questions still to hear from him at the end of session 7 are still open.

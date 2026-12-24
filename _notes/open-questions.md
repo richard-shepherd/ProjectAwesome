@@ -4,7 +4,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The avatar of laser lines (decision 48), once the user has tried it: does it feel like him, and does it compete with the figure for attention on one monitor? Are its size, place and brightness right, and is the trail too much or too little?
+- The avatar of laser lines (decision 48): what more does the user want from it? (He says there is definitely more to do. Not yet asked in detail, or answered: size, place, brightness, trail and lag.)
+- Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
 - Do the hand controls also work standing further back? As far as we know the user has only tried them sitting down.
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
