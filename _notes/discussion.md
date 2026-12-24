@@ -650,7 +650,7 @@ How they come in on "I Feel Love":
 
 - The user asked to add another song, and put "The Vengeful One" (Disturbed) in the music folder. He asked Claude to analyse it and find the significant moments for transformations, and to create more effects and transitions suitable for metal, leaving them to Claude's imagination.
 - The analysis is in [the-vengeful-one.md](tracks/the-vengeful-one.md). He has not confirmed the timings by ear.
-- The effects and how the song uses them are **Claude's choice, and he has not seen them yet**. Nothing here is agreed.
+- The effects and how the song uses them are **Claude's choice, made before he had seen any of it**. He tried it at the end of the session (below), but the details should not be treated as agreed.
 - Tested with a made-up person, in pictures. The webcam was not used, so how it feels is unknown.
 
 The idea behind them is a storm in the verses, walls that crack as the drums drop out, and an inferno in the choruses:
@@ -670,6 +670,7 @@ Also:
 
 ### Where things stand at the end of session 14
 
-- Next: he tries the new song. What to ask is at the top of [open-questions.md](open-questions.md). His detailed feedback on session 13 is still to come as well.
+- He tried it on 2026-12-24: "it was great fun". He will have some notes, but likely in a future session. He did not comment on any one effect, or on the timing.
+- Next: ask for those notes, and for his detailed feedback on session 13, which is still to come as well. What to ask is at the top of [open-questions.md](open-questions.md).
 - Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.

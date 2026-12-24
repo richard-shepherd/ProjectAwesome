@@ -83,7 +83,7 @@ Added in session 13 (Claude's first attempt; the user has tried them, and has no
 
 For these, a hand hanging at the person's side does nothing. They also have a more generous aim of their own (`HandPoint.Brush`), so that an easy reach covers the wall from floor to ceiling. The figure and the wind are aimed as before.
 
-Added in session 14, for "The Vengeful One" (Claude's first attempt, not yet tried by the user):
+Added in session 14, for "The Vengeful One" (Claude's first attempt; the user has tried them, and has not yet commented on each one):
 
 | Hands | What they do |
 |---|---|

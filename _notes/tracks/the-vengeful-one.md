@@ -1,6 +1,6 @@
 # Track analysis: The Vengeful One
 
-Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**.
+Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**. (He has tried the song in the app, and says it was "great fun", but did not mention the timing.).
 
 ## Beat
 
@@ -41,7 +41,7 @@ In order of how sharp the change is:
 4. **0:28.24**, where the whole band comes in for the first time.
 5. **The word "one"** in the title line, "I'm the vengeful one": 1:20.12, 2:27.88, 3:27.18 and 3:49.76. It is on the grid each time. The last is less certain, because the line is sung a little differently there.
 
-## What the app does with it (Claude's choice, not agreed)
+## What the app does with it (Claude's choice; the user has tried it, but has not agreed the details)
 
 | Time | What happens |
 |---|---|

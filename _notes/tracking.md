@@ -61,6 +61,7 @@ Tested with a made-up person, and tried by the user on 2026-12-24, at each stage
 - What went wrong in the petal figure, for later avatars: dark flaps of hair either side of a pale face look like a spaniel's ears; petals placed by chance leave dark holes that look like a nose, so the face is evenly covered; hair standing out all round looks like a sunflower; petals seen edge-on look like splinters; and clear features, a narrow waist and very long hair make it look female.
 - Fire (session 13): `AvatarFire` remembers where the joints were for the last 160 steps of 1/60 s, and the `Fire` shader draws flames that trail from them. The arms count as crossed when the wrists have passed each other by 0.10 m on the avatar, and are held there for 0.8 s. If it lights by accident, tune `HoldSeconds` and `CrossedBy` at the top of the file first.
 - Painting (session 13): the numbers to tune are at the top of `Garden.cs`: `PlantBelow` (how low a hand must point, in metres), `SlowSweep`, `FastSweep`, `ClimbReach` and `ClimbSpeed`. For throwing fireworks they are at the top of `Fireworks.cs`: `ThrowSpeed` (2.4 m/s at the wall) and `HardThrow`.
+- Metal effects (session 14): the numbers to tune are at the top of each file. `Lightning.cs`: `StrikeSpeed` (how quickly a hand must come down, in metres a second at the wall) and `SureReach`. `WallFire.cs`: `HandWidth`, `RiseSeconds`, `FallSeconds` and `WaveSweep`. `Cracks.cs`: `HandReach`, `HandGrowth` and `AloneGrowth`. `Wings.cs`: `Stiff` and `Damping`. `Embers.cs`: `SwirlPerMetre`.
 - Backing dancers (session 13): `Dancers` keeps the avatar's lines for about the last 2 s and draws them again on the other walls, so they cost very little. They appear only while the avatar is light, not petals.
 - Keep raw tracking data available for recording (see smoothing, below).
 
@@ -70,7 +71,7 @@ Tested with a made-up person, and tried by the user on 2026-12-24, at each stage
 - Depth is estimated from a flat image, so left/right and up/down should be better than towards/away.
 - The person must face the camera and stand far enough back for their arms to stay in view.
 - Painting uses the hand's position in the picture, not true pointing at a wall. The hand must be held out from the body, so that an arm hanging down paints nothing (`HandPoint.Reach`).
-- Movements can be recorded with R and played back with Y (`Recording`, session 13). Only the points of the body are kept, never pictures. The plain text files are in `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Project Awesome\recordings`, outside the repo.
+- Movements can be recorded with R and played back with Y (`Recording`, session 13). Only the points of the body are kept, never pictures. The plain text files are in `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Project Awesome\recordings`, outside the repo. Since session 14 each file name ends with the song, and Y plays the latest one made with the song that is playing. Older files count as "I Feel Love".
 - The camera's own delay is unknown until measured. The rest is given above.
 
 ## Principle

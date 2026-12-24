@@ -4,7 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The second song and the metal effects, built in session 14 and **not yet seen by him**. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
+- The second song and the metal effects, built in session 14. He has tried them: "great fun". He has notes, likely for a future session, so start by asking for them. None of the points below is answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
   - Do the big changes land where they should? The walls breaking at 1:10.59 matters most. The word "one" (1:20.12) was found by measuring, and has not been checked by ear.
   - For each effect: keep, change or drop? Lightning, cracks, shattering walls, flames, embers, wings, and the frozen room.
   - Lightning: is a quick downward sweep easy, and does it strike when he only lowers his arms?
@@ -41,7 +41,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Plan
 
-- Once his feedback on session 13 is dealt with, is stage 1 finished? If so, stage 2 starts with proper research into depth cameras and prices ([plan.md](plan.md)).
+- Once his feedback on sessions 13 and 14 is dealt with, is stage 1 finished? If so, stage 2 starts with proper research into depth cameras and prices ([plan.md](plan.md)).
 - Where does the avatar coming and going (decision 41) go in the order of work? It is not in [plan.md](plan.md) yet. (A first music-led plan, and flowers that turn into fireworks, were built in session 13.)
 - After stage 1: is a VR headset worth having as a development tool, to judge the simulated room before buying projectors? (Waiting until then is decision 43.)
 
