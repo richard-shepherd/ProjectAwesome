@@ -60,7 +60,7 @@ namespace ProjectAwesome.App
             _frameTime = Mathf.Lerp(_frameTime, Time.unscaledDeltaTime, 0.05f);
             Keys();
             _state = _music.Tick(dt);
-            _lasers.Tick(_body.Read(dt), _state, _avatar.Change.Wish.Body, dt);
+            _lasers.Tick(_body.Read(dt), _state, _avatar.Change.Wish, _avatar.Formed, dt);
             _avatar.Tick(_state, dt);
         }
 

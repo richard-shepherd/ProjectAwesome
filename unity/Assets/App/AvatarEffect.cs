@@ -55,6 +55,8 @@ namespace ProjectAwesome.App
         public bool Wanted { get => _body.Wanted; set => _body.Wanted = value; }
         /// <summary>How it is changing between petals and light.</summary>
         public AvatarChange Change => _change;
+        /// <summary>How much of it petals have covered, 0 to 1.</summary>
+        public float Formed => _petals.Formed;
 
         public void Dispose()
         {

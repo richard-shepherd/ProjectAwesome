@@ -150,6 +150,50 @@ public class ChangeTests
         Assert.All(s.Seen.Where(p => p.Loose < 1), p => Assert.InRange(p.Place.X, -0.6f, 0.6f));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void The_figure_bursts_on_a_beat_just_after_the_avatar_has_formed(float energy)
+    {
+        const float beatsASecond = 125 / 60f;
+        var s = new Stander { Energy = energy };
+        var figure = new FigureBreak();
+        float time = 0, formed = 0, began = 0, over = 0;
+        double beat = 0;
+        void Step()
+        {
+            time += Dt;
+            s.Music.Beat = time * beatsASecond;
+            figure.Update(s.Change.Wish, s.Petals.Formed, s.Music, Dt);
+            if (formed == 0 && s.Petals.Formed >= 0.98f) formed = time;
+            if (began == 0 && figure.Share > 0) { began = time; beat = s.Music.Beat; }
+            if (over == 0 && figure.Share >= 1) over = time;
+        }
+        s.Run(1, each: Step);
+        s.Want(1);
+        s.Run(12, each: Step);
+        Assert.InRange(began - formed, 0.1f, 0.75f);
+        Assert.InRange(beat - Math.Floor(beat), 0, 0.05);
+        Assert.InRange(over - began, 0.2f, 0.5f);
+        // From the start of the change, in all.
+        Assert.InRange(began - 1, energy > 0 ? 1.5f : 4, energy > 0 ? 5 : 9.5f);
+        s.Want(0);
+        s.Run(8, each: Step);
+        Assert.Equal(0, figure.Share);
+    }
+
+    [Fact]
+    public void The_figure_stays_whole_if_they_change_their_mind_before_the_avatar_has_formed()
+    {
+        var s = new Stander();
+        var figure = new FigureBreak();
+        void Step() { figure.Update(s.Change.Wish, s.Petals.Formed, s.Music, Dt); Assert.Equal(0, figure.Share); }
+        s.Want(1);
+        s.Run(3, each: Step);
+        s.Want(0);
+        s.Run(6, each: Step);
+    }
+
     [Fact]
     public void The_person_can_change_it_until_the_music_next_does()
     {

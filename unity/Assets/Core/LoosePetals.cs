@@ -7,14 +7,14 @@ namespace ProjectAwesome.Core
 {
     /// <summary>
     /// The petals that the laser figure breaks up into. They blossom along its lines, exactly where the light is about
-    /// to give way, and come loose into the room, where the air carries them. When the light returns, they blow away.
+    /// to give way, and burst out into the room, where the air carries them. When the light returns, they blow away.
     /// They are measured as AvatarPetals are, so that both can be drawn together.
     /// </summary>
     public sealed class LoosePetals
     {
         // To be tuned by eye. Metres and seconds.
         public const int Count = 1500;
-        private const float ShortestHeld = 0.25f, LongestHeld = 0.9f, BlossomSeconds = 0.25f;
+        private const float ShortestHeld = 0.05f, LongestHeld = 0.3f, BlossomSeconds = 0.1f, GentleBurst = 1, SuddenBurst = 4;
         private const float RingInner = 2.0f, RingOuter = 3.2f, RingBottom = 0.3f, RingTop = 3.1f;
         private const float FrontShare = 0.75f, FrontHalfAngle = 1.05f; // most stay where the person faces
         private const float HomePull = 0.45f, FastestHome = 0.5f, DepthPull = 0.9f, Flutter = 0.16f;
@@ -173,7 +173,7 @@ namespace ProjectAwesome.Core
             }
         }
 
-        /// <summary>Blossoms on the line and moves with it, and then lets go with the speed it had.</summary>
+        /// <summary>Blossoms on the line and moves with it, and then bursts away from the middle, with the speed it had as well.</summary>
         private void Ride(ref One p, FigureLine figure, float dt)
         {
             var place = figure.At(p.Copy, p.Along);
@@ -190,7 +190,9 @@ namespace ProjectAwesome.Core
             p.Left -= dt;
             if (p.Left > 0) return;
             p.Stage = Stage.Loose;
-            p.Speed += new Vector3(Next() - 0.5f, Next() - 0.4f, Next() - 0.5f) * 0.7f;
+            var outwards = place - figure.Copy(p.Copy).Centre;
+            p.Speed += outwards / Math.Max(outwards.Length(), 0.05f) * Maths.Lerp(GentleBurst, SuddenBurst, Next())
+                + new Vector3(Next() - 0.5f, Next() - 0.4f, Next() - 0.5f) * 1.2f;
         }
 
         private void Fly(ref One p, AirField air, float dt)

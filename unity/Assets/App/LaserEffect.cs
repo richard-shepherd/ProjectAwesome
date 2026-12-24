@@ -5,13 +5,13 @@ using UnityEngine;
 namespace ProjectAwesome.App
 {
     /// <summary>
-    /// One figure under the person's control, plus any they have left hanging in the room. As petals take over, all of
-    /// them break up into petals, which the hands then stir as wind.
+    /// One figure under the person's control, plus any they have left hanging in the room. Once the avatar has turned to
+    /// petals, all of them burst into petals too, which the hands then stir as wind.
     /// </summary>
     public sealed class LaserEffect : System.IDisposable
     {
         private const int MaxHanging = 6;
-        private const float FadeSeconds = 1.5f, BrokenAt = 0.7f; // gone well before the avatar has gathered
+        private const float FadeSeconds = 1.5f;
 
         private sealed class Hanging
         {
@@ -29,6 +29,7 @@ namespace ProjectAwesome.App
         private readonly List<FigureLine> _lines = new List<FigureLine>();
         private readonly float[] _light = new float[Spirograph.LinePoints];
         private readonly GraphicsBuffer _lightBuffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, Spirograph.LinePoints, 4);
+        private readonly FigureBreak _break = new FigureBreak();
         private float _broken = -1;
         private readonly Stack<SpirographRenderer> _spare = new Stack<SpirographRenderer>();
 
@@ -64,11 +65,13 @@ namespace ProjectAwesome.App
             foreach (var r in _spare) r.Dispose();
         }
 
-        /// <param name="petals">How far petals have taken over from light, 0 to 1.</param>
-        public void Tick(in BodyInput body, in MusicState music, float petals, float dt)
+        /// <param name="wish">How the avatar is changing between light and petals.</param>
+        /// <param name="formed">How much of the avatar petals have covered, 0 to 1.</param>
+        public void Tick(in BodyInput body, in MusicState music, in PetalWish wish, float formed, float dt)
         {
             Petals.Finish();
-            float broken = Mathf.Clamp01(petals / BrokenAt);
+            _break.Update(wish, formed, music, dt);
+            float broken = _break.Share;
             if (broken != _broken)
             {
                 _broken = broken;

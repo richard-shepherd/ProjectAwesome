@@ -337,9 +337,9 @@ The first change to petals on "I Feel Love" goes to pink, red and orange instead
 
 ## 58. The laser figure breaks up into petals, and the hands become wind (2026-12-24)
 
-When petals take over, the laser figure breaks up into petals, which scatter into the room. The hands then stir them as wind: a sweep makes a gust that can travel round the side walls, circling makes a whirlpool, gentle movement lets them drift, and still hands leave them floating. When the light returns, the petals blow away and the figure comes back. Fills in the third part of decision 51.
+When petals take over, the avatar gathers fully first. A split second later, the laser figure suddenly breaks up into petals, which scatter into the room. The hands then stir them as wind: a sweep makes a gust that can travel round the side walls, circling makes a whirlpool, gentle movement lets them drift, and still hands leave them floating. When the light returns, the petals blow away and the figure comes back. Fills in the third part of decision 51.
 
-**Reason:** the user agreed to Claude's outline of the wind. The breaking up was his idea ("that would be cool!"), and it also supplies the petals to stir.
+**Reason:** the user agreed to Claude's outline of the wind. The breaking up was his idea ("that would be cool!"), and it also supplies the petals to stir. The order was his too: in the first version both happened at once, and he thought it better for the figure to burst afterwards.
 
 ## 59. Natural petal colours throughout (2026-12-24)
 

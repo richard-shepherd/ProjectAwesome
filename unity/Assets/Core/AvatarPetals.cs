@@ -277,6 +277,16 @@ namespace ProjectAwesome.Core
         public bool Visible { get; private set; }
         /// <summary>How much of a part of the body petals have covered, 0 to 1. Those thrown off by dancing still count.</summary>
         public float Cover(Joint joint) => _cover[(int)joint];
+        /// <summary>How much of the whole avatar petals have covered, 0 to 1.</summary>
+        public float Formed
+        {
+            get
+            {
+                float sum = 0;
+                foreach (float c in _cover) sum += c;
+                return sum / _cover.Length;
+            }
+        }
         /// <summary>How strongly the light of that part should show, 0 to 1. It stays until petals have nearly covered it.</summary>
         public float Light(Joint joint) => 1 - Maths.Smooth((Cover(joint) - 0.25f) / 0.65f);
 

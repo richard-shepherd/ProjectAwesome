@@ -65,9 +65,11 @@ public class WindTests
     {
         var s = new Scene();
         var line = Enumerable.Range(0, 3).SelectMany(c => Enumerable.Range(0, 900).Select(i => s.Figures[0].At(c, i / 900f))).ToArray();
-        s.Run(0.2f, shareEachSecond: 1);
-        Assert.True(s.Seen.Count() > 20);
-        Assert.All(s.Seen, p => Assert.True(line.Min(q => Vector3.Distance(q, FromPerson(p))) < 0.02f));
+        // All of it at once, so that everything is seen in the first moment.
+        s.Share = 0.999f;
+        s.Run(0.04f, shareEachSecond: 1);
+        Assert.True(s.Seen.Count() > 1000);
+        Assert.All(s.Seen.Take(200), p => Assert.True(line.Min(q => Vector3.Distance(q, FromPerson(p))) < 0.02f));
         s.Run(3, shareEachSecond: 1);
         Assert.Equal(LoosePetals.Count, s.Seen.Count());
         s.Run(6);
@@ -163,7 +165,7 @@ public class WindTests
                 var at = FromPerson(p);
                 float r = MathF.Sqrt(at.X * at.X + at.Z * at.Z);
                 bool fine = r is > 1.2f and < 4.6f && at.Y is > -0.6f and < 4 && MathF.Abs(p.Normal.Length() - 1) < 0.01f;
-                if (last.TryGetValue(p.Seed, out var before)) fine &= Vector3.Distance(before, at) < 8 * dt + 0.02f;
+                if (last.TryGetValue(p.Seed, out var before)) fine &= Vector3.Distance(before, at) < 9 * dt + 0.02f;
                 if (!fine) Assert.Fail($"from {before} to {at}");
                 last[p.Seed] = at;
             }

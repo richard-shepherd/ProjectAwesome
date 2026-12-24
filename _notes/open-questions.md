@@ -4,6 +4,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
+- The burst of the laser figure (decision 58), once he has tried it: is the pause right, and does it come too late in chorus 1 for someone calm? Should the figure also wait for the avatar when the light returns?
 - The wind (decision 58), once he has tried it: is it strong enough, or too strong? Does it feel like his hands moving the air? Are there enough petals to stir? Does he miss the laser figure during the choruses? Does it run smoothly with the webcam on?
 - Do the colours of the later choruses work (decision 59)?
 - What else could be going on in the room, besides what the person controls? (The user's idea, from the build-up of petals: it will be good to have, "maybe in addition to the things you control".)

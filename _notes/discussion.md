@@ -573,7 +573,9 @@ The user tried the new colours: "it looks so much better now", and the petals tu
 
 Claude's choices, to be judged by the user:
 
-- Petals blossom along the figure's lines, follow it for a moment, and then come loose, as the line gives way in pieces. The figure is gone well before the avatar has gathered. In verse 3 it crumbles slowly, over about 30 seconds, while the hands turn from shaping it to stirring the petals.
+- At first the figure broke up while the avatar gathered. The user saw this in the test pictures, and asked for it to come afterwards, a split second later and suddenly. Now it waits until the avatar's petals have really landed, and then bursts on the next beat, in about a third of a second. Petals blossom along its lines and fly outwards.
+- So the burst comes later for calm people, who gather slowly. In tests it came at 1:41 for someone swaying in chorus 1 (which starts at 1:35), at 2:54 for someone dancing in chorus 2 (2:51), and at 5:00 in chorus 3, just before it starts.
+- When the light returns, the figure still comes back while the avatar's petals leave, not afterwards.
 - Figures left hanging break up too. The space bar does nothing while the figure is petals.
 - The wind starts and stops with the figure, so hands do not stir the few loose petals in the verses.
 - Each hand is separate. The wind is where the hand points, as with the figure, and not at the avatar's hands (decision 41).
