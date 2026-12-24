@@ -26,7 +26,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ### To settle by trying them out
 
-- Do the mouse controls for the spirograph figures feel right, and how should they map to two real hands? (See [first-run.md](first-run.md).)
+- How should the controls for the spirograph figures map to two real hands? (With the mouse the user felt in control, but found it a bit unnatural, and expects body gestures to be better. The controls are in [platform.md](platform.md).)
+- Do the colours and brightness suit each section of "I Feel Love", and is it anything like the planetarium show? (Asked, not yet answered.)
 - How long do figures left hanging stay? (For now, until there are more than six.)
 - Which gestures, and what does each do? (Starter set in [discussion.md](discussion.md).)
 - How does the system know when the person is painting, and when they are only moving?

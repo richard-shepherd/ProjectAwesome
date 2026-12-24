@@ -26,12 +26,11 @@ Claude may commit. **Claude must not push: the user does all pushing.** The main
 
 At the start of a session, read these to pick up where the discussion left off. Update them as the discussion progresses.
 
-- [_notes/first-run.md](_notes/first-run.md): **start here.** The first version runs in Unity; the next step is the user's feedback on it
 - [_notes/discussion.md](_notes/discussion.md): running notes, by session
 - [_notes/decisions.md](_notes/decisions.md): decisions made, with reasons
 - [_notes/open-questions.md](_notes/open-questions.md): questions still to be settled
-- [_notes/platform.md](_notes/platform.md): software platform research, approach (Unity, tentative), and how to compile and check the project
-- [_notes/plan.md](_notes/plan.md): order of work
+- [_notes/platform.md](_notes/platform.md): software platform research, approach (Unity, tentative), how to run and check the project, and the controls
+- [_notes/plan.md](_notes/plan.md): order of work, and which step comes next
 - [_notes/tracking.md](_notes/tracking.md): tracking research, webcam and depth cameras
 - [_notes/tracks/i-feel-love.md](_notes/tracks/i-feel-love.md): analysis of the first track, with sections, timings and method
 - [_notes/earlier-version.md](_notes/earlier-version.md): what the old video shows (background, not to be copied)

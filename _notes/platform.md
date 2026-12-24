@@ -38,9 +38,24 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 ## Running Unity (from the first run, 2026-12-23)
 
+- To run it: open the project from the Hub and press Play (an empty scene is fine). To set the Hub up again, locate the editor on the Installs page, then add `D:\code\ProjectAwesome\unity` on the Projects page.
 - The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
 - To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
 - To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not.
 - Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.
 - To compile without Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders.
 - The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. A built copy used the NVIDIA card. The editor itself has not been checked.
+
+## Controls
+
+| Control | What it does |
+|---|---|
+| Move the mouse | The figure follows; quick movement opens up its loops |
+| Hold left, sideways | Spin |
+| Hold left, up or down | More or fewer loops |
+| Wheel | Size, standing in for how far apart the hands are |
+| Space / Backspace | Leave a copy hanging / clear the copies |
+| Hold right / Home | Look around / face front |
+| Tab / G / H | Room or flat view / wall guides / help text |
+| Left, Right / P | Skip 10 s / pause |
+| `[` / `]` | Visuals later / earlier, by 10 ms |

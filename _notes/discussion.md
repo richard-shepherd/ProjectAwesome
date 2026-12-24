@@ -415,7 +415,7 @@ Claude's view (not agreed):
 
 - Decisions 42 to 46 were added. Step 1.1 is written and tested outside Unity, but has not run in Unity.
 - The user is installing Unity, and will start a new session when it is done.
-- Next: the first run, following [first-run.md](first-run.md). The user then tries it and judges whether he feels in control.
+- Next: the first run, following the first-run notes (since folded into [platform.md](platform.md)). The user then tries it and judges whether he feels in control.
 
 ## Session 6: 2026-12-23 to 24
 
@@ -423,4 +423,6 @@ Claude's view (not agreed):
 - Claude opened the project, then built and photographed a temporary copy. The drawing of the glowing lines was replaced, which cured stray marks at the tips and a slowdown with several figures. Details in [platform.md](platform.md).
 - No new decisions.
 - The user ran it, and says it looks good.
-- Next: whether he feels in control and whether the pulse is on the beat (questions in [first-run.md](first-run.md)), then webcam tracking, step 1.2 of [plan.md](plan.md).
+- He felt in control, though the mouse was a bit unnatural, and he thinks body gestures will be better. He found the pulse on the beat, so the beat timing stays as it is, although measurements had suggested it might be about 30 ms early.
+- He asked how to make it full screen.
+- Next: webcam tracking, step 1.2 of [plan.md](plan.md). Claude has suggested it, and the user has not yet said to start.
