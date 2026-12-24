@@ -25,6 +25,8 @@ Steady at about 125.1 beats per minute from start to finish, with no drift found
 
 ## What it suggests (Claude's view, not agreed)
 
+When the petals and lasers change over is now agreed in decision 51 ([decisions.md](../decisions.md)): a few big changes, and not one with each phrase as suggested here.
+
 - Verse phrases start about every 15 to 16 s, with gaps of about 5 s. Petals could gather with each phrase and loosen into laser lines in each gap.
 - The choruses suit the fullest petals. The 3:17-4:13 instrumental suits lasers alone: sparse at first, then filling the room at 3:42, the clearest single change within the track.
 - Skip the near silence at each end when playing.

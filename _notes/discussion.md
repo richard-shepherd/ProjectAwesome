@@ -518,4 +518,12 @@ His response to the hair: "looks great". He is sure we will spend a lot of time 
   - The mane is about shoulder length, still loose and swept to one side.
 - He suggested that we may want male and female versions of each avatar. This is for later, not now, and is not decided. It is in [open-questions.md](open-questions.md). (Claude's view, not agreed: it fits with the later stage when each avatar is refined. For the petal avatar, the differences so far are a few numbers for the body shape, the hair length and how clear the face is.)
 - He has not said whether moving to shed petals and being still to gather them feels right.
-- Next: his reaction, then the transitions. What to ask him is at the top of [open-questions.md](open-questions.md).
+
+### Where things stand at the end of session 10
+
+- Decisions 51 to 53 were added. Part 1 of the petals is built. Everything is committed, and the user does the pushing.
+- Next: he tries the petal avatar himself, standing back from the webcam (press Play, then S). What to ask him is at the top of [open-questions.md](open-questions.md). How it feels matters most, because pictures cannot show it and the transitions build on it.
+- Then part 2, the transitions, as described in decision 51: first on the S key, then following the music. Part 3 is the hands as wind.
+- Where part 2 starts in the code: `AvatarEffect` only fades between the two for now (`_petalShare`). Each petal in `AvatarPetals` already has a flight of its own, and can be let go and brought back. The track file has nothing yet to say when petals are wanted.
+- Not tried: the petals with the real webcam running, for feel or for frame rate.
+- Still to hear from him, from earlier sessions: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.

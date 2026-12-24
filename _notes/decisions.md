@@ -292,7 +292,7 @@ The avatar's hair hangs down and flows round the head and shoulders, with a litt
 
 The user agreed to Claude's outline, to be judged by trying it:
 
-- The avatar is made of thousands of separate petals: dense at the head and body, looser at the edges, with strays always drifting round it. They are soft and tinted, and catch the light instead of glowing. The long hair stays, as streams of petals.
+- The avatar is made of thousands of separate petals: dense at the head and body, looser at the edges, with strays always drifting round it. They are soft and tinted, and catch the light instead of glowing. The long hair stays, as streams of petals. (Since then about shoulder length, decision 53.)
 - Moving quickly sheds petals, only from the part that moves. They fly the way they were thrown, then curl back. Being still settles them. (Claude is least sure of this part. It is easy to reverse.)
 - When petals take over, the hands act like wind on the petals in the air, in place of the laser figure.
 - Lasers to petals: loose petals drift in, then gather from the head down as the light fades. Petals to lasers: they blow away and leave the lines behind. The music decides when, and the person shapes how: gentle movement dissolves, sudden movement bursts.
@@ -303,7 +303,7 @@ The user agreed to Claude's outline, to be judged by trying it:
 
 The petal avatar should have fewer petals, because it looked too solid and tightly packed. Its hair looked like a spaniel's ears, and its face was a bit dog-like too, so both should change.
 
-**Reason:** the user's choice after seeing pictures of the first version (decision 51). Otherwise, "the petals look good". How to change the hair and face was left to Claude; see session 10 in [discussion.md](discussion.md).
+**Reason:** the user's choice after seeing pictures of the first version (decision 51). Otherwise, "the petals look good". How to change the hair and face was left to Claude; see session 10 in [discussion.md](discussion.md). The face was then toned down by decision 53.
 
 ## 53. A more unisex petal avatar, with less facial definition (2026-12-24)
 
