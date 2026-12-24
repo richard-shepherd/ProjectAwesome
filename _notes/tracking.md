@@ -1,6 +1,6 @@
 # Tracking options
 
-Researched by web search on 2026-12-22. Nothing has been installed, tried or priced. Stage 1 uses the webcam (decision 28); a depth camera follows in stage 2.
+Researched by web search on 2026-12-22. The MediaPipe plugin was installed and tested on 2026-12-24 (below). No depth camera has been tried or priced. Stage 1 uses the webcam (decision 28); a depth camera follows in stage 2.
 
 ## Webcam tracking is feasible
 
@@ -16,9 +16,20 @@ Two ways to use it in Unity:
 
 Leaning towards the plugin, with Unity's sample as the fallback. To be settled by a quick trial in step 1.2.
 
+## The plugin in our project (tested 2026-12-24)
+
+- `tools/get-mediapipe.ps1` downloads version 0.16.3, checks it, and keeps only the Windows library, the scripts and the three body models (68 MB of files, ignored by git).
+- `PoseTracker` runs it on a thread of its own, and skips to the newest picture. `Webcam` looks after the camera, and `TrackingPanel` draws the stick figure. `BodyPose` in the core holds the 33 points, with a confidence for each.
+- Time for each picture on the laptop's processor: lite 16 ms, full 24 ms, heavy 83 ms. We use full (`poseModel` in `settings.json`). Drawing stayed at 60 frames a second.
+- From a picture reaching the app to its pose being used: about 33 ms. The camera's own delay comes on top, and has not been measured.
+- MediaPipe's test photo came out right, with left and right as in a mirror. Pressing Play twice in the editor works.
+- The external webcam, "1080P FHD USB Webcam", is chosen by name in `settings.json` (`camera`). If it is missing another camera is used until it returns. This switching has not been tried with real cameras, nor has closing the laptop's lid.
+- That webcam gave only 15 pictures a second, though it offers 30 at 1280 x 720. Probably it slows down in low light: at that size its uncompressed format offers 10, so a slow USB connection does not explain it. Not confirmed. More light is the first thing to try.
+- MediaPipe smooths the points itself between pictures, so they are not truly raw.
+
 ## What step 1.2 needs from the code (Claude's notes, 2026-12-24)
 
-- `BodyInput` in `unity/Assets/Core/BodyInput.cs` holds only one pointing direction, how far apart the hands are, and whether the person is holding the effect. Two hands and the avatar need more: body points, with the tracker's confidence in each.
+- (Body points and confidence now exist in `BodyPose`, but `BodyInput` does not use them yet.) `BodyInput` in `unity/Assets/Core/BodyInput.cs` holds only one pointing direction, how far apart the hands are, and whether the person is holding the effect. Two hands and the avatar need more: body points, with the tracker's confidence in each.
 - The mouse and keyboard should go on working beside the webcam, for testing.
 - With the mouse, holding the button switches between moving a figure and reshaping it. What does that job with two hands is not settled.
 - The `LaserLine` shader draws closed loops only. An avatar of laser lines needs open lines, so the shader needs a small extension.

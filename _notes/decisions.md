@@ -258,3 +258,9 @@ Songs stay in `D:\music\ProjectAwesome`, and the analysis refers to them by file
 The user gave the explicit instruction to start. The first laser effect is glowing, looping figures whose size, spin and complexity follow the person's movement. Beams fanning out across the walls can follow.
 
 **Reason:** they are the best test of whether the person feels in control.
+
+## 47. Webcam tracking next, with the external webcam (2026-12-24)
+
+Webcam tracking (step 1.2) comes before the full-screen app. It uses the user's external webcam, not the laptop's own.
+
+**Reason:** the user will often use an external monitor with the laptop closed.

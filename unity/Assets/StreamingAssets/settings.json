@@ -5,5 +5,10 @@
   "roomDepth": 4.0,
   "roomHeight": 2.4,
   "eyeHeight": 1.6,
-  "pixelsPerMetre": 360
+  "pixelsPerMetre": 360,
+  "camera": "1080P FHD USB Webcam",
+  "cameraWidth": 1280,
+  "cameraHeight": 720,
+  "cameraRate": 30,
+  "poseModel": "full"
 }

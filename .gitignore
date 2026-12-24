@@ -17,3 +17,8 @@
 *.mp3
 *.wav
 *.flac
+
+# Fetched by tools/get-mediapipe.ps1
+/unity/Packages/com.github.homuler.mediapipe/
+/unity/Assets/StreamingAssets/models/
+/unity/Assets/StreamingAssets/models.meta

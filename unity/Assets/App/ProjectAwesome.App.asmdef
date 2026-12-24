@@ -1,7 +1,7 @@
 {
   "name": "ProjectAwesome.App",
   "rootNamespace": "ProjectAwesome.App",
-  "references": ["ProjectAwesome.Core"],
+  "references": ["ProjectAwesome.Core", "Mediapipe.Runtime"],
   "autoReferenced": true,
   "noEngineReferences": false
 }

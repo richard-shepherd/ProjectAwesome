@@ -61,3 +61,4 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 | Tab / G / H | Room or flat view / wall guides / help text |
 | Left, Right / P | Skip 10 s / pause |
 | `[` / `]` | Visuals later / earlier, by 10 ms |
+| C | Webcam picture with stick figure, stick figure only, or neither |

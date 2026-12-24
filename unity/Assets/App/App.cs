@@ -10,6 +10,7 @@ namespace ProjectAwesome.App
         private MusicPlayer _music;
         private IBodySource _body;
         private LaserEffect _lasers;
+        private Webcam _webcam;
         private MusicState _state;
         private bool _help = true;
         private float _frameTime = 1 / 60f;
@@ -37,6 +38,9 @@ namespace ProjectAwesome.App
                 _lasers = new LaserEffect(room);
                 _music = gameObject.AddComponent<MusicPlayer>();
                 _music.Load(settings.LoadTrack(), settings.musicFolder);
+                _webcam = gameObject.AddComponent<Webcam>();
+                _webcam.Begin(settings);
+                gameObject.AddComponent<TrackingPanel>().Webcam = _webcam;
             }
             catch (System.Exception e)
             {
@@ -82,7 +86,7 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 420, 330),
+            GUI.Label(new Rect(16, 40, 420, 350),
                 "Move: the figure follows, and quick movement opens it up\n" +
                 "Hold left and move sideways: spin it\n" +
                 "Hold left and move up or down: more or fewer loops\n" +
@@ -92,6 +96,7 @@ namespace ProjectAwesome.App
                 "Tab: room or flat view    G: wall guides\n" +
                 "Left / Right: skip 10 s    P: pause\n" +
                 "[ and ]: visuals later or earlier\n" +
+                "C: webcam picture, stick figure only, or neither\n" +
                 "H: hide this\n\n" +
                 $"{_state.Section?.name}  {(int)_state.Time / 60}:{(int)_state.Time % 60:00}{(_music.Paused ? "  (paused)" : "")}\n" +
                 $"Visual offset {_music.VisualOffset * 1000:0} ms    {1 / _frameTime:0} frames per second\n" +

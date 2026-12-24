@@ -431,3 +431,10 @@ Claude's view (not agreed):
 - Step 1.1 is done, apart from the fans of beams (decision 46), which have no place in the order yet.
 - Next: the user chooses between the full-screen app and webcam tracking, step 1.2 of [plan.md](plan.md). He has not said to start either. What webcam tracking needs from the code is in [tracking.md](tracking.md).
 - Still to hear from him: whether the colours suit each section, and whether it is anything like the planetarium show.
+
+## Session 7: 2026-12-24
+
+- The user chose webcam tracking, starting with the MediaPipe plugin, and asked for the external webcam to be used (decision 47).
+- Claude suggested three parts, with the user trying each: a stick figure that follows him, the hands shaping the lasers, then a crude avatar of laser lines. He said to start.
+- The first part is written and tested. Results in [tracking.md](tracking.md).
+- Next: the user tries the stick figure, at the distance and in the light he will use.

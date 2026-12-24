@@ -4,7 +4,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- Which comes first: a full-screen app (F11 to switch, Esc to leave, started with a double-click), or webcam tracking, step 1.2? Claude offered the app when the user asked how to go full screen. He has not chosen yet.
+- Does the stick figure follow the user well enough, at the distance and in the light he will use?
+- When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
 ## Setting
 
@@ -52,7 +53,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 - Which tracking devices, how many, where to place them, and is the latency good enough?
 - Which depth camera to buy for stage 2, and at what price?
-- Which webcam tracking route: the MediaPipe plugin or Unity's own version? (Settle by trial, see [tracking.md](tracking.md).)
+- Is the MediaPipe plugin good enough to keep, or should Unity's own version be tried? (It passed Claude's tests, see [tracking.md](tracking.md). The user has yet to try it.)
 - If someone else walks in, how does the system decide who the performer is?
 - Are simple hand shapes enough, or are precise fingers essential?
 - How reliably can facing direction be detected, especially facing away from the sensor?
