@@ -112,5 +112,42 @@ public class MusicTests
         }
     }
 
+    [Fact]
+    public void Petals_wear_one_set_of_colours_from_the_first_to_the_last()
+    {
+        var track = Load();
+        var t = new TrackTimeline(track);
+        for (int i = 0; i < track.petals.Length; i++)
+        {
+            if (track.petals[i].body < 1) continue;
+            // From the build-up before, unless they gather slowly, until those blown away have left.
+            float from = track.petals[i].over > 0 ? track.petals[i].at + 2 : track.petals[i - 1].at, to = track.petals[i + 1].at + 10;
+            var formed = t.At(track.petals[i + 1].at - 5);
+            for (float s = from; s < to; s += 0.1f)
+            {
+                var now = t.At(s);
+                // They wander a little, as all the avatar's colours do.
+                Assert.True(Apart(now.PetalHue, formed.PetalHue) < 0.075f, $"another colour at {s}");
+                Assert.True(Apart(now.PetalAccentHue, formed.PetalAccentHue) < 0.075f, $"another second colour at {s}");
+                // A quick change starts about two seconds before the figure takes its new colour.
+                bool figureChanging = track.petals[i].over == 0 && s < track.petals[i].at + 3.5f;
+                if (now.PetalGoal < 1 || figureChanging) continue;
+                Assert.True(Apart(now.PetalHue, now.Hue) - 0.08f > 0.15f, $"too close to the figure at {s}");
+            }
+        }
+    }
+
+    [Fact]
+    public void The_first_petals_are_blossom()
+    {
+        var t = new TrackTimeline(Load());
+        for (float s = 84; s < 124; s += 0.1f)
+        {
+            // Pink, through red, to orange.
+            Assert.True(Apart(t.At(s).PetalHue, 0.95f) < 0.06f);
+            Assert.True(Apart(t.At(s).PetalAccentHue, 0.04f) < 0.06f);
+        }
+    }
+
     private static float Apart(float a, float b) => MathF.Abs(a - b - MathF.Round(a - b));
 }

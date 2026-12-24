@@ -81,7 +81,7 @@ namespace ProjectAwesome.App
         private void DrawPetals(in MusicState music)
         {
             float brightness = PetalBrightness * (0.75f + 0.25f * music.Intensity) * (1 + 0.12f * _mood.Pulse);
-            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.AvatarHue) * brightness, Soft(music.AvatarAccentHue) * brightness, _mood.Flow);
+            _petalDrawing.Draw(_petals, new Vector3(0, 0, Distance), Soft(music.PetalHue) * brightness, Soft(music.PetalAccentHue) * brightness, _mood.Flow);
         }
 
         private void DrawLight(in MusicState music)

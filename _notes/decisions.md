@@ -322,3 +322,15 @@ The face may be more solid than the body, but much less than it was. Refines dec
 The avatar changes between light and petals by itself, at the points in the song agreed in decision 51. The S key still changes it by hand.
 
 **Reason:** the user asked for both. What S does when the music has its own plans was left to Claude: it holds until the next point where the music changes the avatar.
+
+## 56. Transitions happen in the colours of what is coming (2026-12-24)
+
+**Working direction**, to be judged by trying it. The effects of a transition use the colour scheme it leads to, not the one it leaves. It was raised for the change to petals, and the user expects it to apply to other transitions too.
+
+**Reason:** the user's, after trying the transitions (decision 55). The build-up is great, but red and orange petals gathering into a blue avatar felt wrong.
+
+## 57. The first petals are blossom colours (2026-12-24)
+
+The first change to petals on "I Feel Love" goes to pink, red and orange instead of blue, and the other colours are re-ordered to suit.
+
+**Reason:** the user's choice, because those colours suit blossom better.

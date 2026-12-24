@@ -552,3 +552,24 @@ Noticed, and left alone: between the gold or orange sections and the blue ones, 
 - Where part 3 starts in the code: `AvatarPetals.Wind` is the air that moves every loose petal. The laser figure is drawn by `LaserEffect`, which knows nothing about petals yet.
 - Not measured: the frame rate of the petals with the webcam running.
 - Still to hear from him, from earlier sessions: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.
+
+## Session 12: 2026-12-24
+
+- The user tried the transitions: "it was great". The build-up to the first one, with petals gathering round the screen, is great too.
+- **The first showing to someone else.** His daughter had a go, was "fairly blown away", and kept saying how awesome it was.
+- **Being in it is what makes the difference.** Watching is fine and fairly cool, but nothing amazing for the moment, especially on a monitor. This supports decision 26. (Claude's view, not agreed: judge changes by how they feel to do, not by how they look to a watcher, and let new people have a go straight away.)
+- An aside from him: the build-up shows that it will be good to have other things going on, maybe in addition to the things the person controls. In [open-questions.md](open-questions.md).
+- His main point was colour: decisions 56 and 57. Both are done, and **he has not seen them yet**.
+- Tested with a made-up person, swaying, through all three changes to petals and back. The webcam was not used.
+
+Claude's choices, to be judged by the user:
+
+- Petals have colours of their own, which they wear from the first loose one until the last has blown away. When they leave, they keep their colours, and the light they uncover is already in its new ones.
+- Verse 1 and the break after chorus 1 now have a blue avatar and a gold figure, and chorus 1 a pink avatar and a blue figure. The gold figure wanders into lime green at times.
+- Choruses 2 and 3 keep their blue petals, which now build up in blue. He only asked for the first to change.
+- The petals no longer turn green between warm and blue sections. The light avatar still does for a moment in places.
+
+### Where things stand
+
+- Next: he tries the new colours. Then part 3 of the petals, the hands as wind. Where it starts in the code is at the end of session 11.
+- Not measured: the frame rate of the petals with the webcam running.

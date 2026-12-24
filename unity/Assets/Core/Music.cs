@@ -47,6 +47,11 @@ namespace ProjectAwesome.Core
         public float avatarHue;
         /// <summary>From avatarHue to the avatar's second colour, which moving parts turn towards. Either way round.</summary>
         public float avatarAccent;
+        /// <summary>
+        /// The colour of the petals, and the step to their second one. They take the colours of whatever they are about to
+        /// become, from the first loose petal until the last has gone, so these may only change while few are about.
+        /// </summary>
+        public float petalHue, petalAccent;
     }
 
     /// <summary>What the music is doing at one moment.</summary>
@@ -57,8 +62,10 @@ namespace ProjectAwesome.Core
         /// <summary>1 on the beat, falling towards 0 before the next.</summary>
         public float Pulse;
         public float Intensity, Hue;
-        /// <summary>The avatar's main and second colours.</summary>
+        /// <summary>The avatar's main and second colours while it is light.</summary>
         public float AvatarHue, AvatarAccentHue;
+        /// <summary>The main and second colours of the petals, on the avatar and in the air.</summary>
+        public float PetalHue, PetalAccentHue;
         public Section Section;
         /// <summary>How much of the avatar should be petals now, and how much it is heading for.</summary>
         public float Petals, PetalGoal;
@@ -96,7 +103,9 @@ namespace ProjectAwesome.Core
             var before = i > 0 ? _track.sections[i - 1] : now;
             float blend = Maths.Smooth((time - now.start) / BlendSeconds);
             // Wanders slowly, in its own time and not the figure's.
-            float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + AvatarWander * (float)Math.Sin(time * 0.23f);
+            float wander = AvatarWander * (float)Math.Sin(time * 0.23f);
+            float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + wander;
+            float petalHue = Maths.LerpHue(before.petalHue, now.petalHue, blend) + wander;
             var (petals, petalGoal, air) = PetalsAt(time);
             return new MusicState
             {
@@ -107,6 +116,8 @@ namespace ProjectAwesome.Core
                 Hue = Maths.LerpHue(before.hue, now.hue, blend),
                 AvatarHue = Maths.Wrap(avatarHue),
                 AvatarAccentHue = Maths.Wrap(avatarHue + Maths.Lerp(before.avatarAccent, now.avatarAccent, blend)),
+                PetalHue = Maths.Wrap(petalHue),
+                PetalAccentHue = Maths.Wrap(petalHue + Maths.Lerp(before.petalAccent, now.petalAccent, blend)),
                 Section = now,
                 Petals = petals,
                 PetalGoal = petalGoal,
