@@ -455,4 +455,22 @@ Claude's view (not agreed):
 - He tried it: definitely more to do, but "already really good".
 - **He feels more in control of the effects with the avatar there than without it.** This goes against his earlier worry (session 3, behind decision 41) that effects would seem to come from the avatar and not from him. He is not sure it would hold in a real room with projection.
 - Claude's view (not agreed): the avatar shows him his own movement next to the effect it causes, so the link is easy to see. On a monitor nothing else does that, because he is outside the picture. In a room his own body may do the job. So this supports the avatar during stage 1, and decision 41 stays as it is until a projection trial.
-- Next: what more he wants from the avatar. Petals (step 1.3) after that. The questions still to hear from him at the end of session 7 are still open.
+
+### What more could the avatar do? (asked, not yet answered)
+
+Claude asked what stood out most behind "definitely more to do", and what he would like to change first. He chose to carry on in a new session, so he has not answered. The options offered:
+
+- **How it looks:** too thin or plain, the wrong size or brightness, or not enough like a person.
+- **How it moves:** lag, wobble, or parts that did not follow him properly.
+- **How alive it is:** it only mirrors him now. It could respond to how he moves, for example flaring and leaving longer trails when he is fast, and settling to a soft shimmer when he is still.
+- **How it relates to the figure:** they are two separate things sharing a wall, and could be more connected.
+
+Claude's suggestion (not agreed): start with making it more alive. It is closest to the core principle that movement shapes everything (decision 26), and should make the avatar more flattering (decision 33).
+
+### Where things stand at the end of session 8
+
+- Decision 48 was added. All three parts of step 1.2 are built and tried, and the avatar needs more work. Everything is committed, and the user does the pushing.
+- Next: his answer to the question above, then that work on the avatar. Petals (step 1.3) come after it.
+- Not known: whether he tried it sitting or standing further back.
+- Not tried, as far as we know: the laptop closed, and unplugging the external webcam.
+- Still to hear from him: whether the colours suit each section, whether it is like the planetarium show, and whether more light raises the webcam above 15 pictures a second.

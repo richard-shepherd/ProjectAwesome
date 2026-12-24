@@ -4,9 +4,9 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The avatar of laser lines (decision 48): what more does the user want from it? (He says there is definitely more to do. Not yet asked in detail, or answered: size, place, brightness, trail and lag.)
+- The avatar of laser lines (decision 48): what more does the user want from it, and what first: how it looks, how it moves, how alive it is, or how it relates to the figure? (He says there is definitely more to do. Asked at the end of session 8, not yet answered. The options and Claude's suggestion are in [discussion.md](discussion.md).)
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
-- Do the hand controls also work standing further back? As far as we know the user has only tried them sitting down.
+- Do the hand controls also work standing further back? As far as we know the user has only tried them sitting down. The same goes for the avatar, whose legs only show from there.
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 
 ## Setting
