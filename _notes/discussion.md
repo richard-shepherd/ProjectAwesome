@@ -416,3 +416,10 @@ Claude's view (not agreed):
 - Decisions 42 to 46 were added. Step 1.1 is written and tested outside Unity, but has not run in Unity.
 - The user is installing Unity, and will start a new session when it is done.
 - Next: the first run, following [first-run.md](first-run.md). The user then tries it and judges whether he feels in control.
+
+## Session 6: 2026-12-23 to 24
+
+- The user installed Unity and the Hub, and signed in for the Personal licence.
+- Claude opened the project, then built and photographed a temporary copy. The drawing of the glowing lines was replaced, which cured stray marks at the tips and a slowdown with several figures. Details in [platform.md](platform.md).
+- No new decisions.
+- Next: the user tries it, following [first-run.md](first-run.md), and judges whether he feels in control.

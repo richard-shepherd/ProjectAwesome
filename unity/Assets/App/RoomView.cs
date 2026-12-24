@@ -95,6 +95,9 @@ namespace ProjectAwesome.App
 
         private void ApplyView()
         {
+            // The flat view shrinks the pictures, so it needs their smaller copies (mipmaps). In the room those only
+            // blur the lines, and make them jagged where a surface is seen at a slant.
+            foreach (var m in _materials) m.mainTexture.mipMapBias = Flat ? 0 : -8;
             _monitor.orthographic = Flat;
             _monitor.cullingMask = 1 << (Flat ? FlatLayer : RoomLayer);
             if (Flat) { FitFlat(); return; }

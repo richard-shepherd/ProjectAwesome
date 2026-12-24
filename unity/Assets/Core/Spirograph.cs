@@ -40,20 +40,40 @@ namespace ProjectAwesome.Core
             return Vector3.UnitZ;
         }
 
-        /// <summary>A point on the closed curve, at t from 0 to 1. X and Y are in the figure's plane, Z is depth.</summary>
-        public static Vector3 Point(in SpirographState s, float t)
+        /// <summary>How many points make up a figure's line. The last joins back to the first.</summary>
+        public const int LinePoints = 900;
+        private static readonly Vector2[] Circles = MakeCircles();
+
+        /// <summary>
+        /// Fills in the points of the closed curve, before it is turned by the figure's angle. X and Y are in the
+        /// figure's plane, Z is depth.
+        /// </summary>
+        public static void FillLine(in SpirographState s, Vector3[] line)
         {
-            double a = 2 * Math.PI * t;
-            float whole = (float)Math.Floor(s.Loops), blend = Maths.Smooth(s.Loops - whole);
             // Both neighbours are closed curves, so any blend of them is closed as well.
-            double b0 = -(whole - 1) * a, b1 = -whole * a;
+            int whole = (int)Math.Floor(s.Loops);
+            float blend = Maths.Smooth(s.Loops - whole);
             float inner = s.Openness * 0.5f, outer = 1 - inner;
-            float x = outer * (float)Math.Cos(a) + inner * Maths.Lerp((float)Math.Cos(b0), (float)Math.Cos(b1), blend);
-            float y = outer * (float)Math.Sin(a) + inner * Maths.Lerp((float)Math.Sin(b0), (float)Math.Sin(b1), blend);
-            float z = 0.35f * (float)Math.Sin(2 * a + s.Drift);
-            float c = (float)Math.Cos(s.Angle), n = (float)Math.Sin(s.Angle);
-            return new Vector3(c * x - n * y, n * x + c * y, z);
+            var drift = Circle(s.Drift);
+            for (int i = 0; i < LinePoints; i++)
+            {
+                Vector2 a = Circles[i], lower = Circles[(whole - 1) * i % LinePoints], upper = Circles[whole * i % LinePoints];
+                line[i] = new Vector3(
+                    outer * a.X + inner * Maths.Lerp(lower.X, upper.X, blend),
+                    outer * a.Y - inner * Maths.Lerp(lower.Y, upper.Y, blend),
+                    // The sine of twice the angle, plus the drift.
+                    0.35f * (2 * a.X * a.Y * drift.X + (a.X * a.X - a.Y * a.Y) * drift.Y));
+            }
         }
+
+        private static Vector2[] MakeCircles()
+        {
+            var circles = new Vector2[LinePoints];
+            for (int i = 0; i < LinePoints; i++) circles[i] = Circle(2 * Math.PI * i / LinePoints);
+            return circles;
+        }
+
+        internal static Vector2 Circle(double angle) => new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
     }
 
     /// <summary>
@@ -136,41 +156,34 @@ namespace ProjectAwesome.Core
         }
     }
 
-    /// <summary>Builds the glowing line as a ribbon that faces the eye.</summary>
-    public sealed class RibbonBuilder
+    /// <summary>Where a figure sits in the room. Its points are measured from Centre, along its own three axes.</summary>
+    public readonly struct FigurePlacement
     {
-        public const int Segments = 900;
-        public const int VertexCount = (Segments + 1) * 2;
-        public readonly Vector3[] Positions = new Vector3[VertexCount];
-        private readonly Vector3[] _line = new Vector3[Segments + 1];
+        public readonly Vector3 Right, Up, Forward;
+        /// <summary>From the eye to the figure's centre, along Forward.</summary>
+        public readonly float Distance;
+        /// <summary>Metres for each unit of the curve, across the figure and in depth.</summary>
+        public readonly float Radius, Depth;
+        private readonly Vector3 _eye;
 
         /// <param name="beyond">1 puts the figure at the wall. Larger values put it further away, behind the wall.</param>
-        public void Build(in SpirographState s, Room room, float beyond, float scale, float halfWidth)
+        /// <param name="angle">The figure's rotation, in radians.</param>
+        public FigurePlacement(in SpirographState s, Room room, float beyond, float scale, float angle)
         {
-            var forward = s.Direction;
-            var right = Spirograph.RightFor(forward, s.Right);
-            var up = Vector3.Cross(forward, right);
-
+            _eye = room.Eye;
+            Forward = s.Direction;
+            var right = Spirograph.RightFor(Forward, s.Right);
+            var up = Vector3.Cross(Forward, right);
+            var turned = Spirograph.Circle(angle);
+            Right = right * turned.X + up * turned.Y;
+            Up = up * turned.X - right * turned.Y;
             // A sphere rather than the walls themselves, so the figure does not lurch in distance at corners.
-            float wall = 0.5f * Math.Max(room.Width, room.Depth);
-            var centre = room.Eye + forward * (wall * beyond);
-            float radius = s.Size * scale;
-            for (int i = 0; i < Segments; i++)
-            {
-                var p = Spirograph.Point(s, i / (float)Segments);
-                _line[i] = centre + (right * p.X + up * p.Y + forward * (p.Z * 0.6f)) * radius;
-            }
-            _line[Segments] = _line[0];
-
-            for (int i = 0; i <= Segments; i++)
-            {
-                var before = _line[i == 0 ? Segments - 1 : i - 1];
-                var after = _line[i == Segments ? 1 : i + 1];
-                var side = Vector3.Cross(after - before, _line[i] - room.Eye);
-                side = side.LengthSquared() > 1e-14f ? Vector3.Normalize(side) * halfWidth : Vector3.Zero;
-                Positions[2 * i] = _line[i] - side;
-                Positions[2 * i + 1] = _line[i] + side;
-            }
+            Distance = 0.5f * Math.Max(room.Width, room.Depth) * beyond;
+            Radius = s.Size * scale;
+            Depth = 0.6f * Radius;
         }
+
+        public Vector3 Centre => _eye + Forward * Distance;
+        public Vector3 Place(Vector3 p) => Centre + (Right * p.X + Up * p.Y) * Radius + Forward * (p.Z * Depth);
     }
 }

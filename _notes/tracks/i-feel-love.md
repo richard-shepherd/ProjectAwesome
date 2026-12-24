@@ -28,6 +28,7 @@ Steady at about 125.1 beats per minute from start to finish, with no drift found
 - Verse phrases start about every 15 to 16 s, with gaps of about 5 s. Petals could gather with each phrase and loosen into laser lines in each gap.
 - The choruses suit the fullest petals. The 3:17-4:13 instrumental suits lasers alone: sparse at first, then filling the room at 3:42, the clearest single change within the track.
 - Skip the near silence at each end when playing.
+- Measured again in Unity: the sound grows from about 0:16 and reaches full strength at about 0:19. If the introduction seems to light up too soon, its start (15.0 s) could move later.
 
 ## Used by the app
 

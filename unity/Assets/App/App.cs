@@ -55,6 +55,8 @@ namespace ProjectAwesome.App
             _lasers.Tick(_body.Read(dt), _state, dt);
         }
 
+        private void OnDestroy() => _lasers?.Dispose();
+
         private void Keys()
         {
             if (Input.GetKeyDown(KeyCode.Tab)) _view.ToggleFlat();

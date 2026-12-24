@@ -10,6 +10,19 @@ public class SpirographTests
     private static Vector3 Toward(float yaw, float pitch = 0) =>
         new(MathF.Sin(yaw) * MathF.Cos(pitch), MathF.Sin(pitch), MathF.Cos(yaw) * MathF.Cos(pitch));
 
+    private static Vector3[] Line(in SpirographState s)
+    {
+        var line = new Vector3[Spirograph.LinePoints];
+        Spirograph.FillLine(s, line);
+        return line;
+    }
+
+    private static Vector3[] InRoom(in SpirographState s, Room room)
+    {
+        var place = new FigurePlacement(s, room, 1, 1, s.Angle);
+        return Array.ConvertAll(Line(s), place.Place);
+    }
+
     private static SpirographState Run(SpirographController c, float seconds, Func<float, BodyInput> body, float dt = Dt)
     {
         int steps = (int)MathF.Round(seconds / dt);
@@ -22,9 +35,10 @@ public class SpirographTests
     {
         for (float loops = 2; loops <= 14; loops += 0.13f)
         {
-            var s = new SpirographState { Loops = loops, Openness = 0.8f, Angle = 1 };
-            Assert.True(Vector3.Distance(Spirograph.Point(s, 0), Spirograph.Point(s, 1)) < 1e-4f);
-            for (float t = 0; t < 1; t += 0.01f) Assert.True(Spirograph.Point(s, t).Length() < 1.1f);
+            var line = Line(new SpirographState { Loops = loops, Openness = 0.8f, Drift = 1 });
+            // No gap anywhere, including from the last point back to the first.
+            for (int i = 0; i < line.Length; i++) Assert.True(Vector3.Distance(line[i], line[(i + 1) % line.Length]) < 0.05f);
+            foreach (var p in line) Assert.True(p.Length() < 1.1f);
         }
     }
 
@@ -35,8 +49,7 @@ public class SpirographTests
         {
             var a = new SpirographState { Loops = loops, Openness = 0.7f };
             var b = a; b.Loops += 0.01f;
-            for (float t = 0; t < 1; t += 0.05f)
-                Assert.True(Vector3.Distance(Spirograph.Point(a, t), Spirograph.Point(b, t)) < 0.03f);
+            foreach (var (p, q) in Line(a).Zip(Line(b))) Assert.True(Vector3.Distance(p, q) < 0.03f);
         }
     }
 
@@ -82,19 +95,17 @@ public class SpirographTests
     }
 
     [Fact]
-    public void Ribbon_is_sound_wherever_the_person_points()
+    public void Figure_is_sound_wherever_the_person_points()
     {
         var room = new Room(4, 4, 2.4f, 1.6f);
-        var ribbon = new RibbonBuilder();
         for (float yaw = 0; yaw < 6.3f; yaw += 0.7f)
             foreach (var pitch in new[] { -0.5f, 0, 1, 1.5f, MathF.PI / 2 })
             {
                 var s = new SpirographState { Direction = Toward(yaw, pitch), Size = 1, Loops = 5.5f, Openness = 0.7f };
-                ribbon.Build(s, room, 1, 1, 0.05f);
-                foreach (var p in ribbon.Positions)
+                foreach (var p in InRoom(s, room))
                 {
                     Assert.True(float.IsFinite(p.X + p.Y + p.Z));
-                    Assert.True(Vector3.Distance(p, room.Eye + s.Direction * 2) < 1.4f);
+                    Assert.True(Vector3.Distance(p, room.Eye + s.Direction * 2) < 1.2f);
                 }
             }
     }
@@ -104,16 +115,12 @@ public class SpirographTests
     {
         var room = new Room(4, 4, 2.4f, 1.6f);
         var c = new SpirographController();
-        RibbonBuilder a = new(), b = new();
         c.Update(new BodyInput { Pointing = Toward(0.3f), Spread = 0.6f }, Music, Dt);
         for (float pitch = 0; pitch < MathF.PI; pitch += 0.01f)
         {
-            a.Build(c.State, room, 1, 1, 0.05f);
+            var before = InRoom(c.State, room);
             c.Update(new BodyInput { Pointing = Toward(0.3f, pitch), Spread = 0.6f }, Music, Dt);
-            b.Build(c.State, room, 1, 1, 0.05f);
-            float most = 0;
-            for (int i = 0; i < a.Positions.Length; i += 2)
-                most = Math.Max(most, Vector3.Distance((a.Positions[i] + a.Positions[i + 1]) / 2, (b.Positions[i] + b.Positions[i + 1]) / 2));
+            float most = before.Zip(InRoom(c.State, room), Vector3.Distance).Max();
             Assert.True(most < 0.06f, $"moved {most} m at pitch {pitch}");
         }
     }

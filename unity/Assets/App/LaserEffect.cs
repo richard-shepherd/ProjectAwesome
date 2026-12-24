@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ProjectAwesome.App
 {
     /// <summary>One figure under the person's control, plus any they have left hanging in the room.</summary>
-    public sealed class LaserEffect
+    public sealed class LaserEffect : System.IDisposable
     {
         private const int MaxHanging = 6;
         private const float FadeSeconds = 1.5f;
@@ -41,6 +41,13 @@ namespace ProjectAwesome.App
         public void Clear()
         {
             foreach (var h in _hanging) h.Leaving = true;
+        }
+
+        public void Dispose()
+        {
+            _live.Dispose();
+            foreach (var h in _hanging) h.Renderer.Dispose();
+            foreach (var r in _spare) r.Dispose();
         }
 
         public void Tick(in BodyInput body, in MusicState music, float dt)

@@ -31,7 +31,16 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 
 - **Unity 6000.3.31f1**, the 6.3 long-term version. 6.7 is newer, but its first long-term release was only days old.
 - **Built-in render pipeline**, for simplicity. Our shaders make their own glow, so no post-processing is needed.
-- Figures are drawn as ribbons built on the processor. Compute shaders are not needed until the petals.
-- Unity was not installed when the first code was written. It was compiled against reference libraries, and the core was tested outside Unity. The shaders had not been compiled. See [first-run.md](first-run.md).
-- To compile without opening Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders.
-- The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. Check that Unity uses the NVIDIA card.
+- **Drawing glowing lines:** the core works out the points of a line, and the `LaserLine` shader gives each pixel its exact distance from it. Any closed line of points could be drawn this way. The first version built ribbons of triangles on the processor. It left stray marks at sharp tips, and took 26 ms a frame for seven figures, where this takes 0.5 ms.
+- **Showing the surfaces:** the room view does not use mipmaps, because they made lines soft, and jagged on the ceiling. The flat view does.
+- **Colour space:** gamma, which is Unity's default here and matches the preview the glow was judged in.
+- **Input:** the older `Input` class, which the project settings allow.
+
+## Running Unity (from the first run, 2026-12-23)
+
+- The editor is at `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe`, installed directly and not through the Hub. The Hub came from winget and holds the Personal licence. Without a licence, batch mode stops with exit code 198.
+- To check that the project compiles: run the editor with `-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`, then look for `error CS` and `Shader error` in the log. The first import took 24 s. It cannot run while the project is open in the editor.
+- To see it running without the user: copy the `unity` folder to a temporary place, add a script there that moves the figure, saves pictures and quits, then build and run the copy. This takes one to two minutes. It found faults that compiling and the core tests could not.
+- Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.
+- To compile without Unity: a temporary `netstandard2.1` project outside the repo that includes `unity/Assets/**/*.cs` and references the package `UnityEngine.Modules` 6000.3.31 from `https://nuget.bepinex.dev/v3/index.json`. This does not check shaders.
+- The laptop has an RTX 2060 Max-Q, but its screen (3840x2400) is driven by the Intel graphics. A built copy used the NVIDIA card. The editor itself has not been checked.

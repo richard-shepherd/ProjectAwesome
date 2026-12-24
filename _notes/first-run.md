@@ -1,29 +1,30 @@
 # First run in Unity
 
-**Status: waiting for the user to install Unity.** Remove this file, and its link in `CLAUDE.md`, once the first run works and anything worth keeping has moved to [platform.md](platform.md).
+**Status: ready for the user to press Play for the first time.** The project opens without errors, and a temporary copy has been built, run and photographed. Remove this file, and its link in `CLAUDE.md`, once the first run works and anything worth keeping has moved to [platform.md](platform.md).
 
 ## State of the code (2026-12-23)
 
-Step 1.1 of [plan.md](plan.md) is written but has never run in Unity.
+Step 1.1 of [plan.md](plan.md) runs in Unity. The user has not tried it yet.
 
-- Checked: all C# compiles against Unity 6000.3.31 reference libraries, and the 19 core tests pass. A rough still, drawn outside Unity from the core code, showed figures crossing corners and the ceiling correctly.
-- Not checked: the shaders (never compiled), sound, mouse and keyboard, frame rate, and how it looks and feels.
+- Checked: the C# and shaders compile, the 19 core tests pass, the music loads and plays, and figures cross corners and the ceiling correctly. It runs on the NVIDIA card at 269 frames per second with one figure and 211 with seven (in a 1600x1000 window, without waiting for the screen).
+- Fixed along the way: stray marks at sharp tips, 53 frames per second with seven figures, and jagged lines on the ceiling. See [platform.md](platform.md).
+- Not checked: mouse and keyboard, how it sounds (the test was muted), and how it feels.
 
 ## User's part
 
-Unity Hub, a signed-in account with the free Personal licence, and editor 6000.3.31f1 with no optional modules (`unityhub://6000.3.31f1/52445af23368`). The Hub's usual editor folder is `C:\Program Files\Unity\Hub\Editor\`.
+Done: the editor, the Hub and the Personal licence are installed.
+
+Still to do: open the project and press Play (an empty scene is fine).
+
+1. In the Hub, on the Installs page, locate `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe` if it is not listed.
+2. On the Projects page, add the folder `D:\code\ProjectAwesome\unity` from disk, and open it.
 
 ## Claude's part
 
-1. Confirm the editor version. If it differs, update `unity/ProjectSettings/ProjectVersion.txt`.
-2. Open the project in batch mode (`-batchmode -quit -projectPath D:\code\ProjectAwesome\unity -logFile <file>`) and read the log for package, script and shader errors.
-3. Check the points most likely to need fixing:
-   - **Input:** the code uses the older `Input` class, so Active Input Handling must allow it.
-   - **Colour space:** none has been set. The glow was judged in a gamma-space preview, so linear will look different. Choose one deliberately.
-   - **Packages:** `manifest.json` lists only a few built-in modules, so one may be missing.
-   - **Music:** the MP3 is loaded from its folder while running. The beat grid was measured with another decoder, so it may be off by some tens of milliseconds. The `[` and `]` keys adjust this while playing; put the final correction in the track file's `beatAt`.
-4. Commit the `.meta` files and project settings Unity generates.
-5. Have the user open the `unity` folder from the Hub and press Play (an empty scene is fine).
+Everything up to the user's trial is done. What remains:
+
+- **Beat:** in Unity, the strongest rise in the low sounds comes 20 to 55 ms after the beat grid, usually about 30 ms. Part of that may be the way it was measured. If the pulse looks early, `[` moves the visuals later while playing. Put the correction the user settles on in the track file's `beatAt`.
+- **After the trial:** record what the user thinks (below), and adjust the controls and colours.
 
 ## Controls
 
