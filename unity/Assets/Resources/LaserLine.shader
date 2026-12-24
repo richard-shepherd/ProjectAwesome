@@ -16,13 +16,14 @@ Shader "ProjectAwesome/LaserLine"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
-            // Several lines one after another, each with two ends, and a strength at every point.
+            // Several lines one after another, each with two ends, and a strength and colour at every point.
             #pragma multi_compile_local _ OPEN_LINES
             #include "UnityCG.cginc"
 
             StructuredBuffer<float3> _Line;  // x and y in the figure's plane, z is depth
             #ifdef OPEN_LINES
-            StructuredBuffer<float> _Strength;  // 0 to 1. At the last point of a line, -1 minus the strength
+            StructuredBuffer<float2> _Light;  // strength, or at the last point of a line, -1 minus it; and how much of _Accent
+            float4 _Accent;    // the second colour, like _Color
             #endif
             int _Count;
             float3 _Centre, _Right, _Up, _Forward;
@@ -39,13 +40,16 @@ Shader "ProjectAwesome/LaserLine"
                 nointerpolation float4 borders : TEXCOORD1;   // directions square to the borders with its neighbours
                 nointerpolation float index : TEXCOORD2;
                 nointerpolation float3 fade : TEXCOORD3;      // strength at the two ends, and 1 if the line stops here
+                #ifdef OPEN_LINES
+                nointerpolation float2 tint : TEXCOORD4;      // how much of the second colour at the two ends
+                #endif
             };
 
             #ifdef OPEN_LINES
-            bool isLast(uint i) { return _Strength[i % (uint)_Count] < 0; }
+            bool isLast(uint i) { return _Light[i % (uint)_Count].x < 0; }
             float strength(uint i)
             {
-                float s = _Strength[i % (uint)_Count];
+                float s = _Light[i % (uint)_Count].x;
                 return s < 0 ? -1 - s : s;
             }
             #endif
@@ -106,6 +110,7 @@ Shader "ProjectAwesome/LaserLine"
                 o.index = segment;
                 o.fade = fade;
                 #ifdef OPEN_LINES
+                o.tint = float2(_Light[segment % (uint)_Count].y, _Light[(segment + 1) % (uint)_Count].y);
                 // Nothing joins one line to the next, and nothing is drawn where it could not be seen.
                 if (isLast(segment) || max(fade.x, fade.y) <= 0) o.pos = float4(0, 0, 0, 1);
                 #endif
@@ -139,8 +144,12 @@ Shader "ProjectAwesome/LaserLine"
                 float r = frac((i.index + t) / _Count * _Loops - _Beat);
                 float runner = pow(r, 6) * smoothstep(1, 0.98, r) * _Runners;
                 float light = 1 + 2.5 * runner;
-                float3 white = dot(_Color.rgb, float3(0.3, 0.5, 0.2)).xxx;
-                float3 c = _Color.rgb * (core * 1.6 + halo) * light + white * core * (0.35 + runner);
+                float3 color = _Color.rgb;
+                #ifdef OPEN_LINES
+                color = lerp(color, _Accent.rgb, lerp(i.tint.x, i.tint.y, t));
+                #endif
+                float3 white = dot(color, float3(0.3, 0.5, 0.2)).xxx;
+                float3 c = color * (core * 1.6 + halo) * light + white * core * (0.35 + runner);
                 return float4(c * lerp(i.fade.x, i.fade.y, t), 1);
             }
             ENDCG

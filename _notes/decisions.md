@@ -275,3 +275,9 @@ The user agreed to Claude's outline for a first attempt, to be judged by trying 
 - Parts the camera cannot see fade out instead of being guessed.
 - It shares the colours and beat of the music, more gently than the figure.
 - It fades in and out with the person for now, and a key turns it on or off. Forming from the room and dissolving back into it comes with the petals.
+
+## 49. A more alive avatar, with colours of its own (2026-12-24)
+
+The avatar should be more alive, with a more complex and dynamic design. It can still be stylized. Its colours flow and change as the main effect's do, but are not always the same as them. How to judge the two palettes is left to Claude. Changes decision 48, where the avatar shared the figure's colours.
+
+**Reason:** the user's choice after trying the first avatar. It should flatter (decision 33).

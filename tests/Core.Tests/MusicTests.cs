@@ -72,4 +72,22 @@ public class MusicTests
         Assert.Equal(0.0f, Maths.LerpHue(0.9f, 0.1f, 0.5f) % 1, 3);
         Assert.Equal(0.95f, Maths.LerpHue(0.05f, 0.85f, 0.5f), 3);
     }
+
+    [Fact]
+    public void Avatar_never_takes_the_colour_of_the_figure()
+    {
+        var t = new TrackTimeline(Load());
+        var last = t.At(0);
+        for (float s = 0; s < 372; s += 0.02f)
+        {
+            var now = t.At(s);
+            // The figure's own colour wanders by up to 0.08 either way, on top of the music's.
+            Assert.True(Apart(now.AvatarHue, now.Hue) - 0.08f > 0.15f, $"too close at {s}");
+            Assert.True(Apart(now.AvatarAccentHue, now.Hue) - 0.08f > 0.1f, $"second colour too close at {s}");
+            Assert.True(Apart(now.AvatarHue, last.AvatarHue) < 0.02f, $"jump at {s}");
+            last = now;
+        }
+    }
+
+    private static float Apart(float a, float b) => MathF.Abs(a - b - MathF.Round(a - b));
 }

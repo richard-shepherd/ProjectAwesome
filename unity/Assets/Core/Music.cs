@@ -27,6 +27,10 @@ namespace ProjectAwesome.Core
         public float intensity;
         /// <summary>Main colour, from 0 to 1 around the colour wheel.</summary>
         public float hue;
+        /// <summary>The avatar's colour, on the same wheel. Kept well away from hue, so the two never blend together.</summary>
+        public float avatarHue;
+        /// <summary>From avatarHue to the avatar's second colour, which moving parts turn towards. Either way round.</summary>
+        public float avatarAccent;
     }
 
     /// <summary>What the music is doing at one moment.</summary>
@@ -37,12 +41,14 @@ namespace ProjectAwesome.Core
         /// <summary>1 on the beat, falling towards 0 before the next.</summary>
         public float Pulse;
         public float Intensity, Hue;
+        /// <summary>The avatar's main and second colours.</summary>
+        public float AvatarHue, AvatarAccentHue;
         public Section Section;
     }
 
     public sealed class TrackTimeline
     {
-        private const float BlendSeconds = 1.5f;
+        private const float BlendSeconds = 1.5f, AvatarWander = 0.035f;
         private readonly Track _track;
 
         public TrackTimeline(Track track)
@@ -64,6 +70,8 @@ namespace ProjectAwesome.Core
             var now = _track.sections[i];
             var before = i > 0 ? _track.sections[i - 1] : now;
             float blend = Maths.Smooth((time - now.start) / BlendSeconds);
+            // Wanders slowly, in its own time and not the figure's.
+            float avatarHue = Maths.LerpHue(before.avatarHue, now.avatarHue, blend) + AvatarWander * (float)Math.Sin(time * 0.23f);
             return new MusicState
             {
                 Time = time,
@@ -71,6 +79,8 @@ namespace ProjectAwesome.Core
                 Pulse = (float)Math.Exp(-4.5 * phase),
                 Intensity = Maths.Lerp(before.intensity, now.intensity, blend),
                 Hue = Maths.LerpHue(before.hue, now.hue, blend),
+                AvatarHue = Maths.Wrap(avatarHue),
+                AvatarAccentHue = Maths.Wrap(avatarHue + Maths.Lerp(before.avatarAccent, now.avatarAccent, blend)),
                 Section = now
             };
         }

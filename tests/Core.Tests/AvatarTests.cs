@@ -14,6 +14,8 @@ public class AvatarTests
         public float Width = 0.12f;
         public Vector2 Centre = new(8 / 9f, 0.7f);
         public bool Sitting;
+        /// <summary>In shoulder widths.</summary>
+        public float RightHandLift;
 
         public Person() { Avatar = new AvatarBody(Pose, 4); }
 
@@ -27,6 +29,7 @@ public class AvatarTests
         {
             Put(BodyPart.Nose, 0, 0.6f); Put(BodyPart.LeftEar, -0.2f, 0.65f); Put(BodyPart.RightEar, 0.2f, 0.65f);
             Both(BodyPart.LeftShoulder, 0.5f, 0); Both(BodyPart.LeftElbow, 1.2f, 0); Both(BodyPart.LeftWrist, 1.9f, 0); Both(BodyPart.LeftIndex, 2.1f, 0);
+            Put(BodyPart.RightWrist, 1.9f, RightHandLift); Put(BodyPart.RightIndex, 2.1f, RightHandLift);
             float legs = Sitting ? 0.1f : 1;
             Both(BodyPart.LeftHip, 0.3f, -1.4f, legs); Both(BodyPart.LeftKnee, 0.3f, -2.5f, legs);
             Both(BodyPart.LeftAnkle, 0.3f, -3.6f, legs); Both(BodyPart.LeftFoot, 0.4f, -3.7f, legs);
@@ -148,27 +151,113 @@ public class AvatarTests
         Assert.True(Vector2.Distance(At(p.Avatar[3], Joint.Head), At(p.Avatar[0], Joint.Head)) < 0.01f);
     }
 
+    private static float Energy(AvatarShape s, Joint j) => s.Energies[(int)j];
+
+    [Fact]
+    public void Only_the_part_that_moves_comes_alive_and_it_calms_down_again()
+    {
+        var p = new Person();
+        Assert.All(p.Run(2).Energies, e => Assert.Equal(0, e, 3));
+        for (int i = 0; i < 40; i++) { p.RightHandLift = 1.2f * MathF.Sin(i * 0.2f); p.Run(Dt); }
+        Assert.True(Energy(p.Avatar[0], Joint.RightHand) > 0.5f);
+        Assert.Equal(0, Energy(p.Avatar[0], Joint.LeftHand), 3);
+        Assert.True(Energy(p.Run(4), Joint.RightHand) < 0.02f);
+    }
+
+    [Fact]
+    public void Wobble_in_the_tracking_does_not_count_as_moving()
+    {
+        var p = new Person();
+        p.Run(1);
+        var random = new Random(1);
+        for (int i = 0; i < 300; i++)
+        {
+            if (i % 4 == 0) p.RightHandLift = 0.03f * (random.NextSingle() - 0.5f); // about 1 cm, 15 times a second
+            p.Run(Dt);
+            Assert.True(Energy(p.Avatar[0], Joint.RightHand) < 0.05f);
+        }
+    }
+
+    [Fact]
+    public void Coming_into_sight_does_not_count_as_moving()
+    {
+        var p = new Person { Sitting = true };
+        p.Run(2);
+        p.Sitting = false;
+        for (int i = 0; i < 60; i++) Assert.True(Energy(p.Run(Dt), Joint.RightFoot) < 0.15f);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public void Lines_are_smooth_and_marked_at_their_ends(bool sitting)
     {
+        var p = new Person { Sitting = sitting };
+        var streamers = new AvatarStreamers();
+        for (int i = 0; i < 120; i++) { p.RightHandLift = MathF.Sin(i * 0.15f); p.Run(Dt); streamers.Update(p.Avatar[0], Dt); }
         var lines = new AvatarLines();
-        lines.Fill(new Person { Sitting = sitting }.Run(2));
-        Assert.Equal(4, lines.Strengths.Count(x => x < 0));
-        Assert.True(lines.Strengths[^1] < 0);
-        for (int i = 0; i + 1 < AvatarLines.PointCount; i++)
+        lines.FillBody(p.Avatar[0], p.Avatar[2], streamers, new AvatarMood { Energy = 0.5f, Pulse = 1, Flow = 1 });
+        Assert.Equal(AvatarLines.MaxPoints, lines.Count);
+        Check(lines, 52);
+        lines.FillEcho(p.Avatar[1], default);
+        Assert.InRange(lines.Count, 1, AvatarLines.MaxPoints);
+        Check(lines, 7);
+        lines.FillGlow(p.Avatar[0], default);
+        Check(lines, 4);
+    }
+
+    private static void Check(AvatarLines lines, int expected)
+    {
+        int ends = 0;
+        for (int i = 0; i < lines.Count; i++)
         {
-            Assert.InRange(lines.Strengths[i], -2, 1);
-            if (lines.Strengths[i] >= 0) Assert.True(Vector3.Distance(lines.Points[i], lines.Points[i + 1]) < 0.06f);
+            var light = lines.Light[i];
+            Assert.InRange(light.Y, 0, 1);
+            if (light.X < 0) { ends++; Assert.InRange(light.X, -4, -1); }
+            else
+            {
+                Assert.InRange(light.X, 0, 3);
+                if (light.X > 0.001f) Assert.True(Vector3.Distance(lines.Points[i], lines.Points[i + 1]) < 0.1f, $"gap of {Vector3.Distance(lines.Points[i], lines.Points[i + 1])} at {i} of {lines.Count}, strength {light.X}");
+            }
         }
+        Assert.Equal(expected, ends);
+        Assert.True(lines.Light[lines.Count - 1].X < 0);
+    }
+
+    [Fact]
+    public void Ribbons_stream_from_a_moving_hand_and_are_gone_when_it_is_still()
+    {
+        var p = new Person();
+        var streamers = new AvatarStreamers();
+        var lines = new AvatarLines();
+        float Brightest()
+        {
+            // The hands' ribbons come after everything else but the feet's, and all are the same length.
+            lines.FillBody(p.Avatar[0], p.Avatar[2], streamers, default);
+            return lines.Light.Skip(lines.Count - 12 * AvatarStreamers.Length).Max(l => l.X < 0 ? -1 - l.X : l.X);
+        }
+        void Run(int frames, bool moving)
+        {
+            for (int i = 0; i < frames; i++)
+            {
+                if (moving) p.RightHandLift = 1.2f * MathF.Sin(i * 0.2f);
+                p.Run(Dt);
+                streamers.Update(p.Avatar[0], Dt);
+            }
+        }
+        Run(60, false);
+        Assert.Equal(0, Brightest(), 3);
+        Run(60, true);
+        Assert.True(Brightest() > 0.4f);
+        Run(300, false);
+        Assert.True(Brightest() < 0.02f);
     }
 
     [Fact]
     public void Lines_survive_a_body_with_every_part_in_one_place()
     {
         var lines = new AvatarLines();
-        lines.Fill(new AvatarShape());
-        Assert.All(lines.Points, p => Assert.True(float.IsFinite(p.X) && float.IsFinite(p.Y)));
+        lines.FillBody(new AvatarShape(), new AvatarShape(), new AvatarStreamers(), default);
+        Assert.All(lines.Points, p => Assert.True(float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z)));
     }
 }

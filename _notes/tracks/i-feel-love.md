@@ -32,7 +32,7 @@ Steady at about 125.1 beats per minute from start to finish, with no drift found
 
 ## Used by the app
 
-`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. If this file and that one disagree, the JSON is what plays.
+`unity/Assets/StreamingAssets/tracks/i-feel-love.json` holds the tempo (125.129), the time of one beat (0.337 s) and the sections. Its colours and intensities are Claude's guesses. Each section has the figure's colour (`hue`), the avatar's (`avatarHue`), and the step from there to the avatar's second colour (`avatarAccent`). If this file and that one disagree, the JSON is what plays.
 
 ## Method, for later tracks
 

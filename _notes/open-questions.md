@@ -4,7 +4,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
 
 ## Next
 
-- The avatar of laser lines (decision 48): what more does the user want from it, and what first: how it looks, how it moves, how alive it is, or how it relates to the figure? (He says there is definitely more to do. Asked at the end of session 8, not yet answered. The options and Claude's suggestion are in [discussion.md](discussion.md).)
+- The livelier avatar (decision 49), once the user has tried it: does it feel alive and flattering, does it respond by the right amount, and do its colours suit it? Do the crown and the star in the chest belong? Does it now draw attention away from the figure his hands shape?
+- Still open from session 8: should the avatar and the figure be more connected?
 - Does seeing the avatar still add to the feeling of control in a real room, or only on a monitor? (See session 8 in [discussion.md](discussion.md).)
 - When to make the full-screen app (F11 to switch, Esc to leave, started with a double-click)? The user chose webcam tracking first.
 

@@ -20,8 +20,10 @@ namespace ProjectAwesome.Core
         {
             float d = b - a;
             d -= (float)Math.Round(d);
-            float h = a + d * t;
-            return h - (float)Math.Floor(h);
+            return Wrap(a + d * t);
         }
+
+        /// <summary>Brings a hue back to between 0 and 1.</summary>
+        public static float Wrap(float hue) => hue - (float)Math.Floor(hue);
     }
 }

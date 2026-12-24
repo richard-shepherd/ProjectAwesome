@@ -478,4 +478,11 @@ Claude's suggestion (not agreed): start with making it more alive. It is closest
 ## Session 9: 2026-12-24
 
 - The user reported that he has also tried it standing up, further from the webcam: "really good". It worked much better than sitting down, and really felt like he was in control. He did not say how the avatar's legs looked.
-- He has not yet answered what to change first about the avatar (the options are in session 8). Claude asked again.
+- He chose "more alive" from the options in session 8, with a more complex and dynamic design. It can stay stylized: complex does not have to mean realistic, and it aims to flatter. He also asked for the avatar to have colours of its own (decision 49).
+- Built and tested with a made-up person, standing, dancing and sitting. The webcam was not used, and **the user has not tried it yet**. How it works is in [tracking.md](tracking.md).
+
+Claude's choices, to be judged by the user:
+
+- The body is woven from strands of light with a soft glow inside, a crown like a flame, and a small star in the chest that beats with the music.
+- Each part responds by itself. Still parts are tight and shimmer; moving parts open up, brighten, turn towards a second colour and leave echoes. Ribbons stream from the hands and feet.
+- Colours, set for each section in the track file: gold in the verses, cyan and blue in the choruses, rose in the introduction and magenta in the instrumental. They were chosen to stay well away from the figure's colour, and to be warm or bright rather than green. A test checks this for the whole song.

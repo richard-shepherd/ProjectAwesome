@@ -9,7 +9,7 @@ namespace ProjectAwesome.App
     {
         private static readonly int ColorId = Shader.PropertyToID("_Color"), BeatId = Shader.PropertyToID("_Beat"),
             RunnersId = Shader.PropertyToID("_Runners"), LoopsId = Shader.PropertyToID("_Loops"),
-            LineId = Shader.PropertyToID("_Line"), StrengthId = Shader.PropertyToID("_Strength"), CountId = Shader.PropertyToID("_Count"),
+            LineId = Shader.PropertyToID("_Line"), LightId = Shader.PropertyToID("_Light"), AccentId = Shader.PropertyToID("_Accent"), CountId = Shader.PropertyToID("_Count"),
             CentreId = Shader.PropertyToID("_Centre"), RightId = Shader.PropertyToID("_Right"),
             UpId = Shader.PropertyToID("_Up"), ForwardId = Shader.PropertyToID("_Forward"), ShapeId = Shader.PropertyToID("_Shape");
 
@@ -41,11 +41,14 @@ namespace ProjectAwesome.App
             block.SetFloat(LoopsId, runnerCount);
         }
 
-        /// <param name="strengths">Needed for open lines only.</param>
-        public static void Draw(Material material, MaterialPropertyBlock block, GraphicsBuffer points, int count, GraphicsBuffer strengths = null)
+        /// <summary>The second colour, for open lines only. How much of it shows is set at each point.</summary>
+        public static void SetAccent(MaterialPropertyBlock block, Color color) => block.SetVector(AccentId, color);
+
+        /// <param name="light">The strength and colour at each point. Needed for open lines only.</param>
+        public static void Draw(Material material, MaterialPropertyBlock block, GraphicsBuffer points, int count, GraphicsBuffer light = null)
         {
             block.SetBuffer(LineId, points);
-            if (strengths != null) block.SetBuffer(StrengthId, strengths);
+            if (light != null) block.SetBuffer(LightId, light);
             block.SetInteger(CountId, count);
             var p = new RenderParams(material)
             {
