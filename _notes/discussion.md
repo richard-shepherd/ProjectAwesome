@@ -422,4 +422,5 @@ Claude's view (not agreed):
 - The user installed Unity and the Hub, and signed in for the Personal licence.
 - Claude opened the project, then built and photographed a temporary copy. The drawing of the glowing lines was replaced, which cured stray marks at the tips and a slowdown with several figures. Details in [platform.md](platform.md).
 - No new decisions.
-- Next: the user tries it, following [first-run.md](first-run.md), and judges whether he feels in control.
+- The user ran it, and says it looks good.
+- Next: whether he feels in control and whether the pulse is on the beat (questions in [first-run.md](first-run.md)), then webcam tracking, step 1.2 of [plan.md](plan.md).

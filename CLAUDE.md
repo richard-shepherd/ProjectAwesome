@@ -26,7 +26,7 @@ Claude may commit. **Claude must not push: the user does all pushing.** The main
 
 At the start of a session, read these to pick up where the discussion left off. Update them as the discussion progresses.
 
-- [_notes/first-run.md](_notes/first-run.md): **start here.** The next step: the user tries the first version in Unity
+- [_notes/first-run.md](_notes/first-run.md): **start here.** The first version runs in Unity; the next step is the user's feedback on it
 - [_notes/discussion.md](_notes/discussion.md): running notes, by session
 - [_notes/decisions.md](_notes/decisions.md): decisions made, with reasons
 - [_notes/open-questions.md](_notes/open-questions.md): questions still to be settled

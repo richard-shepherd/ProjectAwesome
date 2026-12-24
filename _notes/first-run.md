@@ -1,22 +1,20 @@
 # First run in Unity
 
-**Status: ready for the user to press Play for the first time.** The project opens without errors, and a temporary copy has been built, run and photographed. Remove this file, and its link in `CLAUDE.md`, once the first run works and anything worth keeping has moved to [platform.md](platform.md).
+**Status: the user has run it, and says it looks good (2026-12-24).** His answers to the questions at the end are still to come. Remove this file, and its link in `CLAUDE.md`, once the first run works and anything worth keeping has moved to [platform.md](platform.md).
 
 ## State of the code (2026-12-23)
 
-Step 1.1 of [plan.md](plan.md) runs in Unity. The user has not tried it yet.
+Step 1.1 of [plan.md](plan.md) runs in Unity, and the user has run it.
 
 - Checked: the C# and shaders compile, the 19 core tests pass, the music loads and plays, and figures cross corners and the ceiling correctly. It runs on the NVIDIA card at 269 frames per second with one figure and 211 with seven (in a 1600x1000 window, without waiting for the screen).
 - Fixed along the way: stray marks at sharp tips, 53 frames per second with seven figures, and jagged lines on the ceiling. See [platform.md](platform.md).
-- Not checked: mouse and keyboard, how it sounds (the test was muted), and how it feels.
+- Not yet heard from the user: whether the controls feel right, and whether the pulse is on the beat.
 
 ## User's part
 
-Done: the editor, the Hub and the Personal licence are installed.
+Done. To run it again, open the project from the Hub and press Play (an empty scene is fine). To set the Hub up again:
 
-Still to do: open the project and press Play (an empty scene is fine).
-
-1. In the Hub, on the Installs page, locate `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe` if it is not listed.
+1. On the Installs page, locate `C:\Program Files\Unity 6000.3.31f1\Editor\Unity.exe` if it is not listed.
 2. On the Projects page, add the folder `D:\code\ProjectAwesome\unity` from disk, and open it.
 
 ## Claude's part
