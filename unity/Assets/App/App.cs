@@ -19,6 +19,7 @@ namespace ProjectAwesome.App
         private bool _help = true;
         private float _frameTime = 1 / 60f;
         private string _failure;
+        private bool _heldPetals;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Begin()
@@ -67,11 +68,18 @@ namespace ProjectAwesome.App
             _webcam.Held = _performance.Playing;
             _performance.Tick(dt);
             _state = _music.Tick(dt);
+            if (_room.Plan.Free)
+            {
+                // The avatar stays as it was, except when the person changes it.
+                _state.Petals = _state.PetalGoal = _heldPetals ? 1 : 0;
+                _state.PetalAir = 0.1f;
+                _state.BurstIn = null;
+            }
             var body = _body.Read(dt);
             // The flowers bend in the wind of a sweep, but painting should not blow them about.
             _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
             _room.Tick(body, _state, _lasers.Air, _avatar.Middle, _avatar.Presence, dt);
-            _avatar.Tick(_state, dt);
+            _avatar.Tick(_state, _room.Plan.Dancers.Level, dt);
         }
 
         private void OnDestroy()
@@ -97,6 +105,7 @@ namespace ProjectAwesome.App
             Add(_room.Plan.Beams, "beams");
             Add(_room.Plan.Stars, "stars");
             Add(_room.Plan.Flies, "fireflies");
+            Add(_room.Plan.Dancers, "dancers");
             return $"{(list == "" ? "nothing more" : list)}    {_room.Flowers} flowers";
         }
 
@@ -111,10 +120,12 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.E)) _room.Erupt();
             if (Input.GetKeyDown(KeyCode.B)) _room.Plan.Beams.Toggle();
             if (Input.GetKeyDown(KeyCode.V)) _room.Plan.Stars.Toggle();
+            if (Input.GetKeyDown(KeyCode.D)) _room.Plan.Dancers.Toggle();
             if (Input.GetKeyDown(KeyCode.L)) _room.Plan.Flies.Toggle();
             if (Input.GetKeyDown(KeyCode.A)) _avatar.Wanted = !_avatar.Wanted;
             if (Input.GetKeyDown(KeyCode.S)) _avatar.Change.Swap();
             if (Input.GetKeyDown(KeyCode.X)) _avatar.Fire.Toggle();
+            if (Input.GetKeyDown(KeyCode.M)) SwitchMode();
             if (Input.GetKeyDown(KeyCode.R)) _performance.Record();
             if (Input.GetKeyDown(KeyCode.Y) && _performance.Play()) { _lasers.Clear(); _room.Clear(); }
             if (Input.GetKeyDown(KeyCode.P)) _music.TogglePause();
@@ -126,6 +137,13 @@ namespace ProjectAwesome.App
             if (Input.GetKeyDown(KeyCode.H)) _help = !_help;
             if (Input.GetKeyDown(KeyCode.Home)) _view.LookAhead();
             if (Input.GetMouseButton(1)) _view.Look(Input.GetAxisRaw("Mouse X") * 3, -Input.GetAxisRaw("Mouse Y") * 3);
+        }
+
+        /// <summary>Between the music leading, and the person choosing everything.</summary>
+        private void SwitchMode()
+        {
+            _heldPetals = _avatar.Change.Petals;
+            _room.Plan.Free = !_room.Plan.Free;
         }
 
         /// <summary>Only in the built app. In the editor, Unity decides.</summary>
@@ -149,7 +167,7 @@ namespace ProjectAwesome.App
             if (!_help) return;
             GUI.color = new Color(1, 1, 1, 0.6f);
             var s = _lasers.Live;
-            GUI.Label(new Rect(16, 40, 460, 560),
+            GUI.Label(new Rect(16, 40, 480, 640),
                 "Hands: the figure follows, and quick movement opens it up\n" +
                 "Hands apart or together: size\n" +
                 "Turn them like a steering wheel: spin, and more or fewer loops\n" +
@@ -166,9 +184,10 @@ namespace ProjectAwesome.App
                 "A: avatar on or off\n" +
                 "X, or cross your arms and hold them: set it on fire, or put it out\n" +
                 "S: switch it between light and petals, until the music next does\n" +
-                "F: painting    K: fireworks    B: beams    V: stars    L: fireflies\n" +
+                "F: painting    K: fireworks    B: beams    V: stars    L: fireflies    D: dancers\n" +
                 "    (on or off, until the music next changes them)\n" +
                 "E: turn the flowers into fireworks\n" +
+                "M: let the music lead, or be free to do everything at any time\n" +
                 "R: record your movements    Y: play the latest back, in time with the song\n" +
                 "C: webcam picture, stick figure only, or neither\n" +
                 (Application.isEditor ? "" : "F11: full screen or a window    Esc: leave full screen, then quit\n") +
@@ -178,6 +197,7 @@ namespace ProjectAwesome.App
                 $"Control: {Control()}\n" +
                 $"Avatar: {(_avatar.Change.Petals ? "petals" : "light")}, {(_avatar.Change.ByHand ? "chosen by you" : "chosen by the music")}\n" +
                 $"In the room: {InTheRoom()}\n" +
+                (_room.Plan.Free ? "Free: hands low to paint, up to shape the lasers, thrown up for fireworks\n" : "The music leads\n") +
                 $"Loops {s.Loops:0.0}  size {s.Size:0.00} m  spin {s.Spin:0.0}  energy {s.Energy:0.00}");
         }
     }

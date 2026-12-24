@@ -28,7 +28,8 @@ namespace ProjectAwesome.Core
     {
         // To be tuned by trying it. Metres and seconds.
         public const int Most = 360;
-        private const float PlantBelow = 0.75f, SlowSweep = 0.5f, FastSweep = 4, StillHand = 0.15f, SureReach = 0.5f;
+        public const float PlantBelow = 0.75f;
+        private const float SlowSweep = 0.5f, FastSweep = 4, StillHand = 0.15f, SureReach = 0.5f;
         private const float CloseTogether = 0.10f, FarApart = 0.17f, Crowded = 0.09f, Nourish = 0.16f;
         private const float ClimbReach = 0.5f, ClimbSpeed = 0.35f, Longest = 3.9f, RestGrowth = 0.3f;
         private const float LeanReach = 0.8f, FurthestLean = 0.22f, WiltSeconds = 2.5f, FuseSpeed = 5;

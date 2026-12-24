@@ -64,12 +64,12 @@ namespace ProjectAwesome.App
         {
             var now = music;
             _time += dt;
-            Plan.Update(music, dt, m => Reached(m, now));
+            _hands.Update(body, dt);
+            Plan.Update(music, _hands.Low, dt, m => Reached(m, now));
             if (Plan.Wilt) _garden.Wilt();
             // The pulse is highest just after a beat. Without one, as when paused, it goes at once.
             if (_eruptWanted && (music.Pulse > 0.85f || dt <= 0 || !(music.BeatSeconds > 0))) { _eruptWanted = false; Burst(); }
 
-            _hands.Update(body, dt);
             _garden.Update(_hands, music, Plan.Paint.Level, air, dt);
             foreach (var flower in _garden.Popped) _fireworks.Pop(flower, _garden.Glare);
             _fireworks.Update(_hands, music, Plan.Fireworks.Level, dt);

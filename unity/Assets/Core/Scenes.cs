@@ -17,6 +17,8 @@ namespace ProjectAwesome.Core
         /// <summary>Whether a quick upward sweep throws a firework.</summary>
         public float fireworks;
         public float beams, stars, flies;
+        /// <summary>Whether figures on every wall repeat what the person does.</summary>
+        public float dancers;
     }
 
     /// <summary>One exact moment in a track when something happens all at once.</summary>
@@ -50,6 +52,9 @@ namespace ProjectAwesome.Core
             ByHand = true;
         }
 
+        /// <summary>Gives it back to the music.</summary>
+        public void Release() => ByHand = false;
+
         public void Update(float music, float dt)
         {
             if (music != _music) ByHand = false;
@@ -63,37 +68,59 @@ namespace ProjectAwesome.Core
     {
         private const float LongestStep = 0.5f; // further than this, the track was skipped and did not play
         private readonly Moment[] _moments;
-        private float _time = float.NaN, _garden;
+        private const float PaintSeconds = 2.5f;
+        private float _time = float.NaN, _garden, _sinceLow = 100;
 
-        public readonly Feature Paint = new Feature(), Fireworks = new Feature(), Beams = new Feature(), Stars = new Feature(), Flies = new Feature(), Figure = new Feature();
+        public readonly Feature Paint = new Feature(), Fireworks = new Feature(), Beams = new Feature(), Stars = new Feature(), Flies = new Feature(), Figure = new Feature(), Dancers = new Feature();
 
         public SceneDirector(Track track) { _moments = track.moments ?? Array.Empty<Moment>(); }
+
+        /// <summary>
+        /// Everything is available, and nothing changes unless the person changes it. The hands then do two things: low
+        /// down they paint, and for a while after. Otherwise they shape the laser figure.
+        /// </summary>
+        public bool Free
+        {
+            get => _free;
+            set
+            {
+                if (value == _free) return;
+                _free = value;
+                foreach (var f in new[] { Paint, Fireworks, Beams, Stars, Flies, Figure, Dancers }) f.Release();
+            }
+        }
+        private bool _free;
 
         /// <summary>Whether the flowers should fade away now.</summary>
         public bool Wilt { get; private set; }
 
         /// <summary>Calls back for each moment that has just been reached.</summary>
-        public void Update(in MusicState music, float dt, Action<Moment> reached)
+        /// <param name="low">Whether a hand is reaching low down, where flowers are planted.</param>
+        public void Update(in MusicState music, bool low, float dt, Action<Moment> reached)
         {
-            var scene = music.Scene ?? Plain;
+            var scene = Free ? Everything : music.Scene ?? Plain;
             Paint.Update(scene.paint, dt);
             Fireworks.Update(scene.fireworks, dt);
             Beams.Update(scene.beams, dt);
             Stars.Update(scene.stars, dt);
             Flies.Update(scene.flies, dt);
+            Dancers.Update(scene.dancers, dt);
             // The hands cannot do both, so the figure makes way for painting.
-            Figure.Update(Paint.ByHand ? (Paint.On ? 0 : 1) : scene.figure, dt);
+            _sinceLow = low ? 0 : _sinceLow + dt;
+            float figure = Free && Paint.On ? (_sinceLow < PaintSeconds ? 0 : 1) : Paint.ByHand ? (Paint.On ? 0 : 1) : scene.figure;
+            Figure.Update(figure, dt);
 
             bool played = music.Time >= _time && music.Time - _time < LongestStep, skipped = !float.IsNaN(_time) && !played;
             // Flowers painted when the music had no plans for them stay until it next has.
             Wilt = !Paint.On && scene.garden <= 0 && (_garden > 0 || skipped);
             _garden = scene.garden;
-            if (played)
+            if (played && !Free)
                 foreach (var m in _moments)
                     if (m.at > _time && m.at <= music.Time) reached(m);
             _time = music.Time;
         }
 
         private static readonly SceneCue Plain = new SceneCue();
+        private static readonly SceneCue Everything = new SceneCue { paint = 1, garden = 1, fireworks = 1, stars = 0.6f, flies = 0.6f };
     }
 }

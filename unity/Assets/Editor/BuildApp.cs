@@ -25,7 +25,6 @@ namespace ProjectAwesome.Editor
             try
             {
                 EditorSceneManager.SaveScene(EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single), Scene);
-                PlayerSettings.productName = "Project Awesome";
                 var report = BuildPipeline.BuildPlayer(new[] { Scene }, to, BuildTarget.StandaloneWindows64, BuildOptions.None);
                 Debug.Log($"Build {report.summary.result}: {to}");
                 if (Application.isBatchMode) EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);

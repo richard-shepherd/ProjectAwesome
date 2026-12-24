@@ -232,7 +232,7 @@ public class RoomEffectTests
         var timeline = new TrackTimeline(track);
         var plan = new SceneDirector(track);
         var reached = new List<string>();
-        void Play(float from, float to) { for (float t = from; t < to; t += Dt) plan.Update(timeline.At(t), Dt, m => reached.Add(m.what)); }
+        void Play(float from, float to) { for (float t = from; t < to; t += Dt) plan.Update(timeline.At(t), false, Dt, m => reached.Add(m.what)); }
 
         Play(190, 210);
         Assert.True(plan.Paint.Level == 1 && plan.Figure.Level == 0 && !plan.Fireworks.On);
@@ -248,18 +248,56 @@ public class RoomEffectTests
     }
 
     [Fact]
+    public void Turning_a_wheel_with_one_hand_low_is_not_painting()
+    {
+        var hands = new WallHands(Map);
+        BodyInput Both(float left, float right) => new() { Left = Hand(-1, left).Right, Right = Hand(1, right).Right };
+        hands.Update(Both(0.3f, 0.4f), Dt);
+        Assert.True(hands.Low);
+        hands.Update(Both(0.3f, 1.8f), Dt);
+        Assert.False(hands.Low);
+        hands.Update(new BodyInput { Left = Hand(-1, 1.8f, 0).Right, Right = Hand(1, 0.3f).Right }, Dt);
+        Assert.True(hands.Low); // the other one is only hanging
+    }
+
+    [Fact]
+    public void In_free_mode_the_music_changes_nothing_and_low_hands_paint()
+    {
+        var track = Load();
+        var timeline = new TrackTimeline(track);
+        var plan = new SceneDirector(track) { Free = true };
+        int reached = 0;
+        void Play(float from, float to, bool low) { for (float t = from; t < to; t += Dt) plan.Update(timeline.At(t), low, Dt, _ => reached++); }
+        Play(195, 200, false);
+        Assert.True(plan.Paint.On && plan.Fireworks.On && plan.Figure.Level == 1);
+        Play(200, 202, true);
+        Assert.Equal(0, plan.Figure.Level);
+        Play(202, 204, false);
+        Assert.Equal(0, plan.Figure.Level); // still long enough to sweep upwards
+        Play(204, 208, false);
+        Assert.Equal(1, plan.Figure.Level);
+        plan.Fireworks.Toggle();
+        Play(208, 304, false);
+        Assert.False(plan.Fireworks.On || plan.Wilt);
+        Assert.Equal(0, reached);
+        plan.Free = false;
+        Play(304, 306, false);
+        Assert.True(plan.Fireworks.On && !plan.Paint.On);
+    }
+
+    [Fact]
     public void Skipping_does_not_set_off_what_was_skipped_and_clears_the_flowers()
     {
         var track = Load();
         var timeline = new TrackTimeline(track);
         var plan = new SceneDirector(track);
         int reached = 0;
-        plan.Update(timeline.At(210), Dt, _ => reached++);
-        plan.Update(timeline.At(240), Dt, _ => reached++);
+        plan.Update(timeline.At(210), false, Dt, _ => reached++);
+        plan.Update(timeline.At(240), false, Dt, _ => reached++);
         Assert.False(plan.Wilt);
-        plan.Update(timeline.At(20), Dt, _ => reached++);
+        plan.Update(timeline.At(20), false, Dt, _ => reached++);
         Assert.True(plan.Wilt);
-        plan.Update(timeline.At(20 + Dt), Dt, _ => reached++);
+        plan.Update(timeline.At(20 + Dt), false, Dt, _ => reached++);
         Assert.False(plan.Wilt);
         Assert.Equal(0, reached);
     }

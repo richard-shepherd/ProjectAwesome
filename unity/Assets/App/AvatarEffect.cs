@@ -45,6 +45,7 @@ namespace ProjectAwesome.App
         private readonly MaterialPropertyBlock _fireBlock = new MaterialPropertyBlock();
         private readonly GraphicsBuffer _fireHistory = new GraphicsBuffer(GraphicsBuffer.Target.Structured, AvatarFire.Samples * AvatarShape.JointCount, 16);
         private float _time;
+        private readonly Dancers _dancers;
         private readonly float[] _lightShares = new float[AvatarShape.JointCount];
 
         /// <param name="loose">Other petals in the room, drawn together with the avatar's so that nearer ones cover those behind.</param>
@@ -54,6 +55,7 @@ namespace ProjectAwesome.App
             _loose = loose;
             _petals.Air = air;
             _body = new AvatarBody(pose, Copies);
+            _dancers = new Dancers(_material);
             for (int i = 0; i < Copies; i++) _copies[i] = new Copy();
             _petalDrawing = new PetalDrawing(_petals.Count + LoosePetals.Count);
         }
@@ -73,12 +75,14 @@ namespace ProjectAwesome.App
         public void Dispose()
         {
             _fireHistory.Dispose();
+            _dancers.Dispose();
             foreach (var c in _copies) c.Dispose();
             _glow.Dispose();
             _petalDrawing.Dispose();
         }
 
-        public void Tick(in MusicState music, float dt)
+        /// <param name="dancers">How many of the backing dancers are there, 0 to 1.</param>
+        public void Tick(in MusicState music, float dancers, float dt)
         {
             _body.Update(dt);
             _mood.Update(music, _body.Energy, dt);
@@ -96,7 +100,7 @@ namespace ProjectAwesome.App
             for (int i = 0; i < _lightShares.Length; i++) _lightShares[i] = _petals.Light((ProjectAwesome.Core.Joint)i);
             _lit.CopyFrom(_body[0], _lightShares);
             _streamers.Update(_lit, dt);
-            DrawLight(music);
+            DrawLight(music, dancers, dt);
             _time += dt;
             _fire.Update(_body[0], dt);
             if (_fire.Visible) DrawFire(music);
@@ -125,7 +129,7 @@ namespace ProjectAwesome.App
             _petalDrawing.Draw(_petals.Petals, _loose.Petals, new Vector3(0, 0, Distance), main * brightness, accent * brightness, _mood.Flow);
         }
 
-        private void DrawLight(in MusicState music)
+        private void DrawLight(in MusicState music, float dancers, float dt)
         {
             float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
@@ -142,11 +146,18 @@ namespace ProjectAwesome.App
                 Draw(_copies[i], Distance + CopySpacing * i, GlowHalfWidth, main * strength, accent * strength, music, runners, Runners / 4);
             }
             _lit.CopyFrom(_body[0], _lightShares);
-            if (!_lit.Visible) return;
+            if (!_lit.Visible)
+            {
+                _dancers.Remember(null, dt);
+                if (dancers > 0) _dancers.Draw(music, main, accent, dancers);
+                return;
+            }
             _lines.FillGlow(_lit, _mood);
             Draw(_glow, Distance, InnerGlowHalfWidth, main * InnerGlow, accent * InnerGlow, music, 0, 1);
             _lines.FillBody(_lit, _hair, _streamers, _mood);
             Draw(_copies[0], Distance, GlowHalfWidth, main, accent, music, runners, Runners);
+            _dancers.Remember(_lines, dt);
+            if (dancers > 0) _dancers.Draw(music, main, accent, dancers);
         }
 
         /// <summary>Draws the lines as they are now.</summary>

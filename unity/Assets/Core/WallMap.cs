@@ -76,6 +76,15 @@ namespace ProjectAwesome.Core
         private readonly WallMap _map;
         public WallHand Left, Right;
 
+        /// <summary>
+        /// Whether a hand is held out over the foot of the walls, as for planting. Not while the other one is held up,
+        /// because then they are turning something between them.
+        /// </summary>
+        public bool Low => (Reaches(Left) && Left.Place.Y < Garden.PlantBelow || Reaches(Right) && Right.Place.Y < Garden.PlantBelow)
+            && !(Reaches(Left) && Left.Place.Y > HeldUp) && !(Reaches(Right) && Right.Place.Y > HeldUp);
+        private const float HeldUp = 1.3f;
+        private static bool Reaches(in WallHand hand) => hand.Known && hand.Reach > 0.5f;
+
         public WallHands(WallMap map) { _map = map; }
 
         public void Update(in BodyInput body, float dt)

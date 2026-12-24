@@ -35,7 +35,7 @@
     { "at": 0.0,    "figure": 1, "stars": 0.7 },
     { "at": 49.6,   "figure": 1, "stars": 0.35 },
     { "at": 114.4,  "figure": 1, "stars": 0.5, "beams": 1 },
-    { "at": 126.4,  "figure": 1, "stars": 0.35, "beams": 0.55 },
+    { "at": 126.4,  "figure": 1, "stars": 0.35, "beams": 0.55, "dancers": 1 },
     { "at": 157.0,  "figure": 1, "stars": 0.35 },
     { "at": 197.2,  "figure": 0, "stars": 0.6, "paint": 1, "garden": 1, "flies": 1 },
     { "at": 222.35, "figure": 0, "stars": 1, "paint": 1, "garden": 1, "flies": 0.4, "fireworks": 1 },
