@@ -713,9 +713,9 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
 ## Session 16: 2026-12-25
 
 - The user's first detailed notes on "The Vengeful One" (decision 63): the first fire is good, and so are flames in the choruses, but they should come in on "God". The avatar's flames should be a bit more extreme.
-- "God" was measured in the separated voice, and falls exactly on a half beat all four times (times in [the-vengeful-one.md](tracks/the-vengeful-one.md)). Not confirmed by ear.
+- "God" was measured in the separated voice, and falls exactly on a half beat all four times (times in [the-vengeful-one.md](tracks/the-vengeful-one.md)).
 - What Claude chose in doing it:
-  - Both the avatar's fire and the flames round the room wait for "God". In choruses 1 and 2, the 3.9 s after the walls shatter now have only flying pieces and embers. That may feel like a build-up, or a bit empty.
+  - Both the avatar's fire and the flames round the room wait for "God". In choruses 1 and 2, the 3.9 s after the walls shatter then had only flying pieces and embers. The sparks below now fill them.
   - At 3:20 the freeze now has no flames in it, because "God" comes as the band returns.
   - In the last chorus the fire is already burning, so it leaps up on "God" (3:44).
   - The avatar's flames are taller, with tongues that leap from the hottest patches and jump more on the beat. This applies wherever the avatar burns, in any song. The numbers are at the top of `Fire.shader`.
@@ -727,3 +727,12 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
   - It lasts 3.9 s every time. In chorus 3 that means starting at 3:17.65, before the walls shatter, because only 1.4 s are left after that. The sparks go on moving through the freeze.
   - The first fire (0:28) has no build-up, because he said it is good as it is.
 - Found in test pictures and put right: the avatar grew dimmer just before "God", because every spark had landed too early.
+
+### Where things stand at the end of session 16
+
+- He has tried the fire on "God" and the stronger flames, and likes both. **He has not yet tried the sparks that gather before it.**
+- Next: ask what he thinks of the sparks. What to ask is in [open-questions.md](open-questions.md), under the second song. Then carry on with his other notes on "The Vengeful One".
+- What worked this time: one change at a time, which he tried before asking for the next. He has not said that it is how he always wants to work.
+- For the question of which things work (Claude's observation, not discussed with him): both of his requests were about timing and build-up, and not about the effect itself. They brought this song closer to "I Feel Love", where a change lands on a sung word and something in the room leads up to it.
+- Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
+- Not measured: the frame rate with the webcam running, and at full screen on his monitor. It matters most while the sparks gather, which is the slowest part of this song (about 100 frames per second in the test app).

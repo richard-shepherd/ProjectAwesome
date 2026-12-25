@@ -1,6 +1,6 @@
 # Track analysis: The Vengeful One
 
-Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track, and **the user has not yet confirmed any of these times by ear**. (He has tried the song in the app, and says it was "great fun", but that it will need work. He did not mention the timing.)
+Disturbed, 2015. File: `D:\music\ProjectAwesome\The Vengeful One.mp3` (outside the repo, 4:22, 128 kbps). This is the sound of the music video, so it starts with about 11 s of atmosphere and ends with a second of silence. Measured 2026-12-24. Claude cannot hear the track. **The user has confirmed one time by ear: the fire on "God" "comes in on time"** (session 16). He has not mentioned the others.
 
 ## Beat
 
@@ -42,7 +42,9 @@ In order of how sharp the change is:
 5. **The word "one"** in the title line, "I'm the vengeful one": 1:20.12, 2:27.88, 3:27.18 and 3:49.76. It is on the grid each time. The last is less certain, because the line is sung a little differently there.
 6. **The word "God"** in "I am the hand of God": 1:14.47, 2:22.24, 3:21.53 and 3:44.12, each on a half beat. The user chose it for the flames (decision 63). It is always 5.65 s before "one", and at 3:21.53 it is also where the band returns.
 
-## What the app does with it (Claude's choice; the user has tried it, but has not agreed the details)
+## What the app does with it
+
+Mostly Claude's choice. The user has agreed the first fire, and the fire on "God" (decision 63). The gathering sparks were his idea in outline (decision 64), and he has not tried them yet. He has not commented on the rest.
 
 | Time | What happens |
 |---|---|
@@ -60,7 +62,7 @@ In order of how sharp the change is:
 | 2:49.41 | The walls shatter, into lightning and flames together |
 | 2:55 | Bridge: lightning, with cracks spreading for 25 s |
 | 3:17.65 | Sparks begin to gather, as in the other choruses. They go on moving when the room freezes |
-| 3:20.12 | The walls shatter, and the pieces and embers freeze in the air. Only the avatar moves |
+| 3:20.12 | The walls shatter, and the pieces and embers freeze in the air. Only the avatar and the sparks gathering on it move |
 | 3:21.53 | On "God", as the band returns, everything flies on, with lightning, and the fire comes in. Wings again on "one" at 3:27.18 |
 | 3:34.59 | Everything at once |
 | 3:44.12 | On "God", the flames, already burning, leap up |
@@ -82,4 +84,4 @@ As for the first track. What was new:
 - `demucs` with `torch` 2.5.1 for the CPU, called from Python and not from the command line, so `ffmpeg` is not needed. The whole song took 2 min 20 s.
 - The beat tracker slipped by half a beat at about 3:15. Checking the phase of the drum onsets against a fixed 170 every 8 s showed that the song itself does not.
 - Each part's loudness on every half beat shows every change at once. This was the most useful step.
-- `faster-whisper` (`small.en`), given the separated voice and the title as a hint, found the title words to within about 0.3 s. The loudness and brightness every 40 ms then gave the exact time, and matching the sound of that line found where it is sung again.
+- `faster-whisper` (`small.en`), given the separated voice and the title as a hint, found the title words to within about 0.3 s. The loudness and brightness every 40 ms then gave the exact time, and matching the sound of that line found where it is sung again. "God" was found in the same way (session 16). In the loudness it shows as a short gap for the hard "g", and then the voice returns at once.

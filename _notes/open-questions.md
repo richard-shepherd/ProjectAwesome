@@ -8,7 +8,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
   - Which were the good bits of "The Sea"? What did not quite work, and why?
   - The same for "The Vengeful One", and for the session 13 additions to "I Feel Love".
   - What does "I Feel Love" have that the others lack? He says careful curation is part of it. What else?
-  - How would he like to work on the two songs: one change at a time, trying each, as with "I Feel Love"? Which song first?
+  - He began with "The Vengeful One", one change at a time (session 16). Is that how he would like to go on, and then do the same for "The Sea"?
 - The third song, "The Sea", and choosing a song by movement, built in session 15. He has tried the song: the weakest of the three, "though with some good bits". He has not said which. He likes opening the menu with palms together (decision 62). None of the points below is answered yet. How the song uses its effects is in [the-sea.md](tracks/the-sea.md).
   - Choosing a song: does the menu ever open by accident? Does pointing pick the right song, and is a second or so the right wait?
   - Do the waves break on "sea" (0:57.85, 1:55.46, 3:25.07)? Measured, but not checked by ear.
@@ -17,8 +17,8 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
   - Lifting the water: does it follow his hands closely enough? Does leaning steer the board well?
   - The avatars of sand and of water: do they suit him, and do they flatter? They are solid bodies, unlike the avatar of light.
   - Does the moving wave, or being under water, make anyone feel unsteady? It fills every wall, so this matters more with projection.
-- The second song and the metal effects, built in session 14. He has tried them: "great fun". He now says it will need work, as "The Sea" does. His first notes came in session 16: the first fire is good, and so are flames in the choruses. The points below are not answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
-  - To try first, from session 16 (decision 64): the sparks that gather on the avatar before "God". Are they the right thing, and enough of them? Is the whirl right, and does it follow his hands? Is chorus 3 (from 3:17.65), with lightning, cracks and the freeze as well, too busy? Should the first fire (0:28) have a build-up too?
+- The second song and the metal effects, built in session 14. He has tried them: "great fun". He now says it will need work, as "The Sea" does. His first notes came in session 16: the first fire is good, and so are flames in the choruses, now that they come in on "God" and burn higher (decision 63). The points below are not answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
+  - To try first, from session 16 (decision 64): the sparks that gather on the avatar before "God". Are they the right thing, and enough of them? Is the whirl right, and does it follow his hands? Is chorus 3 (from 3:17.65), with lightning, cracks and the freeze as well, too busy? Is it smooth with the webcam running? Should the first fire (0:28) have a build-up too?
   - Do the big changes land where they should? The walls breaking at 1:10.59 matters most. The word "one" (1:20.12) was found by measuring, and has not been checked by ear.
   - For each effect: keep, change or drop? Lightning, cracks, shattering walls, flames, embers, wings, and the frozen room.
   - Lightning: is a quick downward sweep easy, and does it strike when he only lowers his arms?
