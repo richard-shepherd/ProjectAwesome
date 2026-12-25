@@ -40,6 +40,7 @@ In order of how sharp the change is:
 3. **2:49.41**, the start of the fast drums, after a second of guitar alone.
 4. **0:28.24**, where the whole band comes in for the first time.
 5. **The word "one"** in the title line, "I'm the vengeful one": 1:20.12, 2:27.88, 3:27.18 and 3:49.76. It is on the grid each time. The last is less certain, because the line is sung a little differently there.
+6. **The word "God"** in "I am the hand of God": 1:14.47, 2:22.24, 3:21.53 and 3:44.12, each on a half beat. The user chose it for the flames (decision 63). It is always 5.65 s before "one", and at 3:21.53 it is also where the band returns.
 
 ## What the app does with it (Claude's choice; the user has tried it, but has not agreed the details)
 
@@ -49,17 +50,19 @@ In order of how sharp the change is:
 | 0:28 | The avatar catches fire, and flames rise round the room, for the riff |
 | 0:39 | Verse 1: lightning |
 | 1:02 | The walls crack, wherever the hands sweep |
-| 1:10.59 | The walls shatter, and the avatar catches fire. The hands raise the flames |
+| 1:10.59 | The walls shatter, leaving only embers |
+| 1:14.47 | On "God", the avatar catches fire and flames leap up round the room. The hands raise them (decision 63) |
 | 1:20.12 | On "one", burning wings open |
 | 1:36 | Riff 2: wings, lightning and beams |
 | 1:47 | Verse 2: lightning, with backing dancers |
-| 2:09 to 2:43 | As from 1:02 |
+| 2:09 to 2:43 | As from 1:02, with "God" at 2:22.24 |
 | 2:43 | The avatar burns alone while new cracks spread, with bolts on the drum hits |
 | 2:49.41 | The walls shatter, into lightning and flames together |
 | 2:55 | Bridge: lightning, with cracks spreading for 25 s |
-| 3:20.12 | The walls shatter, and the pieces, flames and embers freeze in the air. Only the avatar moves |
-| 3:21.53 | Everything flies on, with lightning. Wings again on "one" at 3:27.18 |
+| 3:20.12 | The walls shatter, and the pieces and embers freeze in the air. Only the avatar moves |
+| 3:21.53 | On "God", as the band returns, everything flies on, with lightning, and the fire comes in. Wings again on "one" at 3:27.18 |
 | 3:34.59 | Everything at once |
+| 3:44.12 | On "God", the flames, already burning, leap up |
 | 4:08.12 | The walls shatter and freeze again, for three seconds |
 | 4:11.29 | The last blast |
 | 4:20.47 | All of it goes out, and a few embers are left |

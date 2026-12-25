@@ -76,6 +76,30 @@ public class MetalTests
     }
 
     [Fact]
+    public void In_the_choruses_the_flames_come_in_on_the_word_God()
+    {
+        var director = new SceneDirector(Load());
+        var timeline = new TrackTimeline(Load());
+        var lit = new List<float>();
+        var flares = new List<float>();
+        bool was = false;
+        for (float t = 1; t < 261; t += Dt)
+        {
+            director.Update(timeline.At(t), false, Dt, m => { if (m.what == "flare") flares.Add(m.at); });
+            bool on = director.Flames.On;
+            // The avatar and the walls catch fire together.
+            if (on && !was) { lit.Add(t); Assert.True(director.Fire.On); }
+            was = on;
+        }
+        // The first riff, then "God" where the separated voice was measured to start it. The fast drums are between them.
+        float[] expected = { 28.235f, 74.471f, 142.235f, 169.412f, 201.529f };
+        Assert.Equal(expected.Length, lit.Count);
+        for (int i = 0; i < expected.Length; i++) Assert.Equal(expected[i], lit[i], 0.03f);
+        // In the last chorus the fire is already burning, so it leaps up instead.
+        foreach (float god in new[] { 74.471f, 142.235f, 201.529f, 224.118f }) Assert.Contains(god, flares);
+    }
+
+    [Fact]
     public void Lightning_never_has_the_colour_of_the_avatar()
     {
         var t = new TrackTimeline(Load());

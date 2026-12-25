@@ -709,3 +709,14 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
 - Next: with him, go through what works and what does not, starting with "The Sea", and look for what the good parts have in common. Then improve the two newer songs. Suggested by Claude, not agreed: do it as "I Feel Love" was done, with one change at a time, tried before the next. What to ask is at the top of [open-questions.md](open-questions.md).
 - Everything is committed, and the user does the pushing. The full-screen app in `unity/Build` was rebuilt with all of this.
 - Not measured: the frame rate with the webcam running, and at full screen on his monitor.
+
+## Session 16: 2026-12-25
+
+- The user's first detailed notes on "The Vengeful One" (decision 63): the first fire is good, and so are flames in the choruses, but they should come in on "God". The avatar's flames should be a bit more extreme.
+- "God" was measured in the separated voice, and falls exactly on a half beat all four times (times in [the-vengeful-one.md](tracks/the-vengeful-one.md)). Not confirmed by ear.
+- What Claude chose in doing it:
+  - Both the avatar's fire and the flames round the room wait for "God". In choruses 1 and 2, the 3.9 s after the walls shatter now have only flying pieces and embers. That may feel like a build-up, or a bit empty.
+  - At 3:20 the freeze now has no flames in it, because "God" comes as the band returns.
+  - In the last chorus the fire is already burning, so it leaps up on "God" (3:44).
+  - The avatar's flames are taller, with tongues that leap from the hottest patches and jump more on the beat. This applies wherever the avatar burns, in any song. The numbers are at the top of `Fire.shader`.
+- Tested with the made-up dancer, in pictures. The user has not tried it yet.

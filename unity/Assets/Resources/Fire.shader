@@ -22,6 +22,10 @@ Shader "ProjectAwesome/Fire"
             int _Newest, _Samples, _Joints;
             float _Since, _Step, _Time2, _Pulse, _Away;
 
+            // To be tuned by eye: how high the flames climb, how much further they leap from the hottest patches, how
+            // much higher they jump on the beat, how big they are, and how long they last.
+            static const float Climb = 1.25, Leap = 0.55, BeatJump = 0.9, Size = 1.15, Last = 1.12;
+
             // From and to, as in Joint (Avatar.cs), then half the width, and the share of the flames up to here.
             static const int Bones = 19;
             static const float4 bone[Bones] =
@@ -55,7 +59,7 @@ Shader "ProjectAwesome/Fire"
                 v2f o = (v2f)0;
                 o.pos = float4(0, 0, 0, 1);
                 bool ember = i % 16 == 0;
-                float h = hash(i), life = ember ? 1.2 + 1.2 * hash(i + 0.4) : 0.38 + 0.5 * h * h;
+                float h = hash(i), life = ember ? 1.2 + 1.2 * hash(i + 0.4) : (0.38 + 0.5 * h * h) * Last;
                 float turns = _Time2 / life + h, t = frac(turns), age = t * life;
                 // A different flame each time round.
                 float seed = hash(i * 0.731 + floor(turns) * 0.377), r1 = hash(seed * 91 + i), r2 = hash(seed * 57 + i * 1.3), r3 = hash(seed * 23 + i * 2.1);
@@ -75,7 +79,7 @@ Shader "ProjectAwesome/Fire"
                 // Hot air speeds up as it rises, and curls.
                 float size, rise;
                 if (ember) { rise = 0.7 * age + 0.25 * age * age; size = 0.011 * (1 - t); }
-                else { age *= 0.75 + 0.5 * tongue; rise = (0.34 + 0.35 * lively) * age + (1.35 + 0.7 * lively + 0.5 * _Pulse) * age * age; size = (0.034 + 0.05 * hash(seed * 7 + i) + 0.02 * lively) * (0.35 + 1.5 * t) * (1 - t) * 1.7; }
+                else { age *= 0.75 + 0.5 * tongue; rise = ((0.34 + 0.35 * lively) * age + (1.35 + 0.7 * lively + BeatJump * _Pulse) * age * age) * Climb * (1 + Leap * tongue * tongue * tongue); size = Size * (0.034 + 0.05 * hash(seed * 7 + i) + 0.02 * lively) * (0.35 + 1.5 * t) * (1 - t) * 1.7; }
                 float curl = sin(p.y * 7 - _Time2 * 4.2 + 3 * seed) + 0.6 * sin(p.y * 13 - _Time2 * 7.1 + p.x * 9);
                 p.y += rise;
                 p.x += curl * (ember ? 0.10 : 0.075) * age * (ember ? 1 : 1.4) + (ember ? (r3 - 0.5) * 0.7 * age : 0);

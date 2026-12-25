@@ -366,3 +366,9 @@ Analysing a song should try to find its key beats, meaning the exact moments a l
 Holding the palms together in front of the chest opens the menu for choosing a song. It replaces both hands on the head, from the starter gestures of session 1 (decision 27). The N key stays.
 
 **Reason:** the user's, after trying it: he liked it, and it is better than hands on the head.
+
+## 63. In the choruses, the flames come in on the word "God" (2026-12-25)
+
+In "The Vengeful One", the first fire (0:28) stays as it is. After that, the flames come in on "God" in "I am the hand of God", and not at the start of the chorus. The flames on the avatar should also be a bit more extreme than they were, without going too crazy.
+
+**Reason:** the user's, after trying the song. Like "love" (decision 60), it is a key beat (decision 61).
