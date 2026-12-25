@@ -372,3 +372,9 @@ Holding the palms together in front of the chest opens the menu for choosing a s
 In "The Vengeful One", the first fire (0:28) stays as it is. After that, the flames come in on "God" in "I am the hand of God", and not at the start of the chorus. The flames on the avatar should also be a bit more extreme than they were, without going too crazy.
 
 **Reason:** the user's, after trying the song. Like "love" (decision 60), it is a key beat (decision 61).
+
+## 64. Something in the room gathers on the avatar before it catches fire (2026-12-25)
+
+In the choruses of "The Vengeful One", something in the room comes together on the avatar from the start of the chorus, as the petals do. The avatar still bursts into flame at one moment, on "God" (decision 63).
+
+**Reason:** the user's, after trying the fire on "God". That it should be sparks is Claude's choice, for him to judge.

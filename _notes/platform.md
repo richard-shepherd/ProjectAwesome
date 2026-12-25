@@ -54,7 +54,7 @@ Unreal, TouchDesigner and Godot were not researched in depth.
 - To see it running without the user or the webcam: use the test app in `tools/test-app/`, described in [its readme](../tools/test-app/README.md). It found faults that compiling and the core tests could not. Do not save pictures from the real webcam.
 - Colours and timings can be tried without a new build, by replacing the track file in the test app (`%TEMP%\ProjectAwesomeTest\app\test_Data\StreamingAssets\tracks`). To catch a short event such as the burst, save pictures at 0, 0.15, 0.35, 0.7 and 2 s after it.
 - New scripts need the `.meta` files that Unity makes for them. `tools/test-app/metas.sh` copies them back from the test app. Commit them too.
-- There are 188 core tests, all passing in session 16. They take about 25 s in all, mostly `ChangeTests`, `PetalTests` and `WindTests`. After one build, running those classes separately at the same time (`--no-build --filter`) takes under 10 s.
+- There are 196 core tests, all passing in session 16. They take about 25 s in all, mostly `ChangeTests`, `PetalTests` and `WindTests`. After one build, running those classes separately at the same time (`--no-build --filter`) takes under 10 s.
 - Enlarging the head about four times (`zoom`) showed faults in the petal avatar that the whole picture hid. Judge by eye at both sizes, in warm and cool sections, and both still and dancing.
 - The project leaves out Unity's modules for screenshots and PNG files, so the test app saves raw pictures, and `png.py` converts them.
 - Unity gives the song's length as 375.6 s, but it is 372.0 s. Only silence is added at the end, so the timings are right.

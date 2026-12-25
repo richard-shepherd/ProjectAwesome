@@ -86,7 +86,7 @@ namespace ProjectAwesome.App
                 // The avatar stays as it was, except when the person changes it.
                 _state.Petals = _state.PetalGoal = _heldPetals ? 1 : 0;
                 _state.PetalAir = 0.1f;
-                _state.BurstIn = null;
+                _state.BurstIn = _state.FireIn = null;
             }
             var body = _body.Read(dt);
             int picked = _menu.Update(body, _body.ByHand, dt);
@@ -95,8 +95,10 @@ namespace ProjectAwesome.App
             if (_menu.Open) body.Left = body.Right = default;
             // The flowers bend in the wind of a sweep, but painting should not blow them about.
             _lasers.Tick(body, _state, _avatar.Change.Wish, _avatar.Formed, _room.Figure, 0.5f * _room.Plan.Paint.Level, dt);
+            float kindled = _room.Kindled; // from the frame before, because the sparks fly off as it catches fire
             _room.Tick(body, _state, _lasers.Air, _avatar, dt);
-            _avatar.Fire.Follow(_room.Plan.Fire.Goal > 0);
+            _avatar.Kindled = _room.Kindled;
+            _avatar.Fire.Follow(_room.Plan.Fire.Goal > 0, kindled > 0.5f);
             _avatar.Tick(_state, _room.Plan.Dancers.Level, dt);
             var places = _avatar.Shape.Places;
             var palms = (places[(int)ProjectAwesome.Core.Joint.LeftHand] + places[(int)ProjectAwesome.Core.Joint.RightHand]) / 2;

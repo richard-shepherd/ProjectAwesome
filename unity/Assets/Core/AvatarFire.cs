@@ -14,7 +14,7 @@ namespace ProjectAwesome.Core
         public const int Samples = 160;
         public const float Step = 1 / 60f;
         private const float HoldSeconds = 0.8f, CrossedBy = 0.10f, SureEnough = 0.6f, Chest = 1.2f;
-        private const float SpreadSpeed = 1.9f, MusicSpreadSpeed = 6, DieSeconds = 0.7f, FlareSeconds = 0.9f, HintReach = 0.42f;
+        private const float SpreadSpeed = 1.9f, MusicSpreadSpeed = 6, DieSeconds = 0.7f, FlareSeconds = 0.9f, HintReach = 0.42f, Furthest = 3;
 
         private readonly Vector4[] _history = new Vector4[Samples * AvatarShape.JointCount];
         private readonly float[] _burn = new float[AvatarShape.JointCount];
@@ -44,12 +44,14 @@ namespace ProjectAwesome.Core
         /// The music lights it or puts it out, but only at the moment when the music changes. In between, the person can
         /// do the opposite. It spreads faster then, because it has to arrive on the beat.
         /// </summary>
-        public void Follow(bool music)
+        /// <param name="kindled">Whether the body is already glowing all over. Then it all catches at once.</param>
+        public void Follow(bool music, bool kindled = false)
         {
             if (music == _music) return;
             _music = music;
             if (Alight != music) Toggle(); else if (music) _flare = 1;
             _byMusic = music;
+            if (music && kindled) _reach = Furthest;
         }
 
         public void Update(AvatarShape body, float dt)
@@ -61,7 +63,7 @@ namespace ProjectAwesome.Core
             if (_held >= HoldSeconds) { _held = 0; _mustRelease = true; Toggle(); }
 
             // It spreads from the chest to the hands and feet.
-            _reach = Alight ? Math.Min(3, _reach + (_byMusic ? MusicSpreadSpeed : SpreadSpeed) * dt) : 0;
+            _reach = Alight ? Math.Min(Furthest, _reach + (_byMusic ? MusicSpreadSpeed : SpreadSpeed) * dt) : 0;
             _flare = Math.Max(0, _flare - dt / FlareSeconds);
             var chest = new Vector2((body.Places[(int)Joint.LeftShoulder].X + body.Places[(int)Joint.RightShoulder].X) / 2, Chest);
             float hint = Alight ? 0 : HintReach * _held / HoldSeconds, total = 0;

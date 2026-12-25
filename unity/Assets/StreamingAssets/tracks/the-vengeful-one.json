@@ -35,12 +35,14 @@
     { "at": 39.529,  "figure": 0, "embers": 0.25, "lightning": 1 },
     { "at": 62.118,  "figure": 0, "embers": 0.2, "cracks": 1 },
     { "at": 70.588,  "figure": 0, "embers": 1 },
+    { "at": 72.706,  "figure": 0, "embers": 0.25 },
     { "at": 74.471,  "figure": 0, "embers": 1, "fire": 1, "flames": 1 },
     { "at": 80.118,  "figure": 0, "embers": 1, "fire": 1, "flames": 1, "wings": 1 },
     { "at": 96.0,    "figure": 0, "embers": 0.7, "fire": 1, "wings": 1, "lightning": 1, "beams": 0.6 },
     { "at": 107.294, "figure": 0, "embers": 0.25, "lightning": 1, "dancers": 1 },
     { "at": 129.882, "figure": 0, "embers": 0.2, "cracks": 1 },
     { "at": 138.353, "figure": 0, "embers": 1 },
+    { "at": 140.471, "figure": 0, "embers": 0.25 },
     { "at": 142.235, "figure": 0, "embers": 1, "fire": 1, "flames": 1 },
     { "at": 147.882, "figure": 0, "embers": 1, "fire": 1, "flames": 1, "wings": 1 },
     { "at": 163.765, "figure": 0, "embers": 0.4, "fire": 1, "cracks": 1 },
@@ -54,6 +56,11 @@
     { "at": 248.55,  "figure": 0, "embers": 1, "fire": 1, "flames": 1, "wings": 1, "still": 1 },
     { "at": 251.294, "figure": 0, "embers": 1, "fire": 1, "flames": 1, "wings": 1, "lightning": 1 },
     { "at": 260.47,  "figure": 0, "embers": 0.4 }
+  ],
+  "kindles": [
+    { "at": 70.588,  "fire": 74.471 },
+    { "at": 138.353, "fire": 142.235 },
+    { "at": 197.647, "fire": 201.529 }
   ],
   "moments": [
     { "at": 11.294,  "what": "strike", "count": 1 },

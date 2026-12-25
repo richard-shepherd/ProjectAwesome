@@ -14,7 +14,7 @@ namespace ProjectAwesome.App
         // To be tuned by eye.
         private const int Copies = 6, Runners = 24;
         private const float Distance = AvatarPetals.EyeDistance, CopySpacing = 0.22f; // metres from the eye
-        private const float GlowHalfWidth = 0.046f, BrightnessBesideFigure = 0.68f;
+        private const float GlowHalfWidth = 0.046f, KindledGlow = 3.2f, BrightnessBesideFigure = 0.68f;
         private const float InnerGlowHalfWidth = 0.2f, InnerGlow = 0.16f;
         private const float PetalBrightness = 1.55f, PetalSaturation = 0.84f, PaleSaturation = 0.5f, PaleAccentSaturation = 0.1f;
 
@@ -71,6 +71,8 @@ namespace ProjectAwesome.App
 
         /// <summary>Flames, which the person lights and puts out by crossing their arms.</summary>
         public AvatarFire Fire => _fire;
+        /// <summary>How much of it glows with sparks, before it catches fire, 0 to 1. Its lines heat up with them.</summary>
+        public float Kindled { get; set; }
         /// <summary>The sand or water it is made of.</summary>
         public AvatarMatter Matter => _matter;
         /// <summary>What the music wants it to be made of, and how brightly a breaking wave lights it. All from 0 to 1.</summary>
@@ -155,9 +157,10 @@ namespace ProjectAwesome.App
             float brightness = BrightnessBesideFigure * (0.6f + 0.4f * music.Intensity) * (1 + 0.3f * _mood.Pulse);
             float runners = 0.25f + 0.35f * music.Intensity;
             Color main = Even(music.AvatarHue) * brightness, accent = Even(music.AvatarAccentHue) * brightness;
-            // Among flames, the lines glow like embers.
-            main = Color.Lerp(main, new Color(1, 0.3f, 0.06f) * (0.5f * brightness), _fire.Share);
-            accent = Color.Lerp(accent, new Color(1, 0.55f, 0.15f) * (0.6f * brightness), _fire.Share);
+            // Among flames or gathering sparks, the lines glow like embers.
+            float hot = Mathf.Max(_fire.Share, Kindled), glow = brightness * Mathf.Lerp(1, KindledGlow, Kindled);
+            main = Color.Lerp(main, new Color(1, 0.3f, 0.06f) * (0.5f * glow), hot);
+            accent = Color.Lerp(accent, new Color(1, 0.55f, 0.15f) * (0.6f * glow), hot);
             for (int i = Copies - 1; i > 0; i--)
             {
                 _lit.CopyFrom(_body[i], _lightShares);

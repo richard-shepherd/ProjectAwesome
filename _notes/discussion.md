@@ -719,4 +719,11 @@ Problems found and put right: noise in the shaders broke up into blocks, fish sh
   - At 3:20 the freeze now has no flames in it, because "God" comes as the band returns.
   - In the last chorus the fire is already burning, so it leaps up on "God" (3:44).
   - The avatar's flames are taller, with tongues that leap from the hottest patches and jump more on the beat. This applies wherever the avatar burns, in any song. The numbers are at the top of `Fire.shader`.
-- Tested with the made-up dancer, in pictures. The user has not tried it yet.
+- He tried it: the fire "comes in on time", so the timing of "God" is confirmed by ear, and "the flames look better".
+- He then asked for a transition into the flames, like the petals: something in the room that comes together on the avatar, from the start of the chorus, with the avatar still bursting into flame at one moment, on "God".
+- Built (`Kindling.cs`): sparks from the shattering walls whirl in and settle on the avatar as coals, brighter and brighter, and fly off as it ignites. Claude's choices, which he has not seen yet:
+  - The hands whip the whirl round, the way they sweep. Coals that have landed go with the body.
+  - The other embers thin out meanwhile, so that the room seems to empty into the avatar.
+  - It lasts 3.9 s every time. In chorus 3 that means starting at 3:17.65, before the walls shatter, because only 1.4 s are left after that. The sparks go on moving through the freeze.
+  - The first fire (0:28) has no build-up, because he said it is good as it is.
+- Found in test pictures and put right: the avatar grew dimmer just before "God", because every spark had landed too early.

@@ -18,6 +18,7 @@ namespace ProjectAwesome.App
         private readonly Cracks _cracks = new Cracks();
         private readonly Wings _wings = new Wings();
         private readonly Embers _embers = new Embers();
+        private readonly Kindling _kindling;
         private readonly System.Random _random = new System.Random(23);
         private readonly Action<System.Numerics.Vector3, float> _hit;
         private readonly ListDrawing<Bolt> _drawBolts = new ListDrawing<Bolt>("Lightning", "_Bolts", Lightning.Most, 64, BoltPieces * 6);
@@ -25,6 +26,7 @@ namespace ProjectAwesome.App
         private readonly ListDrawing<Shard> _drawShards;
         private readonly ListDrawing<float> _drawFire = new ListDrawing<float>("WallFire", "_Heights", WallFire.Columns, 4, FireRows * 6);
         private readonly ListDrawing<Feather> _drawWings = new ListDrawing<Feather>("Wing", "_Feathers", Wings.Count, 32, FeatherParts * 6);
+        private readonly ListDrawing<Coal> _drawCoals = new ListDrawing<Coal>("Coal", "_Coals", Kindling.Count, 32, 6);
         private readonly GraphicsBuffer _corners;
         private readonly Material _emberMaterial = new Material(Resources.Load<Shader>("Ember"));
         private readonly MaterialPropertyBlock _emberBlock = new MaterialPropertyBlock();
@@ -37,6 +39,7 @@ namespace ProjectAwesome.App
             var map = new WallMap(room);
             _lightning = new Lightning(map);
             _fire = new WallFire(map);
+            _kindling = new Kindling(room.Eye.Y);
             _hit = (direction, strength) => _cracks.Strike(direction, strength);
             _drawCracks = new ListDrawing<CrackPiece>("Crack", "_Pieces", _cracks.Pieces.Length, 32, 6);
             // Every corner is a vertex of its own, so the list of pieces is only looked up.
@@ -53,8 +56,12 @@ namespace ProjectAwesome.App
             _drawShards.Dispose();
             _drawFire.Dispose();
             _drawWings.Dispose();
+            _drawCoals.Dispose();
             _corners.Dispose();
         }
+
+        /// <summary>How much of the avatar glows with sparks that have gathered on it, 0 to 1.</summary>
+        public float Kindled => _kindling.Share;
 
         /// <summary>The walls break on the next beat.</summary>
         public void Shatter() => _shatterWanted = true;
@@ -88,7 +95,7 @@ namespace ProjectAwesome.App
         }
 
         /// <param name="dt">In the time of the effects, which almost stops while the room is frozen.</param>
-        /// <param name="real">In real time, for the avatar's wings, which go on following the person.</param>
+        /// <param name="real">In real time, for the avatar's wings and the sparks that gather on it, which go on following the person.</param>
         public void Tick(SceneDirector plan, WallHands hands, AvatarShape avatar, in MusicState music, float lively, float dt, float real)
         {
             _time += dt;
@@ -99,6 +106,7 @@ namespace ProjectAwesome.App
             _fire.Update(hands, music, plan.Flames.Level, dt);
             _embers.Update(hands, music, dt);
             _wings.Update(avatar, music, plan.Wings.Goal, real);
+            _kindling.Update(hands, avatar, music, real);
 
             // A frozen room is dimmer, so that the person stands out.
             float dim = 1 - 0.45f * plan.Still.Level;
@@ -125,6 +133,7 @@ namespace ProjectAwesome.App
                 _drawWings.Block.SetFloat("_Time2", _time);
                 _drawWings.Draw(_wings.All, Wings.Count);
             }
+            if (_kindling.Visible) _drawCoals.Draw(_kindling.Coals, Kindling.Count);
             if (_lightning.Visible) _drawBolts.Draw(_lightning.All, Lightning.Most);
             if (plan.Embers.Level > 0)
             {

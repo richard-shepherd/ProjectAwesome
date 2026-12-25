@@ -1,0 +1,23 @@
+# The Vengeful One: sparks gathering on the avatar from 1:10.588, and the fire on "God" at 1:14.471.
+press help
+song the-vengeful-one
+dance sway
+at 68.5
+until 70.8
+shot 1-off-the-walls
+until 71.6
+shot 2-drawn-in
+until 72.5
+shot 3-whirl
+until 73.3
+shot 4-settling
+until 73.9
+shot 5-coals
+until 74.4
+shot 6-just-before
+until 74.52
+shot 7-god
+until 74.65
+shot 8-burst
+until 75.0
+shot 9-alight

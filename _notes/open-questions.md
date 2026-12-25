@@ -18,7 +18,7 @@ Remove a question once it is settled, and record the outcome in [decisions.md](d
   - The avatars of sand and of water: do they suit him, and do they flatter? They are solid bodies, unlike the avatar of light.
   - Does the moving wave, or being under water, make anyone feel unsteady? It fills every wall, so this matters more with projection.
 - The second song and the metal effects, built in session 14. He has tried them: "great fun". He now says it will need work, as "The Sea" does. His first notes came in session 16: the first fire is good, and so are flames in the choruses. The points below are not answered yet. How the song uses them is in [the-vengeful-one.md](tracks/the-vengeful-one.md).
-  - To try first, from session 16 (decision 63): do the flames land on "God" (1:14.47, 2:22.24, 3:21.53)? Are the four seconds before it, after the walls shatter, a good build-up or too empty? Are the avatar's flames extreme enough, or too much?
+  - To try first, from session 16 (decision 64): the sparks that gather on the avatar before "God". Are they the right thing, and enough of them? Is the whirl right, and does it follow his hands? Is chorus 3 (from 3:17.65), with lightning, cracks and the freeze as well, too busy? Should the first fire (0:28) have a build-up too?
   - Do the big changes land where they should? The walls breaking at 1:10.59 matters most. The word "one" (1:20.12) was found by measuring, and has not been checked by ear.
   - For each effect: keep, change or drop? Lightning, cracks, shattering walls, flames, embers, wings, and the frozen room.
   - Lightning: is a quick downward sweep easy, and does it strike when he only lowers his arms?

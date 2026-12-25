@@ -18,6 +18,8 @@ namespace ProjectAwesome.Core
         public PetalCue[] petals;
         /// <summary>What else the room offers and when, in time order. Without any, only the laser figure.</summary>
         public SceneCue[] scenes;
+        /// <summary>When sparks gather on the avatar before it catches fire, in time order.</summary>
+        public KindleCue[] kindles;
         /// <summary>The exact moments when something happens all at once.</summary>
         public Moment[] moments;
         /// <summary>What free mode offers with this track, as one scene. Without it, painting, fireworks and the laser figure.</summary>
@@ -43,6 +45,14 @@ namespace ProjectAwesome.Core
         /// With 0, the figure goes as soon as the avatar is whole.
         /// </summary>
         public float burst;
+    }
+
+    /// <summary>Sparks gather on the avatar from one moment until another, when it catches fire. The scenes light the fire itself.</summary>
+    [Serializable]
+    public sealed class KindleCue
+    {
+        /// <summary>In seconds.</summary>
+        public float at, fire;
     }
 
     [Serializable]
@@ -92,6 +102,10 @@ namespace ProjectAwesome.Core
         public float PetalAir;
         /// <summary>Seconds until the laser figure should burst into petals, less than 0 afterwards. Null when the music does not say.</summary>
         public float? BurstIn;
+        /// <summary>Seconds until the avatar should catch fire, once sparks have begun to gather, and less than 0 afterwards. Null when none have.</summary>
+        public float? FireIn;
+        /// <summary>How long they take to gather, in all.</summary>
+        public float FireOver;
         /// <summary>How long a beat lasts.</summary>
         public float BeatSeconds;
         /// <summary>What the room offers now. Null when the track does not say.</summary>
@@ -106,6 +120,7 @@ namespace ProjectAwesome.Core
         private readonly Track _track;
         private readonly PetalCue[] _cues;
         private readonly SceneCue[] _scenes;
+        private readonly KindleCue[] _kindles;
 
         public TrackTimeline(Track track)
         {
@@ -124,6 +139,10 @@ namespace ProjectAwesome.Core
             _scenes = track.scenes ?? Array.Empty<SceneCue>();
             for (int i = 1; i < _scenes.Length; i++)
                 if (_scenes[i].at <= _scenes[i - 1].at) throw new ArgumentException("Scenes must be in time order.");
+            _kindles = track.kindles ?? Array.Empty<KindleCue>();
+            for (int i = 0; i < _kindles.Length; i++)
+                if (_kindles[i].fire <= _kindles[i].at || (i > 0 && _kindles[i].at <= _kindles[i - 1].fire))
+                    throw new ArgumentException("Sparks must begin to gather before the fire comes, and after the one before.");
             _track = track;
         }
 
@@ -143,6 +162,8 @@ namespace ProjectAwesome.Core
             var next = i + 1 < _track.sections.Length ? _track.sections[i + 1] : now;
             float through = next.start > now.start ? Math.Clamp((time - now.start) / (next.start - now.start), 0, 1) : 0;
             var (petals, petalGoal, air, burstIn) = PetalsAt(time);
+            KindleCue kindle = null;
+            foreach (var k in _kindles) if (time >= k.at) kindle = k;
             return new MusicState
             {
                 Time = time,
@@ -160,6 +181,8 @@ namespace ProjectAwesome.Core
                 PetalGoal = petalGoal,
                 PetalAir = air,
                 BurstIn = burstIn,
+                FireIn = kindle?.fire - time,
+                FireOver = kindle != null ? kindle.fire - kindle.at : 0,
                 BeatSeconds = 60 / _track.bpm,
                 Scene = SceneAt(time),
                 Hour = Maths.Lerp(now.hour, next.hour, through)

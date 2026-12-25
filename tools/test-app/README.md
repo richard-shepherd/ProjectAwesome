@@ -33,6 +33,7 @@ bash tools/test-app/metas.sh             # before committing new files in unity/
 | `fps` | Frame rates |
 | `metal1` to `metal3` | Most of "The Vengeful One", to look for errors |
 | `metal-start`, `storm`, `inferno`, `freeze` | Its introduction and free mode; lightning, cracks and the walls breaking; the wings and flames; the frozen room |
+| `kindle` | Sparks gathering on the avatar, and the fire on "God" |
 | `switch` | Changing song, and recordings with each |
 | `metal-fps` | Frame rates with that song |
 | `dawn`, `under`, `surf`, `night` | "The Sea": up to the first wave; under water and back up; the wave to ride; sunset, night and the end |

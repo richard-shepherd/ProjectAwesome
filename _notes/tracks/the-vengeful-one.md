@@ -50,8 +50,8 @@ In order of how sharp the change is:
 | 0:28 | The avatar catches fire, and flames rise round the room, for the riff |
 | 0:39 | Verse 1: lightning |
 | 1:02 | The walls crack, wherever the hands sweep |
-| 1:10.59 | The walls shatter, leaving only embers |
-| 1:14.47 | On "God", the avatar catches fire and flames leap up round the room. The hands raise them (decision 63) |
+| 1:10.59 | The walls shatter, and sparks from all round the room are drawn in to the avatar in a whirl. They settle on it as glowing coals, from the feet up, while the room empties |
+| 1:14.47 | On "God", the coals fly off, the avatar catches fire all at once, and flames leap up round the room. The hands raise them (decision 63) |
 | 1:20.12 | On "one", burning wings open |
 | 1:36 | Riff 2: wings, lightning and beams |
 | 1:47 | Verse 2: lightning, with backing dancers |
@@ -59,6 +59,7 @@ In order of how sharp the change is:
 | 2:43 | The avatar burns alone while new cracks spread, with bolts on the drum hits |
 | 2:49.41 | The walls shatter, into lightning and flames together |
 | 2:55 | Bridge: lightning, with cracks spreading for 25 s |
+| 3:17.65 | Sparks begin to gather, as in the other choruses. They go on moving when the room freezes |
 | 3:20.12 | The walls shatter, and the pieces and embers freeze in the air. Only the avatar moves |
 | 3:21.53 | On "God", as the band returns, everything flies on, with lightning, and the fire comes in. Wings again on "one" at 3:27.18 |
 | 3:34.59 | Everything at once |
@@ -71,6 +72,7 @@ The laser figure and the petals are not used. `unity/Assets/StreamingAssets/trac
 
 - In `scenes`: `lightning`, `cracks`, `flames`, `embers`, `fire` (the avatar), `wings`, and `still` (the room freezes).
 - In `moments`: `shatter`, `strike` (with a `count` of bolts) and `flare` (the flames leap up).
+- `kindles`: when sparks begin to gather on the avatar (`at`), and when it catches fire (`fire`). The scenes light the fire itself, at the same time.
 - `free`: what free mode offers with this track.
 
 ## Method

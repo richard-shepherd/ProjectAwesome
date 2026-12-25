@@ -57,6 +57,8 @@ namespace ProjectAwesome.App
         public void Shatter() => _metal.Shatter();
         /// <summary>A great wave breaks over the person.</summary>
         public void Wave(AvatarEffect figure) => _sea.Break(Plan, figure.Matter);
+        /// <summary>How much of the avatar glows with sparks that have gathered on it, 0 to 1.</summary>
+        public float Kindled => _metal.Kindled;
         public void Clear() { _garden.Wilt(); _metal.Clear(); }
 
         public void Dispose()
